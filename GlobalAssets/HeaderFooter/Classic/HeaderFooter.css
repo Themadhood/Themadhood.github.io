@@ -112,58 +112,48 @@
 }
 
 
-/* Desktop inline mode */
-.topbar.nav-mode-inline .nav{
-	display:flex;
-	margin-left:auto;
-	flex-direction:row;
-	width:auto;
-	padding-top:0;
+/* Compact dropdown on all screen sizes */
+.topbar .topbar-inner{
+	position:relative;
+	flex-wrap:nowrap;
 }
 
-.topbar.nav-mode-inline .nav-toggle{
+.topbar .nav-toggle{
+	display:flex;
+	flex-shrink:0;
+}
+
+.topbar .nav{
 	display:none;
-}
-
-
-/* Collapsible mode */
-.topbar.nav-mode-collapsible .nav-toggle{
-	display:flex;
-}
-
-.topbar.nav-mode-collapsible .nav{
-	display:none;
-	width:100%;
-	margin-left:0;
-	padding-top:12px;
-	flex-direction:column;
-	gap:8px;
-}
-
-.topbar.nav-mode-collapsible .nav.is-open{
-	display:flex;
-}
-
-.topbar.nav-mode-collapsible .nav a{
-	width:100%;
+	position:absolute;
+	top:100%;
+	right:20px;
+	width:max-content;
+	min-width:min(180px, calc(100vw - 40px));
+	max-width:calc(100vw - 40px);
+	max-height:calc(100dvh - var(--header-height, 80px) - 12px);
+	overflow-y:auto;
 	box-sizing:border-box;
+	margin:0;
+	padding:8px;
+	flex-direction:column;
+	flex-wrap:nowrap;
+	gap:4px;
+	background:var(--topbar-bg);
+	border:1px solid var(--border);
+	border-radius:12px;
+	box-shadow:0 8px 24px rgba(0,0,0,.35);
 }
 
-
-/* Let wrapped menu drop below brand/toggle */
-.topbar.nav-mode-collapsible .topbar-inner{
-	flex-wrap:wrap;
+.topbar .nav.is-open{
+	display:flex;
 }
 
-
-/* Mobile always collapsible */
-@media (max-width:900px){
-	.topbar .topbar-inner{
-		flex-wrap:wrap;
-	}
+.topbar .nav a{
+	display:block;
+	box-sizing:border-box;
+	overflow-wrap:anywhere;
 }
-
-
 
 /*-------------- Footer --------------*/
 .footer{
