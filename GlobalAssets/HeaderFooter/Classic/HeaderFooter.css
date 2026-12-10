@@ -185,4 +185,4 @@
 .footer-brand-primary,.footer-brand-secondary{display:block;}
 .footer-brand-primary{color:var(--link-color,var(--footer-text));}
 .footer-brand-secondary{color:var(--text);}
-.footer-brand-context{letter-spacing:.08em;text-transform:uppercase;}
+.footer-brand-context{letter-spacing:.08em;text-transform:none;}
