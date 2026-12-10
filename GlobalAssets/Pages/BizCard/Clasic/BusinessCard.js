@@ -1,6 +1,6 @@
-import { loadHeaderFooter, HF_main } from "/GlobalAssets/JS/HeaderFooter.js";
+import { loadHeaderFooter, HF_main } from "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.js";
 import { loadBranch } from "/GlobalAssets/JS/OpenJsons.js";
-import { renderCardQR } from "/GlobalAssets/JS/BusinessCardQR.js";
+import { renderCardQR } from "./BusinessCardQR.js";
 
 function renderHeadshot(settings){
     const headshot = document.querySelector("[data-card-headshot]");

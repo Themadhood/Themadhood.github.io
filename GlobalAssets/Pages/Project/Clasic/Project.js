@@ -1,5 +1,5 @@
-import { loadHeaderFooter, HF_main, setText } from "./HeaderFooter.js";
-import { loadBranch } from "./OpenJsons.js";
+import { loadHeaderFooter, HF_main, setText } from "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.js";
+import { loadBranch } from "/GlobalAssets/JS/OpenJsons.js";
 
 const STATUS_COLOR_JSON_PATH = "/GlobalAssets/Json/StatusColor.json";
 

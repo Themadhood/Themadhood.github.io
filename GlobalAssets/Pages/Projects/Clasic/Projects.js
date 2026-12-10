@@ -1,5 +1,5 @@
-import { loadHeaderFooter, HF_main } from "./HeaderFooter.js";
-import { loadBranch, loadPath } from "./OpenJsons.js";
+import { loadHeaderFooter, HF_main } from "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.js";
+import { loadBranch, loadPath } from "/GlobalAssets/JS/OpenJsons.js";
 
 
 function getURLParam(name){
