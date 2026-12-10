@@ -1,45 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="description" content="Themadhood sites main page" />
-  <link rel="icon" data-site-favicon href="">
-  <link rel="stylesheet" href="./GlobalAssets/CSS/HeaderFooter.css" />
-  <link rel="stylesheet" href="./GlobalAssets/CSS/Index.css" />
-  <title>Themadhood</title>
+  <meta charset="utf-8">
+  <title>Redirecting...</title>
+  <script>
+    window.location.replace("/GlobalAssets/Pages/Main/Clasic/index.html" + window.location.search + window.location.hash);
+  </script>
 </head>
-<body data-page="home">
-
-  <div id="shared-header"></div>
-
-  <div class="container" style="padding-top:22px">
-    <div class="hero">
-      <div class="hero-bg" data-hero-bg></div>
-	  <img class="hero-headshot" data-hero-headshot alt="Headshot">
-      <div class="hero-content">
-        <h1 data-hero-headline></h1>
-        <div data-hero-body></div>
-      </div>
-    </div>
-
-    <div class="grid" style="margin-top:14px">
-      <div class="card" id="about">
-        <h2 data-about-title></h2>
-        <div data-about-body></div>
-      </div>
-    </div>
-
-    <div class="grid" style="margin-top:14px">
-      <div class="card">
-        <h2 data-branches-title></h2>
-        <div class="grid cols-3" data-branches></div>
-      </div>
-    </div>
-  </div>
-
-  <div id="shared-footer"></div>
-
-  <script type="module" src="./GlobalAssets/JS/Index.js"></script>
+<body>
+  <a href="/GlobalAssets/Pages/Main/Clasic/index.html">Continue to page</a>
 </body>
 </html>
