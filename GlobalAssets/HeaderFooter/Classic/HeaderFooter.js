@@ -157,7 +157,22 @@ function renderFooter(settings){
   if(brand.logo){logo.src=brand.logo;logo.alt=brand.title||"Logo";}
   else logo.removeAttribute("src");
  }
- if(title){title.textContent=brand.title||"";title.hidden=!brand.title;}
+ if(title){
+  const name=String(brand.title||"").trim();
+  const split=name.indexOf(" ");
+  title.replaceChildren();
+  const first=document.createElement("span");
+  first.className="footer-brand-primary";
+  first.textContent=split<0?name:name.slice(0,split);
+  title.appendChild(first);
+  if(split>=0){
+   const second=document.createElement("span");
+   second.className="footer-brand-secondary";
+   second.textContent=name.slice(split+1).trim();
+   title.appendChild(second);
+  }
+  title.hidden=!name;
+ }
  if(context){context.textContent=brand.brandContext||"";context.hidden=!brand.brandContext;}
  const brandHost=document.querySelector("[data-footer-brand]");
  if(brandHost)brandHost.hidden=!(brand.logo||brand.title||brand.brandContext);
