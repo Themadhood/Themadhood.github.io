@@ -93,7 +93,7 @@
 	width:44px;
 	height:44px;
 	padding:0;
-	border:1px solid var(--border);
+	border:0;
 	border-radius:12px;
 	background:transparent;
 	cursor:pointer;
@@ -140,7 +140,7 @@
 	flex-wrap:nowrap;
 	gap:4px;
 	background:var(--topbar-bg);
-	border:1px solid var(--border);
+	border:0;
 	border-radius:12px;
 	box-shadow:0 8px 24px rgba(0,0,0,.35);
 }
@@ -186,3 +186,12 @@
 .footer-brand-primary{color:var(--link-color,var(--footer-text));}
 .footer-brand-secondary{color:var(--text);}
 .footer-brand-context{letter-spacing:.08em;text-transform:none;}
+
+/* Header uses the same wordmark as the footer. */
+.topbar .brand{gap:12px;min-width:0;color:var(--topbar-text);}
+.topbar .brand img{width:60px;height:60px;flex:none;}
+.topbar .brand [hidden]{display:none !important;}
+.topbar .nav-toggle span{background:#fff;}
+.topbar .nav-toggle:hover span,.topbar .nav-toggle:focus-visible span{background:var(--text);}
+.topbar .nav a{color:#fff;border:0;}
+.topbar .nav a:hover,.topbar .nav a:focus-visible{color:var(--topbar-text);}

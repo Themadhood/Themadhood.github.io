@@ -91,14 +91,7 @@ function renderNav(settings){
 	const brandName = document.querySelector("[data-brand-name]");
 	const nav = document.querySelector("[data-nav]");
 
-	//Brand logo top left of header
-	if(brandLogo && settings.brand?.logo){
-		brandLogo.src = settings.brand.logo;
-		brandLogo.alt = settings.title || "Logo";
-	}
-	
-	//brand name top left header right of logo
-	setText(brandName, settings.brand?.title || "");
+	RenderBrand(settings.brand || {}, brandLogo, brandName, document.querySelector("[data-brand-context]"));
 	const brandHome = document.querySelector("[data-brand-home]");
 	if (brandHome) {
 		brandHome.href = settings.nav?.homePath || "index.html";
@@ -147,11 +140,7 @@ function renderLegalLink(element, legalSetting){
 }
 
 
-function renderFooter(settings){
- const brand=settings?.brand||{};
- const logo=document.querySelector("[data-footer-logo]");
- const title=document.querySelector("[data-footer-title]");
- const context=document.querySelector("[data-footer-brand-context]");
+function RenderBrand(brand,logo,title,context){
  if(logo){
   logo.hidden=!brand.logo;
   if(brand.logo){logo.src=brand.logo;logo.alt=brand.title||"Logo";}
@@ -174,6 +163,14 @@ function renderFooter(settings){
   title.hidden=!name;
  }
  if(context){context.textContent=brand.brandContext||"";context.hidden=!brand.brandContext;}
+}
+
+function renderFooter(settings){
+ const brand=settings?.brand||{};
+ const logo=document.querySelector("[data-footer-logo]");
+ const title=document.querySelector("[data-footer-title]");
+ const context=document.querySelector("[data-footer-brand-context]");
+ RenderBrand(brand,logo,title,context);
  const brandHost=document.querySelector("[data-footer-brand]");
  if(brandHost)brandHost.hidden=!(brand.logo||brand.title||brand.brandContext);
  const nav=document.querySelector("[data-footer-nav]");
