@@ -1,0 +1,70 @@
+{
+	"title": "Budget Predictor",
+	"subtitle": "Monthly budgeting, expense tracking and cashflow projections",
+	"heroImage": "/Apps/Assets/Projects/BudgetPredictor/BudgetPredictor Logo.png",
+	"status": "Active Development",
+	"primaryLinks": [
+		{
+			"title": "",
+			"href": ""
+		}
+	],
+	"description": [
+		"Budget Predictor is a web-based budgeting application designed to compare actual and predicted monthly expenses against net income.",
+		"It helps users plan spending using minimum, average and maximum expense estimates, track actual costs and forecast their remaining monthly balance."
+	],
+	"features": [
+		"Track actual and predicted expenses by category",
+		"Calculate gross and net income from pay rate and tax settings",
+		"Compare minimum, average and maximum monthly expenses",
+		"Calculate monthly remaining income and cashflow projections",
+		"Save and reset individual expense values",
+		"Role-based editing of category minimum and maximum values",
+		"Dark sci-fi interface with blue, green and white themes"
+	],
+	"statusDetails": [
+		"Budget tracking and income settings implemented",
+		"Monthly cashflow and remaining balance calculations implemented",
+		"Budget, Pay Settings and Overview screens separated into individual UI modules",
+		"Production authentication integration and further testing pending"
+	],
+	"screenshots": [],
+	"downloadLinks": [
+		{
+			"title": "",
+			"body": "",
+			"href": "",
+			"buttonText": ""
+		}
+	],
+	"documentation": {
+		"howItWorks": [
+			"Users enter their pay information and estimated tax rate to calculate net income.",
+			"Actual and predicted expenses are stored per user and compared against monthly income.",
+			"Cashflow projections use monthly income and monthly expense totals."
+		],
+		"apiStructure": [
+			"FastAPI provides session, budget, pay settings and category update endpoints.",
+			"Category, UserPay and UserCategory modules manage budget data.",
+			"A shared UI shell controls the independent Budget, Pay Settings and Overview screens."
+		]
+	},
+	"devLogs": [
+		{
+			"progressNotes": [
+				"Monthly calculation and UI improvements 2026-12-10",
+				"Updated cashflow projections to use monthly income",
+				"Removed annual income averaging",
+				"Separated screen UI files and connected logo and favicon"
+			]
+		},
+		{
+			"progressNotes": [
+				"Initial Budget Predictor implementation 2026-12-10",
+				"Implemented category-based expense tracking",
+				"Added income calculations and budget summaries",
+				"Added database modules and role-based category editing"
+			]
+		}
+	]
+}
