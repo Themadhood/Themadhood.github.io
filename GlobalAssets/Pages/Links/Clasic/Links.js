@@ -1,4 +1,4 @@
-import { loadHeaderFooter,HF_main,setText } from "/GlobalAssets/JS/HeaderFooter.js";
+import { loadHeaderFooter,HF_main,setText } from "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.js";
 import { loadBranch} from "/GlobalAssets/JS/OpenJsons.js";
 
 

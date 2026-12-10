@@ -278,31 +278,32 @@ export async function HF_main(){
 }
 
 
-async function loadSharedPart(targetSelector, filePath){
-	const target = document.querySelector(targetSelector);
-
-	if(!target) return;
-
-	const response = await fetch(filePath);
-
-	if(!response.ok){
-		throw new Error(`Failed to load ${filePath}: ${response.status}`);
-	}
-
-	target.innerHTML = await response.text();
-}
-
+const CLASSIC_TEMPLATE = "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.html";
 
 export async function loadHeaderFooter(){
-	await loadSharedPart(
-		"#shared-header",
-		"/GlobalAssets/HTML/Header.html"
-	);
+    const headerHost = document.querySelector("#shared-header");
+    const footerHost = document.querySelector("#shared-footer");
 
-	watchHeaderHeight();
+    if (!headerHost || !footerHost) {
+        throw new Error("Page is missing shared-header or shared-footer.");
+    }
 
-	await loadSharedPart(
-		"#shared-footer",
-		"/GlobalAssets/HTML/Footer.html"
-	);
+    const response = await fetch(CLASSIC_TEMPLATE);
+    if (!response.ok) {
+        throw new Error(`Failed to load ${CLASSIC_TEMPLATE}: ${response.status}`);
+    }
+
+    const documentFragment = new DOMParser().parseFromString(
+        await response.text(), "text/html"
+    );
+
+    const header = documentFragment.querySelector(".topbar");
+    const footer = documentFragment.querySelector(".footer");
+    if (!header || !footer) {
+        throw new Error("Classic template is missing .topbar or .footer.");
+    }
+
+    headerHost.replaceChildren(header);
+    footerHost.replaceChildren(footer);
+    watchHeaderHeight();
 }
