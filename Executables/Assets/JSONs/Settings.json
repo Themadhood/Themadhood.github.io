@@ -31,23 +31,23 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=executables",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=executables",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=executables"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=executables"
             },
             {
                 "label": "Projects",
-                "href": "/GlobalAssets/HTML/Showcase.html?branch=executables&data-json=Projects"
+                "href": "/GlobalAssets/Pages/Showcase/Classic/Showcase.html?branch=executables&data-json=Projects"
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=executables"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=executables"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=executables"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=executables"
             }
         ]
     },

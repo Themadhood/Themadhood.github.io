@@ -31,19 +31,19 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=pi-relays",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=pi-relays",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=pi-relays"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=pi-relays"
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=pi-relays"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=pi-relays"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=pi-relays"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=pi-relays"
             }
         ]
     },

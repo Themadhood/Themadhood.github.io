@@ -41,11 +41,11 @@
         }
     },
     "nav": {
-        "homePath": "/index.html",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html"
             },
             {
                 "label": "Projects",
@@ -53,15 +53,15 @@
             },
             {
                 "label": "My Story",
-                "href": "/GlobalAssets/HTML/Showcase.html?branch=pequot&data-json=MyStory"
+                "href": "/GlobalAssets/Pages/Showcase/Classic/Showcase.html?branch=pequot&data-json=MyStory"
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html"
             }
         ]
     }

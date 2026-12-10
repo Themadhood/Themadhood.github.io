@@ -31,23 +31,23 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=databases",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=databases",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=databases"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=databases"
             },
             {
                 "label": "Projects",
-                "href": "/GlobalAssets/HTML/Showcase.html?branch=databases&data-json=Projects"
+                "href": "/GlobalAssets/Pages/Showcase/Classic/Showcase.html?branch=databases&data-json=Projects"
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=databases"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=databases"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=databases"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=databases"
             }
         ]
     },

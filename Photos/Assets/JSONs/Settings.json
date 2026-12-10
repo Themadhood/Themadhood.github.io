@@ -31,23 +31,23 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=photos",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=photos",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=photos"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=photos"
             },
             {
                 "label": "Gallery",
-                "href": "/GlobalAssets/HTML/Showcase.html?branch=photos&data-json=Gallery"
+                "href": "/GlobalAssets/Pages/Showcase/Classic/Showcase.html?branch=photos&data-json=Gallery"
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=photos"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=photos"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=photos"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=photos"
             }
         ]
     },

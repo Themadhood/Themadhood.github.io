@@ -31,11 +31,11 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=videos",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=videos",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=videos"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=videos"
             },
             {
                 "label": "Videos",
@@ -43,11 +43,11 @@
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=videos"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=videos"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=videos"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=videos"
             }
         ]
     },

@@ -31,19 +31,19 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=scripts",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=scripts",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=scripts"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=scripts"
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=scripts"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=scripts"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=scripts"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=scripts"
             }
         ]
     },

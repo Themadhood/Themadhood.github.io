@@ -31,11 +31,11 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=media",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=media",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=media"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=media"
             },
             {
                 "label": "Projects",
@@ -43,11 +43,11 @@
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=media"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=media"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=media"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=media"
             }
         ]
     },

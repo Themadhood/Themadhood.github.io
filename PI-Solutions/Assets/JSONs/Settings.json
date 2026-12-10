@@ -31,19 +31,19 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=pi-solutions",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=pi-solutions",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=pi-solutions"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=pi-solutions"
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=pi-solutions"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=pi-solutions"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=pi-solutions"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=pi-solutions"
             }
         ]
     },

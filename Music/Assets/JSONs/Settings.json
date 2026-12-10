@@ -31,11 +31,11 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=music",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=music",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=music"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=music"
             },
             {
                 "label": "Albums",
@@ -43,11 +43,11 @@
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=music"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=music"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=music"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=music"
             }
         ]
     },

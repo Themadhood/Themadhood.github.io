@@ -31,11 +31,11 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=codes",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=codes",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=codes"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=codes"
             },
             {
                 "label": "Projects",
@@ -43,7 +43,7 @@
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=codes"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=codes"
             },
             {
                 "label": "Store",
@@ -51,7 +51,7 @@
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=codes"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=codes"
             }
         ]
     },

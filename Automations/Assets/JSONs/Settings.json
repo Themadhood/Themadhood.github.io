@@ -31,23 +31,23 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=automations",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=automations",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=automations"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=automations"
             },
             {
                 "label": "Projects",
-                "href": "/GlobalAssets/HTML/Showcase.html?branch=automations&data-json=Projects"
+                "href": "/GlobalAssets/Pages/Showcase/Classic/Showcase.html?branch=automations&data-json=Projects"
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=automations"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=automations"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=automations"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=automations"
             }
         ]
     },

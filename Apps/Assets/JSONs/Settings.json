@@ -31,11 +31,11 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=apps",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=apps",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=apps"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=apps"
             },
             {
                 "label": "Projects",
@@ -43,11 +43,11 @@
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=apps"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=apps"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=apps"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=apps"
             }
         ]
     },

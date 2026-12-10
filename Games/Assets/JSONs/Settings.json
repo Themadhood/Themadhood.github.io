@@ -31,23 +31,23 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=games",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=games",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=games"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=games"
             },
             {
                 "label": "Projects",
-                "href": "/GlobalAssets/HTML/Showcase.html?branch=Games&data-json=Projects"
+                "href": "/GlobalAssets/Pages/Showcase/Classic/Showcase.html?branch=Games&data-json=Projects"
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=games"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=games"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=games"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=games"
             }
         ]
     },

@@ -31,23 +31,23 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=pi-utilities",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=pi-utilities",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=pi-utilities"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=pi-utilities"
             },
             {
                 "label": "Projects",
-                "href": "/GlobalAssets/HTML/Showcase.html?branch=PI-Utilities&data-json=Projects"
+                "href": "/GlobalAssets/Pages/Showcase/Classic/Showcase.html?branch=PI-Utilities&data-json=Projects"
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=pi-utilities"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=pi-utilities"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=pi-utilities"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=pi-utilities"
             }
         ]
     },

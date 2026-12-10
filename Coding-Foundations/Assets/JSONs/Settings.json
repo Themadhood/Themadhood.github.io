@@ -31,23 +31,23 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=coding-foundations",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=coding-foundations",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=coding-foundations"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=coding-foundations"
             },
             {
                 "label": "Projects",
-                "href": "/GlobalAssets/HTML/Showcase.html?branch=coding-foundations&data-json=Projects"
+                "href": "/GlobalAssets/Pages/Showcase/Classic/Showcase.html?branch=coding-foundations&data-json=Projects"
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=coding-foundations"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=coding-foundations"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=coding-foundations"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=coding-foundations"
             }
         ]
     },
