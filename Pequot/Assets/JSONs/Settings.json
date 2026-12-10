@@ -10,7 +10,7 @@
         "logo": "/Pequot/Assets/Branding/THEMADHOOD Pequot CIR 500-500.png",
         "background": "/Pequot/Assets/Branding/THEMADHOOD SQ background 1K-1K.jpg",
         "copyright": "© 2026 Themadhood Pequot. All rights reserved.",
-        "brandContext": "Themadhood Pequot operates as a parent entity for affiliated projects.",
+        "brandContext": "",
         "colors": {
             "bg": "#000000",
             "text": "#c70100",
@@ -38,7 +38,15 @@
         "termsAndConditions": {
             "label": "Terms & Conditions",
             "href": "https://docs.google.com/document/d/e/2PACX-1vQVFItWEYJSKykQePQRc5RH2BY8oeR1jhDEHlQmMCtEhmC-ibJetxFE3r8piWQ-ufA1KCuDqgY1MbdX/pub"
-        }
+        },
+		"reportSiteError": {
+			"label": "Report Site Error",
+			"href": "https://docs.google.com/forms/d/e/1FAIpQLScEL9fV2zCqk1_qBACD8_d3n6YZijVtsHfBHn9kJ6lQaOSi2A/viewform?usp=pp_url&entry.180804820=Themadhood.github.io.Pequot"
+		},
+		"makeSuggestion": {
+			"label": "Make a Suggestion",
+			"href": "https://docs.google.com/forms/d/e/1FAIpQLSeViY94cExAC7dNsvKy0YPLbiTOZnYgReZQxtwrXzIdXc3wnw/viewform?usp=pp_url&entry.276126743=Themadhood.github.io.Pequot"
+		}
     },
     "nav": {
         "homePath": "/GlobalAssets/Pages/Main/Classic/index.html",
