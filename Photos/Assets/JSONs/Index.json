@@ -47,5 +47,26 @@
                 "body": "Development and organization of themed photographic sets designed for publication or archival purposes. Collections are structured to present cohesive visual narratives and maintain long-term accessibility."
             }
         ]
+    },
+    "contact": {
+        "enabled": true,
+        "title": "Contact",
+        "body": [
+            "For general inquiries regarding published content, releases, or media-related matters, please contact us by email."
+        ],
+        "showEmail": true
+    },
+    "services": {
+        "enabled": false,
+        "title": "Custom Services & Freelance",
+        "body": [
+            "Custom projects and freelance requests related to this branch are reviewed upon request. Contact us to discuss your requirements."
+        ],
+        "links": [
+            {
+                "label": "Request a Service",
+                "href": ""
+            }
+        ]
     }
 }

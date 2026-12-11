@@ -47,5 +47,26 @@
                 "body": "Development of templates and scaffolding tools that create consistent project structure from the start. This supports cleaner long-term organization and easier maintenance."
             }
         ]
+    },
+    "contact": {
+        "enabled": true,
+        "title": "Contact",
+        "body": [
+            "For general inquiries regarding this branch and its projects, please contact us by email."
+        ],
+        "showEmail": true
+    },
+    "services": {
+        "enabled": true,
+        "title": "Custom Services & Freelance",
+        "body": [
+            "Custom projects and freelance requests related to this branch are reviewed upon request. Contact us to discuss your requirements."
+        ],
+        "links": [
+            {
+                "label": "Request a Service",
+                "href": ""
+            }
+        ]
     }
 }

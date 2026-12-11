@@ -47,5 +47,26 @@
                 "body": "Creation of reusable relay modules built for long-term operation and repeatable installation. Modules are designed to integrate cleanly with broader Pi automation systems."
             }
         ]
+    },
+    "contact": {
+        "enabled": true,
+        "title": "Contact",
+        "body": [
+            "For general inquiries regarding this branch and its projects, please contact us by email."
+        ],
+        "showEmail": true
+    },
+    "services": {
+        "enabled": true,
+        "title": "Custom Services & Freelance",
+        "body": [
+            "Custom projects and freelance requests related to this branch are reviewed upon request. Contact us to discuss your requirements."
+        ],
+        "links": [
+            {
+                "label": "Request a Service",
+                "href": ""
+            }
+        ]
     }
 }

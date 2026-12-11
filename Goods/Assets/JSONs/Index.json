@@ -9,16 +9,16 @@
         "title": "ABOUT US",
         "body": [
             "Themadhood's Goods operates as both an independent creative workshop and a structured branch within the larger Themadhood ecosystem. Its purpose is to design and produce physical items that reflect the themes, ideas, and visual identity developed across Themadhood projects.",
-			"",
-			"The history of Themadhood's Goods began long before it took its current form. It originally grew out of a small box shop called Hood's Goods, which I would bring to co-ops, parks, and other locations to set up and sell items as a way of making some money when I was around 12 years old.",
-			"",
-			"In 2015, Hood's Goods began growing into what would eventually become Themadhood's Goods. What started as a small box of things to sell developed into a larger creative workshop with its own identity and, eventually, dedicated branches for different types of physical creations.",
-			"",
-			"Over the years, Themadhood's Goods grew to include dedicated branches for jewelry, stained glass, trinkets, artwork, leather goods, and other handcrafted creations. These branches provided a home for projects that grew from personal experimentation into products, custom work, and items people wanted to purchase.",
-			"",
-			"As the modern era continues to move toward digital goods and services, the time required to design, create, stock, and manage unique physical products has become increasingly difficult to justify. Unlike digital creations, each physical piece requires materials, production time, storage, and often individual hands-on work. Because of this shift, the individual branches within Themadhood's Goods were discontinued and preserved as part of its archive.",
-			"",
-			"Themadhood's Goods itself has not been discontinued. Instead, it has entered a dormant period. The main branch remains in place as a home for physical creations and may become active again when a project, opportunity, or renewed demand makes physical production worthwhile. Its archived branches preserve the history of what came before while leaving the door open for Themadhood's Goods to evolve again in the future."
+            "",
+            "The history of Themadhood's Goods began long before it took its current form. It originally grew out of a small box shop called Hood's Goods, which I would bring to co-ops, parks, and other locations to set up and sell items as a way of making some money when I was around 12 years old.",
+            "",
+            "In 2015, Hood's Goods began growing into what would eventually become Themadhood's Goods. What started as a small box of things to sell developed into a larger creative workshop with its own identity and, eventually, dedicated branches for different types of physical creations.",
+            "",
+            "Over the years, Themadhood's Goods grew to include dedicated branches for jewelry, stained glass, trinkets, artwork, leather goods, and other handcrafted creations. These branches provided a home for projects that grew from personal experimentation into products, custom work, and items people wanted to purchase.",
+            "",
+            "As the modern era continues to move toward digital goods and services, the time required to design, create, stock, and manage unique physical products has become increasingly difficult to justify. Unlike digital creations, each physical piece requires materials, production time, storage, and often individual hands-on work. Because of this shift, the individual branches within Themadhood's Goods were discontinued and preserved as part of its archive.",
+            "",
+            "Themadhood's Goods itself has not been discontinued. Instead, it has entered a dormant period. The main branch remains in place as a home for physical creations and may become active again when a project, opportunity, or renewed demand makes physical production worthwhile. Its archived branches preserve the history of what came before while leaving the door open for Themadhood's Goods to evolve again in the future."
         ]
     },
     "branches": {
@@ -65,6 +65,27 @@
                 "href": "",
                 "body": "Requests that don’t clearly fall under a specific goods subtree, including custom or experimental goods.",
                 "icon": ""
+            }
+        ]
+    },
+    "contact": {
+        "enabled": true,
+        "title": "Contact",
+        "body": [
+            "For general inquiries regarding products and releases, please contact us by email."
+        ],
+        "showEmail": true
+    },
+    "services": {
+        "enabled": false,
+        "title": "Custom Services & Freelance",
+        "body": [
+            "Custom projects and freelance requests related to this branch are reviewed upon request. Contact us to discuss your requirements."
+        ],
+        "links": [
+            {
+                "label": "Request a Service",
+                "href": ""
             }
         ]
     }

@@ -47,5 +47,26 @@
                 "body": "Development of workflows and utilities for managing, validating, and maintaining data systems. These tools support reliability, safer updates, and long-term consistency."
             }
         ]
+    },
+    "contact": {
+        "enabled": true,
+        "title": "Contact",
+        "body": [
+            "For general inquiries regarding this branch and its projects, please contact us by email."
+        ],
+        "showEmail": true
+    },
+    "services": {
+        "enabled": true,
+        "title": "Custom Services & Freelance",
+        "body": [
+            "Custom projects and freelance requests related to this branch are reviewed upon request. Contact us to discuss your requirements."
+        ],
+        "links": [
+            {
+                "label": "Request a Service",
+                "href": ""
+            }
+        ]
     }
 }
