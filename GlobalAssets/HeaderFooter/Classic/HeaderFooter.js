@@ -20,10 +20,10 @@ function setFaviconFromLogo(settings){
 
 
 function applyBranchColors(settings){
-	const colors = settings.brand?.colors;
-	if(!colors) return;
+	const colors = settings.brand?.colors || {};
 
 	const root = document.documentElement;
+	root.style.setProperty("--brand-context-color", colors.brandContextColor || "#ffffff");
 
 	if(colors.bg) root.style.setProperty("--bg", colors.bg);
 	if(colors.text) root.style.setProperty("--text", colors.text);

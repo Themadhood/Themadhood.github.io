@@ -12,6 +12,7 @@
         "copyright": "© 2026 Themadhood Pequot. All rights reserved.",
         "brandContext": "Themadhood Network",
         "colors": {
+            "brandContextColor": "#b8b8c2",
             "bg": "#000000",
             "text": "#c70100",
             "muted": "#b8b8c2",
