@@ -183,9 +183,9 @@
 /* Stacked footer wordmark */
 .footer-brand-title{font-weight:800;letter-spacing:.09em;text-transform:uppercase;line-height:1.4;}
 .footer-brand-primary,.footer-brand-secondary{display:block;}
-.footer-brand-primary{color:var(--link-color,var(--footer-text));}
-.footer-brand-secondary{color:var(--text);}
-.footer-brand-context{letter-spacing:.08em;text-transform:none;}
+.footer-brand-primary{color:var(--link-color,#ffffff);font-size:.75rem;font-weight:600;}
+.footer-brand-secondary{color:var(--text,#ffffff);font-size:1.25rem;font-weight:800;line-height:1.15;}
+.footer-brand-context{letter-spacing:.02em;text-transform:none;color:var(--brand-context-color,#ffffff);opacity:1;}
 
 /* Header uses the same wordmark as the footer. */
 .topbar .brand{gap:12px;min-width:0;color:var(--topbar-text);}
