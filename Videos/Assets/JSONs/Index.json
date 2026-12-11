@@ -47,5 +47,26 @@
                 "body": "Collaborative shaping of video concepts including visual structure, narrative pacing, and stylistic direction. This service supports projects seeking deliberate creative development and long-term visual consistency."
             }
         ]
+    },
+    "contact": {
+        "enabled": true,
+        "title": "Contact",
+        "body": [
+            "For general inquiries regarding published content, releases, or media-related matters, please contact us by email."
+        ],
+        "showEmail": true
+    },
+    "services": {
+        "enabled": false,
+        "title": "Custom Services & Freelance",
+        "body": [
+            "Custom projects and freelance requests related to this branch are reviewed upon request. Contact us to discuss your requirements."
+        ],
+        "links": [
+            {
+                "label": "Request a Service",
+                "href": ""
+            }
+        ]
     }
 }

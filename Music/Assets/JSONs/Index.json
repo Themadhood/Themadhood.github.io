@@ -1,26 +1,26 @@
 {
     "hero": {
-		"headline": "Themadhood's Music",
-		"body": [
-			"Themadhood's Music is the home for music created and released by Themadhood Pequot, including original compositions, themed albums, experimental audio work, and music connected to other creative projects.",
-			"",
-			"T.Music provides one consistent place for the catalog, releases, and ongoing musical projects while keeping them connected to the wider Themadhood creative ecosystem."
-		]
-	},
-	"about": {
-		"title": "ABOUT US",
-		"body": [
-			"Themadhood's Music was established as the dedicated home for music created by Themadhood Pequot. As part of Themadhood Media, Themadhood's Music brings together original compositions, themed albums, experimental audio projects, soundtrack-style work, and music connected to other projects across the wider Themadhood ecosystem.",
-			"",
-			"Themadhood's Music was created in 2025 as music production began to grow significantly. This growth followed the discovery of composition AI, which made it possible to produce music faster and explore a much wider variety of musical styles. Before this, music was composed by hand with the help of friends who performed and recorded their parts independently, often at different times and without hearing the other parts. This made production slow and could result in compositions that did not always flow together smoothly. Today, composition AI assists with creating the instrumental music, while Themadhood Pequot records the vocals and personally brings the music and vocals together into the finished production.",
-			"",
-			"Themadhood's Music organizes, publishes, and maintains Themadhood Pequot's growing music catalog. This provides a consistent home for releases while allowing the style, format, and purpose of the music to continue evolving over time.",
-			"",
-			"One characteristic listeners may notice across the catalog is a missing octave in Themadhood Pequot's vocal range. Its effect varies depending on the song, making it considerably more noticeable in some recordings than in others. Rather than hiding this difference, it remains part of the vocals heard throughout the music.",
-			"",
-			"Themadhood's Music also uses a unique album-naming process designed around how people discover and listen to music. Album names are intentionally created in a distinctive and searchable format, making individual releases easier to find across music platforms. This approach does come at the cost of some readability and can make album names more difficult to remember. Since listeners often remember or search for individual songs more than album titles, this tradeoff allows the naming system to prioritize discoverability and catalog organization while still giving each album its own identity."
-		]
-	},
+        "headline": "Themadhood's Music",
+        "body": [
+            "Themadhood's Music is the home for music created and released by Themadhood Pequot, including original compositions, themed albums, experimental audio work, and music connected to other creative projects.",
+            "",
+            "T.Music provides one consistent place for the catalog, releases, and ongoing musical projects while keeping them connected to the wider Themadhood creative ecosystem."
+        ]
+    },
+    "about": {
+        "title": "ABOUT US",
+        "body": [
+            "Themadhood's Music was established as the dedicated home for music created by Themadhood Pequot. As part of Themadhood Media, Themadhood's Music brings together original compositions, themed albums, experimental audio projects, soundtrack-style work, and music connected to other projects across the wider Themadhood ecosystem.",
+            "",
+            "Themadhood's Music was created in 2025 as music production began to grow significantly. This growth followed the discovery of composition AI, which made it possible to produce music faster and explore a much wider variety of musical styles. Before this, music was composed by hand with the help of friends who performed and recorded their parts independently, often at different times and without hearing the other parts. This made production slow and could result in compositions that did not always flow together smoothly. Today, composition AI assists with creating the instrumental music, while Themadhood Pequot records the vocals and personally brings the music and vocals together into the finished production.",
+            "",
+            "Themadhood's Music organizes, publishes, and maintains Themadhood Pequot's growing music catalog. This provides a consistent home for releases while allowing the style, format, and purpose of the music to continue evolving over time.",
+            "",
+            "One characteristic listeners may notice across the catalog is a missing octave in Themadhood Pequot's vocal range. Its effect varies depending on the song, making it considerably more noticeable in some recordings than in others. Rather than hiding this difference, it remains part of the vocals heard throughout the music.",
+            "",
+            "Themadhood's Music also uses a unique album-naming process designed around how people discover and listen to music. Album names are intentionally created in a distinctive and searchable format, making individual releases easier to find across music platforms. This approach does come at the cost of some readability and can make album names more difficult to remember. Since listeners often remember or search for individual songs more than album titles, this tradeoff allows the naming system to prioritize discoverability and catalog organization while still giving each album its own identity."
+        ]
+    },
     "branches": {
         "title": "Services",
         "items": [
@@ -47,6 +47,27 @@
                 "href": "",
                 "icon": "",
                 "body": "Collaborative shaping of musical ideas, including arrangement, pacing, and stylistic refinement. This service supports artists and projects seeking structured growth and intentional direction."
+            }
+        ]
+    },
+    "contact": {
+        "enabled": true,
+        "title": "Contact",
+        "body": [
+            "For general inquiries regarding published content, releases, or media-related matters, please contact us by email."
+        ],
+        "showEmail": true
+    },
+    "services": {
+        "enabled": false,
+        "title": "Custom Services & Freelance",
+        "body": [
+            "Custom projects and freelance requests related to this branch are reviewed upon request. Contact us to discuss your requirements."
+        ],
+        "links": [
+            {
+                "label": "Request a Service",
+                "href": ""
             }
         ]
     }
