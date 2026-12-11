@@ -93,6 +93,7 @@ async function main(){
 
     if(isEmbedded()){
         document.body.classList.add("albums-embedded");
+        window.SiteErrors.Ready(null, true);
     }else{
         await loadHeaderFooter();
         await HF_main();
@@ -108,12 +109,4 @@ async function main(){
     await routeFromUrl();
 }
 
-main().catch(error => {
-    console.error(error);
-    const status = document.querySelector("[data-albums-status]");
-    if(status){
-        status.hidden = false;
-        status.classList.add("is-error");
-        status.textContent = error.message;
-    }
-});
+main().catch(error => window.SiteErrors.Handle(error));
