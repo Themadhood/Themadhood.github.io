@@ -1,4 +1,4 @@
-import {loadHeaderFooter, HF_main} from "/GlobalAssets/JS/HeaderFooter.js";
+import {loadHeaderFooter, HF_main} from "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.js";
 import {loadJson, buildAlbumIndex, getRoute, updateRoute, normalizeAlbumId, createLightbox} from "./helpers.js";
 import {buildMenu} from "./menu.js";
 import {renderFeatured} from "./featured.js";
