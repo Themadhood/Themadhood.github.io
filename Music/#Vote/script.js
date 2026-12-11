@@ -1,4 +1,4 @@
-import { loadHeaderFooter, HF_main } from "/GlobalAssets/JS/HeaderFooter.js";
+import { loadHeaderFooter, HF_main } from "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.js";
 import { loadPath } from "/GlobalAssets/JS/OpenJsons.js";
 
 const status = document.querySelector("[data-status]");
@@ -174,7 +174,7 @@ async function Main() {
   await HF_main();
   document.title = "Music Vote | Themadhood's Music";
 
-  const config = await loadPath("/Music/Vote", "config");
+  const config = await loadPath("/Music/%23%23Vote%23%23", "config");
   SetText("[data-eyebrow]", config.eyebrow);
   SetText("[data-title]", config.title);
   SetText("[data-description]", config.description);

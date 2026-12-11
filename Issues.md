@@ -9,10 +9,6 @@
 - [ ] #117: videos
 - [ ] #120: Pequot
 - [ ] #128: Search bar
-- [ ] #129: make a reusable search bar
-- [ ] #130: add search bar to Showcase
-- [ ] #131: add global search bar
-- [ ] #143: Change paths
 - [ ] #183: Add Rates
 - [ ] #184: add quotes to site
 - [ ] #185: update music albums json
@@ -107,63 +103,26 @@
 ## #128: Search bar
 
 - State: open
-- Updated: 2026-04-06T16:34:26Z
+- Updated: 2026-12-11T17:10:18Z
 - URL: https://github.com/Themadhood/Themadhood.github.io/issues/128
 - Labels: None
 
 make a functioning Search bar
 
----
+Make reusable
+- make a .html importable
+- make .js
+- make .css
 
-## #129: make a reusable search bar
+add search bar to Showcase
+- make so its optionally displayed
+- add key to .json's "Search": Bool if it doesn't exist it should default too False
 
-- State: open
-- Updated: 2026-04-06T16:37:27Z
-- URL: https://github.com/Themadhood/Themadhood.github.io/issues/129
-- Labels: None
-
-make a .html importable
-make .js
-make .css
-
----
-
-## #130: add search bar to Showcase
-
-- State: open
-- Updated: 2026-04-06T16:42:27Z
-- URL: https://github.com/Themadhood/Themadhood.github.io/issues/130
-- Labels: None
-
-make so its optionally displayed
-
-add key to .json's "Search": Bool if it doesn't exist it should default too False
-
----
-
-## #131: add global search bar
-
-- State: open
-- Updated: 2026-04-06T16:49:26Z
-- URL: https://github.com/Themadhood/Themadhood.github.io/issues/131
-- Labels: None
-
-add option to search 
-- web page
-- subbranches 
-
-if it has any subbranches it should display as branch and items matching search EX: I search in Pequot for "Decade Search" it displays Media: (Music: "Decade Search Song", Video: "Decade Search Music Video")
-
----
-
-## #143: Change paths
-
-- State: open
-- Updated: 2026-04-08T21:52:20Z
-- URL: https://github.com/Themadhood/Themadhood.github.io/issues/143
-- Labels: enhancement
-
-change paths from absolute to relative and make sure they work
+add global search bar
+- add option to search 
+  - web page
+  - subbranches 
+- if it has any subbranches it should display as branch and items matching search EX: I search in Pequot for "Decade Search" it displays Media: (Music: "Decade Search Song", Video: "Decade Search Music Video")
 
 ---
 
