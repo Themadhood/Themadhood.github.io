@@ -10,7 +10,7 @@
         "logo": "/Music/Assets/Branding/THEMADHOOD Music CIR 500-500.png",
         "background": "/Media/Assets/Branding/THEMADHOOD Media SQ background 1K-1K.jpg",
         "copyright": "© 2026 Themadhood's Music. All rights reserved.",
-        "brandContext": "Themadhood's Music operates under Themadhood Media.",
+        "brandContext": "Part of Themadhood Media",
         "colors": {
             "bg": "#000000",
             "text": "#0a2df8",
@@ -31,11 +31,11 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=music",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=music",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=music"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=music"
             },
             {
                 "label": "Albums",
@@ -43,11 +43,11 @@
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=music"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=music"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=music"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=music"
             }
         ]
     },

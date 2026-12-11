@@ -10,7 +10,7 @@
         "logo": "/Applications/Assets/Branding/THEMADHOOD Applications CIR 500-500.png",
         "background": "/Codes/Assets/Branding/THEMADHOOD Codes SQ background 1K-1K.jpg",
         "copyright": "© 2026 Themadhood's Applications. All rights reserved.",
-        "brandContext": "Themadhood's Applications operates under Themadhood's Codes.",
+        "brandContext": "A Division of Themadhood's Codes",
         "colors": {
             "bg": "#000000",
             "text": "#3a6fa4",
@@ -31,11 +31,11 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=applications",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=applications",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=applications"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=applications"
             },
             {
                 "label": "Projects",
@@ -43,11 +43,11 @@
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=applications"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=applications"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=applications"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=applications"
             }
         ]
     },

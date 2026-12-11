@@ -84,6 +84,26 @@
                     }
                 },
 				{
+					"title": "Budget Predictor",
+					"href": "/GlobalAssets/HTML/Project.html?branch=apps&data-json=Budget-Predictor",
+					"image": "/Apps/Assets/Projects/BudgetPredictor/BudgetPredictor Logo.png",
+					"imageMax": 320,
+					"description": [
+						"A web-based budgeting application designed to track expenses, calculate income, and predict monthly financial balances.",
+						"Compare actual and predicted spending against minimum, average, and maximum expense estimates while projecting future cashflow."
+					],
+					"about": [
+						"A personal financial planning application with customizable budgets, income calculations, expense tracking, and monthly cashflow projections."
+					],
+					"details": {
+						"status": "In Progress",
+						"type": "Web Application",
+                        "statusDetails": [
+                            "Users settings is in develipment"
+                        ]
+					}
+				},
+				{
 					"title": "Project Roos Closet",
 					"href": "/GlobalAssets/HTML/Project.html?branch=apps&data-json=Closet-App",
 					"image": "",

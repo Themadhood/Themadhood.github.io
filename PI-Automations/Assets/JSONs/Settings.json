@@ -10,7 +10,7 @@
         "logo": "/PI-Automations/Assets/Branding/THEMADHOOD PI Automations CIR 500-500.png",
         "background": "/Codes/Assets/Branding/THEMADHOOD Codes SQ background 1K-1K.jpg",
         "copyright": "© 2026 Themadhood's PI Automations. All rights reserved.",
-        "brandContext": "Themadhood's PI Automations operates under Themadhood's PI Solutions.",
+        "brandContext": "Part of Themadhood's PI Solutions",
         "colors": {
             "bg": "#000000",
             "text": "#d05405",
@@ -31,19 +31,19 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=pi-automations",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=pi-automations",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=pi-automations"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=pi-automations"
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=pi-automations"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=pi-automations"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=pi-automations"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=pi-automations"
             }
         ]
     },

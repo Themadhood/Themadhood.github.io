@@ -10,7 +10,7 @@
         "logo": "/Games/Assets/Branding/THEMADHOOD Games CIR 500-500.png",
         "background": "/Codes/Assets/Branding/THEMADHOOD Codes SQ background 1K-1K.jpg",
         "copyright": "© 2026 Themadhood's Games. All rights reserved.",
-        "brandContext": "Themadhood's Games operates under Themadhood's Applications.",
+        "brandContext": "Part of Themadhood's Applications",
         "colors": {
             "bg": "#000000",
             "text": "#f05201",
@@ -31,23 +31,23 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=games",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=games",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=games"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=games"
             },
             {
                 "label": "Projects",
-                "href": "/GlobalAssets/HTML/Showcase.html?branch=Games&data-json=Projects"
+                "href": "/GlobalAssets/Pages/Showcase/Classic/Showcase.html?branch=Games&data-json=Projects"
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=games"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=games"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=games"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=games"
             }
         ]
     },

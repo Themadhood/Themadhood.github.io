@@ -10,7 +10,7 @@
         "logo": "/PI-Relays/Assets/Branding/THEMADHOOD PI Relays CIR 500-500.png",
         "background": "/Codes/Assets/Branding/THEMADHOOD Codes SQ background 1K-1K.jpg",
         "copyright": "© 2026 Themadhood's PI Relays. All rights reserved.",
-        "brandContext": "Themadhood's PI Relays operates under Themadhood's PI Solutions.",
+        "brandContext": "Part of Themadhood's PI Solutions",
         "colors": {
             "bg": "#000000",
             "text": "#f5c43e",
@@ -31,19 +31,19 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=pi-relays",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=pi-relays",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=pi-relays"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=pi-relays"
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=pi-relays"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=pi-relays"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=pi-relays"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=pi-relays"
             }
         ]
     },

@@ -10,7 +10,7 @@
         "logo": "/Videos/Assets/Branding/THEMADHOOD Videos CIR 500-500.png",
         "background": "/Media/Assets/Branding/THEMADHOOD Media SQ background 1K-1K.jpg",
         "copyright": "© 2026 Themadhood's Videos. All rights reserved.",
-        "brandContext": "Themadhood's Videos operates under Themadhood Media.",
+        "brandContext": "Part of Themadhood Media",
         "colors": {
             "bg": "#000000",
             "text": "#b70304",
@@ -31,11 +31,11 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=videos",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=videos",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=videos"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=videos"
             },
             {
                 "label": "Videos",
@@ -43,11 +43,11 @@
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=videos"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=videos"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=videos"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=videos"
             }
         ]
     },

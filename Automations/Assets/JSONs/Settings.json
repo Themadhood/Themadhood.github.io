@@ -10,7 +10,7 @@
         "logo": "/Automations/Assets/Branding/THEMADHOOD Automations CIR 500-500.png",
         "background": "/Codes/Assets/Branding/THEMADHOOD Codes SQ background 1K-1K.jpg",
         "copyright": "© 2026 Themadhood's Automations. All rights reserved.",
-        "brandContext": "Themadhood's Automations operates under Themadhood Systems.",
+        "brandContext": "Part of Themadhood Systems",
         "colors": {
             "bg": "#000000",
             "text": "#e86c25",
@@ -31,23 +31,23 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=automations",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=automations",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=automations"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=automations"
             },
             {
                 "label": "Projects",
-                "href": "/GlobalAssets/HTML/Showcase.html?branch=automations&data-json=Projects"
+                "href": "/GlobalAssets/Pages/Showcase/Classic/Showcase.html?branch=automations&data-json=Projects"
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=automations"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=automations"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=automations"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=automations"
             }
         ]
     },

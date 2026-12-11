@@ -10,7 +10,7 @@
         "logo": "/PI-Solutions/Assets/Branding/THEMADHOOD PI Solutions CIR 500-500.png",
         "background": "/Codes/Assets/Branding/THEMADHOOD Codes SQ background 1K-1K.jpg",
         "copyright": "© 2026 Themadhood's PI Solutions. All rights reserved.",
-        "brandContext": "Themadhood's PI Solutions operates under Themadhood's Codes.",
+        "brandContext": "A Division of Themadhood's Codes",
         "colors": {
             "bg": "#000000",
             "text": "#10cb0a",
@@ -31,19 +31,19 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=pi-solutions",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=pi-solutions",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=pi-solutions"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=pi-solutions"
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=pi-solutions"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=pi-solutions"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=pi-solutions"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=pi-solutions"
             }
         ]
     },

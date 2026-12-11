@@ -10,7 +10,7 @@
         "logo": "/Codes/Assets/Branding/THEMADHOOD Codes CIR 500-500.png",
         "background": "/Codes/Assets/Branding/THEMADHOOD Codes SQ background 1K-1K.jpg",
         "copyright": "© 2026 Themadhood's Codes. All rights reserved.",
-        "brandContext": "Themadhood's Codes operates as a parent entity for affiliated projects.",
+        "brandContext": "A Division of Themadhood Pequot",
         "colors": {
             "bg": "#000000",
             "text": "#f5f5f5",
@@ -31,11 +31,11 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=codes",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=codes",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=codes"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=codes"
             },
             {
                 "label": "Projects",
@@ -43,7 +43,7 @@
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=codes"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=codes"
             },
             {
                 "label": "Store",
@@ -51,7 +51,7 @@
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=codes"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=codes"
             }
         ]
     },

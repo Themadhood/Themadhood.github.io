@@ -10,7 +10,7 @@
         "logo": "/Photos/Assets/Branding/THEMADHOOD Photos CIR 500-500.png",
         "background": "/Media/Assets/Branding/THEMADHOOD Media SQ background 1K-1K.jpg",
         "copyright": "© 2026 Themadhood's Photos. All rights reserved.",
-        "brandContext": "Themadhood's Photos operates under Themadhood Media.",
+        "brandContext": "Part of Themadhood Media",
         "colors": {
             "bg": "#000000",
             "text": "#f5c43e",
@@ -31,23 +31,23 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=photos",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=photos",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=photos"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=photos"
             },
             {
                 "label": "Gallery",
-                "href": "/GlobalAssets/HTML/Showcase.html?branch=photos&data-json=Gallery"
+                "href": "/GlobalAssets/Pages/Showcase/Classic/Showcase.html?branch=photos&data-json=Gallery"
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=photos"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=photos"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=photos"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=photos"
             }
         ]
     },

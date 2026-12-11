@@ -10,7 +10,7 @@
         "logo": "/Coding-Foundations/Assets/Branding/THEMADHOOD Coding Foundations CIR 500-500.png",
         "background": "/Codes/Assets/Branding/THEMADHOOD Codes SQ background 1K-1K.jpg",
         "copyright": "© 2026 Themadhood's Coding Foundations. All rights reserved.",
-        "brandContext": "Themadhood's Coding Foundations operates under Themadhood Systems.",
+        "brandContext": "Part of Themadhood Systems",
         "colors": {
             "bg": "#000000",
             "text": "#2f3e8f",
@@ -31,23 +31,23 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=coding-foundations",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=coding-foundations",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=coding-foundations"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=coding-foundations"
             },
             {
                 "label": "Projects",
-                "href": "/GlobalAssets/HTML/Showcase.html?branch=coding-foundations&data-json=Projects"
+                "href": "/GlobalAssets/Pages/Showcase/Classic/Showcase.html?branch=coding-foundations&data-json=Projects"
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=coding-foundations"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=coding-foundations"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=coding-foundations"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=coding-foundations"
             }
         ]
     },

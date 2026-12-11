@@ -10,7 +10,7 @@
         "logo": "/Goods/Assets/Branding/THEMADHOOD Goods CIR 500-500.png",
         "background": "/Goods/Assets/Branding/THEMADHOOD Goods SQ background 1K-1K.jpg",
         "copyright": "© 2026 Themadhood's Goods. All rights reserved.",
-        "brandContext": "Themadhood's Goods operates as a parent entity for affiliated projects.",
+        "brandContext": "A Division of Themadhood Pequot",
         "colors": {
             "bg": "#000000",
             "text": "#f5f5f5",
@@ -31,15 +31,15 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=goods",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=goods",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=goods"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=goods"
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=goods"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=goods"
             },
             {
                 "label": "Discontinued",
@@ -47,7 +47,7 @@
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=goods"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=goods"
             }
         ]
     },

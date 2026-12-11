@@ -10,7 +10,7 @@
         "logo": "/Executables/Assets/Branding/THEMADHOOD Executables CIR 500-500.png",
         "background": "/Codes/Assets/Branding/THEMADHOOD Codes SQ background 1K-1K.jpg",
         "copyright": "© 2026 Themadhood's Executables. All rights reserved.",
-        "brandContext": "Themadhood's Executables operates under Themadhood's Applications.",
+        "brandContext": "Part of Themadhood's Applications",
         "colors": {
             "bg": "#000000",
             "text": "#c51608",
@@ -31,23 +31,23 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=executables",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=executables",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=executables"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=executables"
             },
             {
                 "label": "Projects",
-                "href": "/GlobalAssets/HTML/Showcase.html?branch=executables&data-json=Projects"
+                "href": "/GlobalAssets/Pages/Showcase/Classic/Showcase.html?branch=executables&data-json=Projects"
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=executables"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=executables"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=executables"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=executables"
             }
         ]
     },

@@ -10,7 +10,7 @@
         "logo": "/PI-Utilities/Assets/Branding/THEMADHOOD PI Utilities CIR 500-500.png",
         "background": "/Codes/Assets/Branding/THEMADHOOD Codes SQ background 1K-1K.jpg",
         "copyright": "© 2026 Themadhood's PI Utilities. All rights reserved.",
-        "brandContext": "Themadhood's PI Utilities operates under Themadhood's PI Solutions.",
+        "brandContext": "Part of Themadhood's PI Solutions",
         "colors": {
             "bg": "#000000",
             "text": "#307e7d",
@@ -31,23 +31,23 @@
         }
     },
     "nav": {
-        "homePath": "/index.html?branch=pi-utilities",
+        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=pi-utilities",
         "items": [
             {
                 "label": "Home",
-                "href": "/index.html?branch=pi-utilities"
+                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=pi-utilities"
             },
             {
                 "label": "Projects",
-                "href": "/GlobalAssets/HTML/Showcase.html?branch=PI-Utilities&data-json=Projects"
+                "href": "/GlobalAssets/Pages/Showcase/Classic/Showcase.html?branch=PI-Utilities&data-json=Projects"
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/HTML/BizCard.html?branch=pi-utilities"
+                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=pi-utilities"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/HTML/Links.html?branch=pi-utilities"
+                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=pi-utilities"
             }
         ]
     },
