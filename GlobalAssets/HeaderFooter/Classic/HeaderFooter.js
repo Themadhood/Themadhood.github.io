@@ -254,6 +254,7 @@ export async function HF_main(){
 	applyBranchColors(settings);
 	setFaviconFromLogo(settings);
 
+	window.SiteErrors?.Ready(settings);
 	return {branch, settings};
 }
 

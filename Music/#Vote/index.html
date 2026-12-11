@@ -38,6 +38,7 @@
   </main>
 
   <div id="shared-footer"></div>
-  <script type="module" src="./script.js"></script>
+  <script src="/GlobalAssets/ErrorHandling/ErrorHandler.js" onerror="location.replace('/GlobalAssets/Pages/Error/Fatal.html')"></script>
+  <script type="module" src="./script.js" onerror="window.SiteErrors.Fatal('MODULE_LOAD_FAILED')"></script>
 </body>
 </html>

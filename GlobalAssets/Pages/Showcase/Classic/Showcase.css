@@ -403,18 +403,3 @@ a{color:inherit}
 
 
 
-/* keep footer at botom*/
-body{
-	min-height:100vh;
-	display:flex;
-	flex-direction:column;
-}
-
-.container{
-	flex:1;
-	width:100%
-}
-
-.footer-layout{
-	margin-top:auto;
-}

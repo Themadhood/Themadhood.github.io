@@ -183,7 +183,4 @@ async function Main() {
   SetStatus("");
 }
 
-Main().catch(error => {
-  console.error("Music vote page failed:", error);
-  SetStatus(`Unable to load the voting page: ${error.message}`, true);
-});
+Main().catch(error => window.SiteErrors.Handle(error));

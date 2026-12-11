@@ -874,24 +874,4 @@ async function main(){
 }
 
 
-main().catch(err => {
-  console.error(err);
-
-  const host = document.querySelector("[data-projects-sections]");
-
-  if(host){
-    host.innerHTML = "";
-
-    const card = document.createElement("div");
-    card.className = "card projects-empty";
-
-    const title = document.createElement("h2");
-    title.textContent = "Projects failed to load";
-
-    const message = document.createElement("p");
-    message.textContent = err.message;
-
-    card.append(title, message);
-    host.appendChild(card);
-  }
-});
+main().catch(error => window.SiteErrors.Handle(error));

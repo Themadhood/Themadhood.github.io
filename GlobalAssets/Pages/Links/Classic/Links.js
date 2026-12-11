@@ -231,7 +231,4 @@ async function main() {
 	}
 }
 
-main().catch(err=>{
-  console.error(err);
-  document.body.innerHTML = `<div class="container"><h1>Site failed to load</h1><p>${err.message}</p></div>`;
-});
+main().catch(error => window.SiteErrors.Handle(error));

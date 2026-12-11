@@ -195,3 +195,21 @@
 .topbar .nav-toggle:hover span,.topbar .nav-toggle:focus-visible span{background:var(--text);}
 .topbar .nav a{color:#fff;border:0;}
 .topbar .nav a:hover,.topbar .nav a:focus-visible{color:var(--topbar-text);}
+
+/* Shared sticky footer: normal document flow, including short error pages. */
+body:has(> #shared-footer):not(.albums-embedded){
+  box-sizing:border-box;
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+}
+body:has(> #shared-footer):not(.albums-embedded) > *{
+  flex-shrink:0;
+}
+body:has(> #shared-footer):not(.albums-embedded) > .container{
+  width:100%;
+}
+body:not(.albums-embedded) > #shared-footer{
+  margin-top:auto;
+}
