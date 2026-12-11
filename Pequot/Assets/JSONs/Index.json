@@ -47,6 +47,17 @@
 			"icon": ""
 			}
         ]
+    },
+    "contact": {
+        "enabled": true,
+        "title": "Contact",
+        "body": ["For general inquiries or assistance finding the appropriate branch, contact Themadhood Pequot."],
+        "showEmail": true
+    },
+    "services": {
+        "enabled": true,
+        "title": "Custom Services & Freelance",
+        "body": ["Custom projects and freelance requests are reviewed through Themadhood Pequot and routed to the appropriate branch when applicable."],
+        "links": [{"label": "Request a Service", "href": ""}]
     }
-
 }

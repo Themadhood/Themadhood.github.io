@@ -14,8 +14,53 @@ function renderHeroHeadshot(settings){
 	headshotImg.alt = `${settings.brand?.title || "Profile"} headshot`;
 }
 
+function RenderContact(page, settings){
+  const host = document.querySelector("#contact");
+  if (!host) return;
+  host.replaceChildren();
+  const email = String(settings.brand?.email || "").trim();
+  for (const [key, config] of [["contact", page.contact], ["services", page.services]]) {
+    if (config?.enabled !== true) continue;
+    const section = document.createElement("div");
+    const body = Array.isArray(config.body) ? config.body : [];
+    const links = (Array.isArray(config.links) ? config.links : []).filter(link => typeof link?.href === "string" && link.href.trim() && link.label);
+    const showEmail = key === "contact" && config.showEmail === true && email;
+    if (!body.some(p => typeof p === "string" && p.trim()) && !links.length && !showEmail) continue;
+    if (config.title) {
+      const title = document.createElement("h2");
+      title.textContent = config.title;
+      section.appendChild(title);
+    }
+    for (const text of body) {
+      if (typeof text !== "string" || !text.trim()) continue;
+      const p = document.createElement("p");
+      p.textContent = text;
+      section.appendChild(p);
+    }
+    const actions = document.createElement("div");
+    actions.className = "contact-actions";
+    if (showEmail) {
+      const a = document.createElement("a");
+      a.href = "mailto:" + email;
+      a.textContent = email;
+      actions.appendChild(a);
+    }
+    for (const link of links) {
+      const a = document.createElement("a");
+      a.className = "contact-button";
+      a.href = link.href.trim();
+      a.textContent = link.label;
+      actions.appendChild(a);
+    }
+    if (actions.childElementCount) section.appendChild(actions);
+    host.appendChild(section);
+  }
+  host.hidden = !host.childElementCount;
+}
+
 function renderHome(indexData,settings){
   const page = indexData || {};
+  RenderContact(page, settings);
   const heroBg = document.querySelector("[data-hero-bg]");
   if(heroBg && settings.brand?.background){
     heroBg.style.backgroundImage = `url("${settings.brand.background}")`;

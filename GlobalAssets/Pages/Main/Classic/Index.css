@@ -123,4 +123,13 @@ a{color:inherit}
 .branch.clickable:hover{
   transform:translateY(-2px);
   box-shadow:0 4px 12px rgba(0,0,0,.25);
+}
 
+/* Contact and services */
+.contact-section{margin-top:14px;scroll-margin-top:calc(var(--header-height, 0px) + 14px);}
+.contact-section[hidden]{display:none;}
+.contact-section > div + div{margin-top:20px;padding-top:20px;border-top:1px solid var(--border);}
+.contact-section p + p{margin-top:10px;}
+.contact-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px;overflow-wrap:anywhere;}
+.contact-actions a{color:var(--link-color);}
+.contact-actions .contact-button{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--button-bg);color:var(--button-text);text-decoration:none;border:1px solid var(--border);}
