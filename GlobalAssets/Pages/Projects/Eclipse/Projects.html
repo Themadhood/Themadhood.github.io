@@ -34,12 +34,7 @@
         </aside>
 
         <main class="projects-page" id="projects-content">
-            <div class="nl-projects-intro">
-                <nav class="nl-breadcrumbs" aria-label="Project location" data-projects-breadcrumbs></nav>
-                <h1 data-projects-heading>Project Explorer</h1>
-                <p data-projects-description>Choose a branch to explore its work.</p>
-            </div>
-
+            <!-- Global project search stays above the selected branch context. -->
             <!-- Search includes all projects loaded under this root branch. Status filter applies to search results. -->
             <div class="nl-project-controls" data-project-controls>
                 <!-- SearchBar.js injects a reusable, accessible search input here. -->
@@ -50,6 +45,14 @@
                         <option value="">All statuses</option>
                     </select>
                 </label>
+            </div>
+
+
+            <!-- The breadcrumb and heading describe only the viewed branch. -->
+            <div class="nl-projects-intro">
+                <nav class="nl-breadcrumbs" aria-label="Project location" data-projects-breadcrumbs></nav>
+                <h1 data-projects-heading>Project Explorer</h1>
+                <p data-projects-description>Choose a branch to explore its work.</p>
             </div>
 
             <!-- JS replaces this content when the selected branch changes. -->

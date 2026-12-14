@@ -874,6 +874,18 @@ function EclipseLineage(root, target, path = []) {
   return null;
 }
 
+/**
+ * Present the root Pequot identity consistently with other branch names.
+ * Keep every child branch's configured capitalization and title unchanged.
+ */
+function EclipseNodeName(node) {
+  const name = String(node?.title || node?.branch || "Branch").trim();
+  if (node === eclipseRootNode && String(node?.branch || "").toLowerCase() === "pequot") {
+    return "Themadhood Pequot";
+  }
+  return name;
+}
+
 function RenderEclipseHeading(node) {
   const data = node?.data || {};
   const heading = document.querySelector("[data-projects-heading]");
@@ -887,7 +899,7 @@ function RenderEclipseHeading(node) {
   const configuredTitle = String(data.title || "").trim();
   const displayTitle = configuredTitle && configuredTitle.toLowerCase() !== "projects"
     ? configuredTitle
-    : String(node?.title || "Explore Themadhood");
+    : EclipseNodeName(node);
   if (heading) heading.textContent = displayTitle;
   if (description) {
     const value = data.description ?? data.body ?? "";
@@ -907,7 +919,7 @@ function RenderEclipseHeading(node) {
       breadcrumbs.appendChild(separator);
     }
 
-    const label = String(entry.title || entry.branch || "Branch");
+    const label = EclipseNodeName(entry);
     if (index === chain.length - 1 || !isRenderableNode(entry)) {
       const span = document.createElement("span");
       span.textContent = label;
@@ -944,7 +956,7 @@ function BuildEclipseProjectIndex(root) {
   function VisitNode(node, path = []) {
     if (!node) return;
 
-    const branchPath = [...path, String(node.title || node.branch || "Branch")];
+    const branchPath = [...path, EclipseNodeName(node)];
 
     for (const section of (Array.isArray(node.data?.sections) ? node.data.sections : [])) {
       for (const item of (Array.isArray(section?.items) ? section.items : [])) {
@@ -960,6 +972,7 @@ function BuildEclipseProjectIndex(root) {
           item,
           status,
           branchPath: branchPath.join(" / "),
+          branchName: EclipseNodeName(node),
           // An index that can match project text, branch, section, and metadata.
           searchText: CollectSearchText({
             branch: branchPath,
@@ -1022,22 +1035,23 @@ function RenderEclipseSearchResults(query, status) {
     breadcrumb.replaceChildren();
     const crumb = document.createElement("span");
     crumb.className = "nl-current-crumb";
-    crumb.textContent = eclipseRootNode?.title || "Themadhood";
+    crumb.textContent = EclipseNodeName(eclipseRootNode);
     breadcrumb.appendChild(crumb);
   }
 
-  // Group results by their original branch and section. No JSON is rewritten.
+  // Group results by their source node, using its short branch name.
+  // The full hierarchy remains available to the search index but is not
+  // repeated in the visible result heading.
   const grouped = new Map();
   for (const record of matches) {
-    const key = record.branchPath + " / " + (record.section.title || "Projects");
-    if (!grouped.has(key)) {
-      grouped.set(key, {
-        title: key,
+    if (!grouped.has(record.node)) {
+      grouped.set(record.node, {
+        title: record.branchName,
         description: "",
         items: []
       });
     }
-    grouped.get(key).items.push(record.item);
+    grouped.get(record.node).items.push(record.item);
   }
 
   const sections = [...grouped.values()];

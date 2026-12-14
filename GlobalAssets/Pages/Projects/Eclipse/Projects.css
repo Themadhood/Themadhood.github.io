@@ -435,3 +435,13 @@ body.projects-eclipse {
         padding-right: 20px;
     }
 }
+
+/* Site-wide search is distinct from the branch being viewed below it. */
+.projects-eclipse .nl-project-controls {
+    padding: 0 0 27px;
+    margin: 0 0 33px;
+    border-bottom: 1px solid var(--border, #34343c);
+}
+.projects-eclipse .nl-projects-intro {
+    margin-top: 0;
+}
