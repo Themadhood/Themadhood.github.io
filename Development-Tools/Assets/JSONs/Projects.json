@@ -55,7 +55,7 @@
 				{
 					"title": "Directory Inventory",
 					"href": "/GlobalAssets/HTML/Project.html?branch=development-tools&data-json=Directory-Inventory",
-					"image": "/Development-Tools/Assets/Projects/DirectoryInventory/DirectoryInventoryIcon.png",
+					"image": "/Codes/Assets/Branding/THEMADHOOD Codes CIR 500-500.png",
 					"imageMax": 200,
 					"description": [
 						"A utility for generating inventories of files and folders from a selected directory.",
