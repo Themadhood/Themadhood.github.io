@@ -7,6 +7,7 @@
   <link rel="icon" data-site-favicon href="">
   <link rel="stylesheet" href="/GlobalAssets/HeaderFooter/Classic/HeaderFooter.css" />
   <link rel="stylesheet" href="/GlobalAssets/Pages/Showcase/Classic/Showcase.css" />
+  <link rel="stylesheet" href="/GlobalAssets/JS/SearchBar.css" />
   <link rel="stylesheet" href="/GlobalAssets/Pages/Projects/Classic/Projects.css" />
   <title>Themadhood Projects</title>
 </head>
@@ -16,12 +17,35 @@
 
   <div class="container projects-layout" style="padding-top:22px">
     <aside class="projects-sidebar">
-      <nav class="projects-menu card" data-projects-menu hidden>
+      <div class="classic-projects-mobile-bar">
+        <button class="classic-mobile-menu-toggle" type="button" data-mobile-menu-toggle
+                aria-controls="classic-projects-menu" aria-expanded="false">
+          Browse branches <span aria-hidden="true">▾</span>
+        </button>
+      </div>
+      <nav id="classic-projects-menu" class="projects-menu card" data-projects-menu hidden>
         <div class="projects-menu-tree" data-projects-menu-tree></div>
       </nav>
     </aside>
 
     <main class="projects-page">
+      <!-- Search all loaded descendant projects without changing branch context. -->
+      <div class="classic-project-controls" data-project-controls>
+        <div class="classic-search-field" data-global-search></div>
+        <label class="classic-status-field">
+          <span>Status</span>
+          <select data-project-status-filter>
+            <option value="">All statuses</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- Branch heading and navigable ancestor breadcrumbs. -->
+      <div class="classic-project-intro">
+        <nav class="classic-breadcrumbs" aria-label="Project location" data-projects-breadcrumbs></nav>
+        <h1 data-projects-heading>Projects</h1>
+        <p data-projects-description></p>
+      </div>
       <div class="grid" data-projects-sections></div>
     </main>
   </div>
