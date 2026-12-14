@@ -23,6 +23,13 @@ function AddLink(parent,href,label,className){
 function RenderHero(page,settings){
   setText(document.querySelector("[data-hero-headline]"),page.hero?.headline||settings.brand?.title||"Themadhood");
   setText(document.querySelector("[data-brand-context]"),settings.brand?.brandContext||"Themadhood Network");
+  const image=document.querySelector("[data-hero-image]");
+  const imagePath=String(settings.brand?.background||"").trim();
+  if(image){
+    image.hidden=!imagePath;
+    if(imagePath) image.src=imagePath;
+    else image.removeAttribute("src");
+  }
   const host=document.querySelector("[data-hero-body]");
   const paragraphs=Nonempty(page.hero?.body);
   host.replaceChildren();
