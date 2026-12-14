@@ -76,3 +76,11 @@ body.newlook-home{margin:0;padding-top:var(--header-height,0px);background:var(-
 .newlook-home .nl-section-body p{margin:0 0 16px}
 .newlook-home .nl-item-icon{width:48px;height:48px;object-fit:contain;margin-bottom:14px}
 .newlook-home .nl-item-note{margin-top:12px!important;font-size:14px!important}
+
+/* Visible, one-click email fallback when no mailto handler is configured. */
+.newlook-home .nl-email-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px;max-width:100%}
+.newlook-home .nl-email-address{color:var(--nl-ink);overflow-wrap:anywhere;flex-basis:100%;text-align:right;user-select:text}
+.newlook-home .nl-copy-email{font:inherit;font-weight:750;cursor:pointer;border-radius:0}
+.newlook-home .nl-email-status{color:var(--nl-copy);font-size:14px;line-height:1.4;flex-basis:100%;text-align:right}
+.newlook-home .nl-email-status:empty{display:none}
+@media(max-width:950px){.newlook-home .nl-email-actions{justify-content:flex-start}.newlook-home .nl-email-address,.newlook-home .nl-email-status{text-align:left}}
