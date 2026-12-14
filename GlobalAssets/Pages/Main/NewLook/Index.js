@@ -153,42 +153,12 @@ function RenderMiddleSections(page,settings){
     visibleIndex++;
   }
 }
-async function CopyEmailAddress(email,status){
-  let copied=false;
-  try{
-    if(navigator.clipboard?.writeText){
-      await navigator.clipboard.writeText(email);
-      copied=true;
-    }
-  }catch(error){console.warn("Clipboard API unavailable",error);}
-  if(!copied){
-    const field=document.createElement("textarea");
-    field.value=email;
-    field.setAttribute("readonly","");
-    field.style.cssText="position:fixed;left:-9999px;top:0;opacity:0";
-    document.body.appendChild(field);
-    field.select();
-    try{copied=document.execCommand("copy");}
-    catch(error){console.warn("Clipboard fallback unavailable",error);}
-    field.remove();
-  }
-  status.textContent=copied?"Email address copied! Paste it into your email app.":"Unable to copy automatically. Select the email address shown above to copy it.";
-}
-function AddEmailActions(actions,email,contact,settings){
+function AddEmailActions(actions,email,contact){
   const group=document.createElement("div");
   group.className="nl-email-actions";
-  const address=AddText(group,"span",email,"nl-email-address");
-  address.title="Email address";
+  const address=AddLink(group,"mailto:"+email,email,"nl-email-address");
+  address.title="Email "+email;
   AddLink(group,"mailto:"+email,contact?.emailLabel||"Open email app ↗","nl-button");
-  const copy=document.createElement("button");
-  copy.type="button";
-  copy.className="nl-button nl-copy-email";
-  copy.textContent="Copy email";
-  const status=AddText(group,"span","","nl-email-status");
-  status.setAttribute("role","status");
-  status.setAttribute("aria-live","polite");
-  copy.addEventListener("click",()=>{void CopyEmailAddress(email,status);});
-  group.insertBefore(copy,status);
   actions.appendChild(group);
 }
 function RenderContact(page,settings){
@@ -213,7 +183,7 @@ function RenderContact(page,settings){
       type==="link"||type==="text"?"nl-text-link":"nl-button");
   }
   if(contact?.showEmail===true&&email){
-    AddEmailActions(actions,email,contact,settings);
+    AddEmailActions(actions,email,contact);
   }
   const copy=unified?Nonempty(contact.body):Nonempty([...(contact?.body||[]),...(services?.body||[])]);
   if(!copy.length&&!actions.childElementCount){section.hidden=true;return;}
