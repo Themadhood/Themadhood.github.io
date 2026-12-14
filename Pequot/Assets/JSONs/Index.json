@@ -66,6 +66,7 @@
     },
     "about": {
         "title": "ABOUT US",
+        "eyebrow": "about / pequot",
         "body": [
             "Themadhood Pequot is both the parent brand of the Themadhood ecosystem and the creator name used across its projects. While individual branches may operate under their own identities, Themadhood Pequot remains the common point of attribution and public presence.",
             "",
@@ -73,7 +74,8 @@
         ]
     },
     "branches": {
-        "title": "Themadhood Pequot",
+        "title": "THEMADHOOD PEQUOT",
+        "eyebrow": "branches / pequot",
         "description": "Themadhood Pequot connects the network's creative, technical, and commercial divisions under one shared identity. Each division maintains its own focus while remaining part of the larger Themadhood network.",
         "items": [
             {
