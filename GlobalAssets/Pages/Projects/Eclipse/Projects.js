@@ -1,8 +1,8 @@
 /**
- * Projects/NewLook uses the existing tested Projects renderer and branch-tree
+ * Projects/Eclipse uses the existing tested Projects renderer and branch-tree
  * behavior. This copy intentionally keeps selection, JSON loading, embedded
  * pages, gallery lightbox, and deep-link handling identical to Classic.
- * Appearance is controlled by Projects/NewLook/Projects.css.
+ * Appearance is controlled by Projects/Eclipse/Projects.css.
  */
 import { loadHeaderFooter, HF_main } from "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.js";
 import { loadBranch, loadPath } from "/GlobalAssets/JS/OpenJsons.js";
@@ -768,10 +768,7 @@ function closeSiblingProjectDropdowns(details){
 
 
 function selectNode(node, activeState, lightbox){
-  if(!isRenderableNode(node)) return;
-  activeState.node = node;
-  renderProjectNode(node, lightbox);
-  updateActiveMenuButtons(node);
+  SelectEclipseNode(node, activeState, lightbox);
 }
 
 
@@ -845,6 +842,172 @@ function renderProjectMenu(rootNode, activeState, lightbox){
 }
 
 
+
+// -----------------------------------------------------------------------------
+// Eclipse display state. Selection stays inside the inherited Pequot tree.
+// Do not update the URL: the root branch context is intentional.
+// -----------------------------------------------------------------------------
+let eclipseSelectedNode = null;
+let eclipseRootNode = null;
+let eclipseLightbox = null;
+
+function EclipseLineage(root, target, path = []) {
+  if (!root) return null;
+  const lineage = [...path, root];
+  if (root === target) return lineage;
+
+  for (const child of root.children || []) {
+    const found = EclipseLineage(child, target, lineage);
+    if (found) return found;
+  }
+
+  return null;
+}
+
+function RenderEclipseHeading(node) {
+  const data = node?.data || {};
+  const heading = document.querySelector("[data-projects-heading]");
+  const description = document.querySelector("[data-projects-description]");
+  const breadcrumbs = document.querySelector("[data-projects-breadcrumbs]");
+  const chain = EclipseLineage(eclipseRootNode, node) || (node ? [node] : []);
+
+  // The JSON's top-level title and description can describe any media type.
+  // If missing, use the selected branch name. Never append "Projects".
+  if (heading) heading.textContent = String(data.title || node?.title || "Explore Themadhood");
+  if (description) {
+    const value = data.description ?? data.body ?? "";
+    const lines = Array.isArray(value) ? value : [value];
+    description.textContent = lines.filter(v => typeof v === "string" && v.trim()).join(" ");
+    description.hidden = !description.textContent;
+  }
+
+  if (!breadcrumbs) return;
+  breadcrumbs.replaceChildren();
+
+  chain.forEach((entry, index) => {
+    if (index) {
+      const separator = document.createElement("span");
+      separator.textContent = "/";
+      separator.setAttribute("aria-hidden", "true");
+      breadcrumbs.appendChild(separator);
+    }
+
+    const label = String(entry.title || entry.branch || "Branch");
+    if (index === chain.length - 1 || !isRenderableNode(entry)) {
+      const span = document.createElement("span");
+      span.textContent = label;
+      if (index === chain.length - 1) {
+        span.className = "nl-current-crumb";
+        span.setAttribute("aria-current", "location");
+      }
+      breadcrumbs.appendChild(span);
+    } else {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      button.addEventListener("click", () => {
+        const activeState = { node: entry };
+        SelectEclipseNode(entry, activeState, eclipseLightbox);
+      });
+      breadcrumbs.appendChild(button);
+    }
+  });
+}
+
+function EclipseAvailableStatuses(data) {
+  const statuses = new Set();
+  for (const section of (Array.isArray(data?.sections) ? data.sections : [])) {
+    for (const item of (Array.isArray(section?.items) ? section.items : [])) {
+      const value = String(item?.details?.Status ?? item?.details?.status ?? item?.status ?? "").trim();
+      if (value) statuses.add(value);
+    }
+  }
+  return [...statuses].sort((a, b) => a.localeCompare(b));
+}
+
+function RefreshEclipseStatuses(data) {
+  const input = document.querySelector("[data-project-status-filter]");
+  if (!input) return;
+  input.replaceChildren(new Option("All statuses", ""));
+  EclipseAvailableStatuses(data).forEach(status => input.add(new Option(status, status)));
+}
+
+function FilterEclipseData(data) {
+  const search = String(document.querySelector("[data-project-search]")?.value || "").trim().toLowerCase();
+  const status = String(document.querySelector("[data-project-status-filter]")?.value || "").trim().toLowerCase();
+  if (!search && !status) return data;
+
+  const sections = (Array.isArray(data?.sections) ? data.sections : [])
+    .map(section => ({
+      ...section,
+      items: (Array.isArray(section.items) ? section.items : []).filter(item => {
+        const itemStatus = String(item?.details?.Status ?? item?.details?.status ?? item?.status ?? "").trim().toLowerCase();
+        const words = [item?.title, item?.name, item?.description, item?.about]
+          .flatMap(v => Array.isArray(v) ? v : [v])
+          .filter(v => typeof v === "string")
+          .join(" ")
+          .toLowerCase();
+        return (!search || words.includes(search)) && (!status || itemStatus === status);
+      })
+    }))
+    .filter(section => section.items.length > 0);
+
+  return { ...data, sections };
+}
+
+function RenderEclipseSelection() {
+  const node = eclipseSelectedNode;
+  if (!node) return;
+
+  if (hasSections(node.data)) {
+    const filtered = FilterEclipseData(node.data);
+    const controls = document.querySelector("[data-project-controls]");
+    if (controls) controls.hidden = false;
+    if (filtered.sections.length) {
+      renderProjects(filtered, eclipseLightbox);
+    } else {
+      const host = clearProjectHost();
+      const message = document.createElement("p");
+      message.className = "nl-no-results";
+      message.textContent = "No projects match these filters.";
+      host?.appendChild(message);
+    }
+  } else {
+    const controls = document.querySelector("[data-project-controls]");
+    if (controls) controls.hidden = true;
+    renderProjectNode(node, eclipseLightbox);
+  }
+}
+
+function SelectEclipseNode(node, activeState, lightbox) {
+  if (!isRenderableNode(node)) return;
+  eclipseSelectedNode = node;
+  eclipseLightbox = lightbox;
+  activeState.node = node;
+  const search = document.querySelector("[data-project-search]");
+  if (search) search.value = "";
+  RefreshEclipseStatuses(node.data);
+  const status = document.querySelector("[data-project-status-filter]");
+  if (status) status.value = "";
+  RenderEclipseHeading(node);
+  RenderEclipseSelection();
+  updateActiveMenuButtons(node);
+
+  // On phones the navigation closes after a selection, making room for content.
+  if (window.matchMedia("(max-width: 1000px)").matches) {
+    SetEclipseMobileMenu(false);
+  }
+}
+
+function SetEclipseMobileMenu(open) {
+  const menu = document.querySelector("[data-projects-menu]");
+  const toggle = document.querySelector("[data-mobile-menu-toggle]");
+  if (!menu || !toggle) return;
+  menu.classList.toggle("is-mobile-collapsed", !open);
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.querySelector("span").textContent = open ? "▴" : "▾";
+}
+
 async function main(){
   await loadHeaderFooter();
   const headerState = await HF_main();
@@ -869,12 +1032,23 @@ async function main(){
   const firstProjectNode = findFirstProjectNode(rootNode);
   const activeState = { node: firstProjectNode };
 
+  eclipseRootNode = rootNode;
+  eclipseLightbox = lightbox;
+  SetEclipseMobileMenu(false);
+  document.querySelector("[data-mobile-menu-toggle]")?.addEventListener("click", () => {
+    const toggle = document.querySelector("[data-mobile-menu-toggle]");
+    SetEclipseMobileMenu(toggle?.getAttribute("aria-expanded") !== "true");
+  });
+  document.querySelector("[data-project-search]")?.addEventListener("input", RenderEclipseSelection);
+  document.querySelector("[data-project-status-filter]")?.addEventListener("change", RenderEclipseSelection);
+
   renderProjectMenu(rootNode, activeState, lightbox);
 
   if(firstProjectNode){
-    renderProjectNode(firstProjectNode, lightbox);
-    updateActiveMenuButtons(firstProjectNode);
+    SelectEclipseNode(firstProjectNode, activeState, lightbox);
   }else{
+    RenderEclipseHeading(rootNode);
+    document.querySelector("[data-project-controls]").hidden = true;
     renderProjects({ sections: [] }, lightbox);
   }
 }

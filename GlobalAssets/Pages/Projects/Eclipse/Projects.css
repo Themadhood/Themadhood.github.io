@@ -1,5 +1,5 @@
 /*
- * Themadhood Projects — NewLook
+ * Themadhood Projects — Eclipse
  *
  * Retains the existing Classic project loader and nested navigation.
  * This stylesheet overrides only the visual layout and presentation.
@@ -9,14 +9,14 @@
  */
 
 /* Page layout: a persistent navigation column and a flexible content column. */
-body.projects-newlook {
+body.projects-eclipse {
     margin: 0;
     padding-top: var(--header-height, 0px);
     background: var(--bg, #000);
     color: var(--text, #f5f5f5);
 }
 
-.projects-newlook .nl-projects-layout {
+.projects-eclipse .nl-projects-layout {
     --projects-menu-width: 270px;
     --nl-gap: clamp(24px, 3.5vw, 58px);
     display: grid;
@@ -29,7 +29,7 @@ body.projects-newlook {
     max-width: none;
 }
 
-.projects-newlook .projects-sidebar {
+.projects-eclipse .projects-sidebar {
     position: sticky;
     top: calc(var(--header-height, 0px) + 18px);
     left: auto;
@@ -41,36 +41,36 @@ body.projects-newlook {
     z-index: 10;
 }
 
-.projects-newlook .projects-page {
+.projects-eclipse .projects-page {
     width: 100%;
     min-width: 0;
     max-width: none;
     margin: 0;
 }
 
-.projects-newlook .nl-sidebar-label,
-.projects-newlook .nl-eyebrow {
+.projects-eclipse .nl-sidebar-label,
+.projects-eclipse .nl-eyebrow {
     color: var(--accent, var(--text, #fff));
     font: 500 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
     letter-spacing: .11em;
     text-transform: uppercase;
 }
 
-.projects-newlook .nl-sidebar-label {
+.projects-eclipse .nl-sidebar-label {
     margin: 0 0 17px 8px;
 }
 
-.projects-newlook .nl-projects-intro {
+.projects-eclipse .nl-projects-intro {
     margin-bottom: 34px;
     padding-bottom: 26px;
     border-bottom: 1px solid var(--border, #34343c);
 }
 
-.projects-newlook .nl-projects-intro .nl-eyebrow {
+.projects-eclipse .nl-projects-intro .nl-eyebrow {
     margin: 0 0 14px;
 }
 
-.projects-newlook .nl-projects-intro h1 {
+.projects-eclipse .nl-projects-intro h1 {
     color: var(--text, #fff);
     font-size: clamp(34px, 4vw, 62px);
     font-weight: 800;
@@ -79,7 +79,7 @@ body.projects-newlook {
     margin: 0 0 16px;
 }
 
-.projects-newlook .nl-projects-intro > p:last-child {
+.projects-eclipse .nl-projects-intro > p:last-child {
     color: var(--muted, #b8b8c2);
     max-width: 68ch;
     margin: 0;
@@ -87,7 +87,7 @@ body.projects-newlook {
 }
 
 /* Navigation: keep collapsible nested branches, reduce bulky card nesting. */
-.projects-newlook .projects-menu {
+.projects-eclipse .projects-menu {
     background: transparent;
     border: 0;
     box-shadow: none;
@@ -95,13 +95,13 @@ body.projects-newlook {
     border-radius: 0;
 }
 
-.projects-newlook .projects-menu-tree,
-.projects-newlook .projects-menu-dropdown-body {
+.projects-eclipse .projects-menu-tree,
+.projects-eclipse .projects-menu-dropdown-body {
     gap: 5px;
 }
 
-.projects-newlook .projects-menu-button,
-.projects-newlook .projects-menu-dropdown > summary {
+.projects-eclipse .projects-menu-button,
+.projects-eclipse .projects-menu-dropdown > summary {
     min-height: 44px;
     padding: 11px 13px;
     background: transparent;
@@ -113,22 +113,22 @@ body.projects-newlook {
     transition: background-color .18s, border-color .18s, color .18s;
 }
 
-.projects-newlook .projects-menu-button:hover,
-.projects-newlook .projects-menu-dropdown > summary:hover,
-.projects-newlook .projects-menu-button:focus-visible,
-.projects-newlook .projects-menu-dropdown > summary:focus-visible {
+.projects-eclipse .projects-menu-button:hover,
+.projects-eclipse .projects-menu-dropdown > summary:hover,
+.projects-eclipse .projects-menu-button:focus-visible,
+.projects-eclipse .projects-menu-dropdown > summary:focus-visible {
     border-color: var(--border, #333);
     background: var(--card, #19191e);
 }
 
-.projects-newlook .projects-menu-button.is-active,
-.projects-newlook .projects-menu-dropdown > summary.is-active {
+.projects-eclipse .projects-menu-button.is-active,
+.projects-eclipse .projects-menu-dropdown > summary.is-active {
     color: var(--link-color, var(--text, #fff));
     border-color: var(--accent, var(--border, #555));
     background: var(--card, #19191e);
 }
 
-.projects-newlook .projects-menu-dropdown-body {
+.projects-eclipse .projects-menu-dropdown-body {
     border: 0;
     border-left: 1px solid var(--border, #333);
     background: transparent;
@@ -140,17 +140,17 @@ body.projects-newlook {
     overflow: visible;
 }
 
-.projects-newlook .projects-menu-dropdown-body .projects-menu-dropdown-body {
+.projects-eclipse .projects-menu-dropdown-body .projects-menu-dropdown-body {
     margin-left: 6px;
 }
 
 /* Content sections: subtle dividers instead of stacks of rounded boxes. */
-.projects-newlook [data-projects-sections] {
+.projects-eclipse [data-projects-sections] {
     display: grid;
     gap: 60px;
 }
 
-.projects-newlook .showcase-section {
+.projects-eclipse .showcase-section {
     min-width: 0;
     border: 0;
     background: transparent;
@@ -158,7 +158,7 @@ body.projects-newlook {
     padding: 0;
 }
 
-.projects-newlook .showcase-section > h2 {
+.projects-eclipse .showcase-section > h2 {
     color: var(--text, #fff);
     font-size: clamp(27px, 2.5vw, 38px);
     letter-spacing: -.035em;
@@ -166,24 +166,24 @@ body.projects-newlook {
     margin: 0 0 12px;
 }
 
-.projects-newlook [data-showcase-body] {
+.projects-eclipse [data-showcase-body] {
     max-width: 78ch;
     margin: 0 0 29px;
 }
 
-.projects-newlook [data-showcase-body] p {
+.projects-eclipse [data-showcase-body] p {
     color: var(--muted, #b8b8c2);
     font-size: 1.02rem;
     line-height: 1.65;
 }
 
-.projects-newlook .showcase-section .showcase-items {
+.projects-eclipse .showcase-section .showcase-items {
     display: grid;
     gap: 0;
     margin-top: 22px;
 }
 
-.projects-newlook .showcase-item {
+.projects-eclipse .showcase-item {
     border: 0;
     border-top: 1px solid var(--border, #333);
     background: transparent;
@@ -191,12 +191,12 @@ body.projects-newlook {
     padding: 30px 0;
 }
 
-.projects-newlook .showcase-item:last-child {
+.projects-eclipse .showcase-item:last-child {
     border-bottom: 1px solid var(--border, #333);
 }
 
 /* Image on the left, text on the right. Without an image, text fills the row. */
-.projects-newlook .showcase-item-inner {
+.projects-eclipse .showcase-item-inner {
     display: flex;
     align-items: flex-start;
     gap: clamp(20px, 3vw, 40px);
@@ -204,11 +204,11 @@ body.projects-newlook {
     min-width: 0;
 }
 
-.projects-newlook .showcase-item-inner::after {
+.projects-eclipse .showcase-item-inner::after {
     display: none;
 }
 
-.projects-newlook .showcase-item .showcase-media {
+.projects-eclipse .showcase-item .showcase-media {
     float: none;
     flex: 0 0 clamp(160px, 25%, 250px);
     max-width: 34%;
@@ -217,7 +217,7 @@ body.projects-newlook {
     min-width: 0;
 }
 
-.projects-newlook .showcase-image {
+.projects-eclipse .showcase-image {
     display: block;
     width: 100%;
     height: auto;
@@ -228,42 +228,42 @@ body.projects-newlook {
     border-radius: 8px;
 }
 
-.projects-newlook .showcase-content {
+.projects-eclipse .showcase-content {
     flex: 1;
     min-width: 0;
 }
 
-.projects-newlook .showcase-title {
+.projects-eclipse .showcase-title {
     margin: 0 0 13px;
     color: var(--text, #fff);
     font-size: clamp(21px, 2vw, 27px);
     line-height: 1.25;
 }
 
-.projects-newlook .showcase-title a {
+.projects-eclipse .showcase-title a {
     color: inherit;
     text-decoration: none;
 }
 
-.projects-newlook .showcase-title a:hover {
+.projects-eclipse .showcase-title a:hover {
     color: var(--link-color, var(--accent, #fff));
 }
 
-.projects-newlook .showcase-block h4,
-.projects-newlook .showcase-meta-key {
+.projects-eclipse .showcase-block h4,
+.projects-eclipse .showcase-meta-key {
     color: var(--accent, var(--text, #fff));
 }
 
-.projects-newlook .showcase-block {
+.projects-eclipse .showcase-block {
     margin-top: 14px;
 }
 
-.projects-newlook .showcase-block p {
+.projects-eclipse .showcase-block p {
     line-height: 1.65;
     margin-bottom: 10px;
 }
 
-.projects-newlook .showcase-meta {
+.projects-eclipse .showcase-meta {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px 24px;
@@ -272,99 +272,122 @@ body.projects-newlook {
     margin-top: 20px;
 }
 
-.projects-newlook .showcase-meta-row {
+.projects-eclipse .showcase-meta-row {
     display: grid;
     grid-template-columns: minmax(70px, auto) 1fr;
     gap: 10px;
     font-size: .9rem;
 }
 
-.projects-newlook .showcase-meta-value {
+.projects-eclipse .showcase-meta-value {
     overflow-wrap: anywhere;
 }
 
 /* Keep JSON-configured dropdowns, embedded project pages and the image lightbox. */
-.projects-newlook .showcase-dropdown {
+.projects-eclipse .showcase-dropdown {
     background: transparent;
     border-color: var(--border, #333);
     border-radius: 8px;
     margin-top: 16px;
 }
 
-.projects-newlook .showcase-dropdown-body {
+.projects-eclipse .showcase-dropdown-body {
     background: var(--card, #19191e);
     border-color: var(--border, #333);
 }
 
-.projects-newlook .projects-embed-wrap {
+.projects-eclipse .projects-embed-wrap {
     border: 1px solid var(--border, #333);
     background: var(--card, #19191e);
 }
 
-.projects-newlook .projects-empty {
+.projects-eclipse .projects-empty {
     background: var(--card, #19191e);
     border: 1px solid var(--border, #333);
     border-radius: 8px;
 }
 
-.projects-newlook .showcase-lightbox {
+.projects-eclipse .showcase-lightbox {
     color: var(--text, #fff);
 }
 
+/* Navigation, breadcrumbs, and filters */
+.projects-eclipse .nl-sidebar-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.projects-eclipse .nl-mobile-menu-toggle { display: none; }
+.projects-eclipse .nl-breadcrumbs { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; min-height: 22px; margin-bottom: 17px; color: var(--muted); font-size: .87rem; }
+.projects-eclipse .nl-breadcrumbs button { border: 0; padding: 0; background: none; color: var(--link-color, var(--text)); cursor: pointer; font: inherit; }
+.projects-eclipse .nl-breadcrumbs button:hover { text-decoration: underline; }
+.projects-eclipse .nl-breadcrumbs .nl-current-crumb { color: var(--text); font-weight: 650; }
+.projects-eclipse .nl-project-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; margin-bottom: 33px; }
+.projects-eclipse .nl-project-controls[hidden] { display: none; }
+.projects-eclipse .nl-control { flex: 1 1 230px; min-width: 0; display: grid; gap: 8px; font-size: .85rem; color: var(--muted); }
+.projects-eclipse .nl-status-control { flex: 0 1 210px; }
+.projects-eclipse .nl-control input, .projects-eclipse .nl-control select { width: 100%; min-height: 46px; padding: 10px 13px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--text); font: inherit; }
+.projects-eclipse .nl-control input:focus-visible, .projects-eclipse .nl-control select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.projects-eclipse .nl-no-results { padding: 25px 0; color: var(--muted); }
+
 /* Tablet and phone: navigation stacks before the project list. */
 @media (max-width: 1000px) {
-    .projects-newlook .nl-projects-layout {
+    .projects-eclipse .nl-projects-layout {
         grid-template-columns: 1fr;
         gap: 30px;
         width: calc(100% - 40px);
         padding: 35px 0 70px;
     }
 
-    .projects-newlook .projects-sidebar {
+    .projects-eclipse .projects-sidebar {
         position: relative;
         top: auto;
-        max-height: 320px;
-        overflow-y: auto;
+        max-height: none;
+        overflow: visible;
+        min-width: 0;
         padding-bottom: 14px;
         border-bottom: 1px solid var(--border, #333);
     }
 
-    .projects-newlook .nl-sidebar-label {
+    .projects-eclipse .nl-sidebar-bar { justify-content: space-between; }
+    .projects-eclipse .nl-mobile-menu-toggle { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 10px 14px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; font: inherit; }
+    .projects-eclipse .projects-menu.is-mobile-collapsed { display: none !important; }
+    .projects-eclipse .projects-menu { max-height: 55dvh; overflow-y: auto; margin-top: 12px; padding-right: 4px; }
+    .projects-eclipse .projects-menu-dropdown-body { max-height: none; overflow: visible; }
+
+    .projects-eclipse .nl-sidebar-label {
         margin-bottom: 9px;
     }
 }
 
 @media (max-width: 650px) {
-    .projects-newlook .nl-projects-layout {
+    .projects-eclipse .nl-projects-layout {
         width: calc(100% - 30px);
     }
 
-    .projects-newlook .showcase-item-inner {
+    .projects-eclipse .showcase-item-inner {
         flex-direction: column;
         gap: 16px;
     }
 
-    .projects-newlook .showcase-item .showcase-media {
+    .projects-eclipse .showcase-item .showcase-media {
         width: min(100%, 300px);
         max-width: 100%;
         flex: none;
     }
 
-    .projects-newlook .showcase-meta {
-        grid-template-columns: 1fr;
-    }
+    .projects-eclipse .showcase-meta { grid-template-columns: 1fr; }
+    .projects-eclipse .nl-project-controls { flex-direction: column; align-items: stretch; }
+    .projects-eclipse .nl-control, .projects-eclipse .nl-status-control { flex: 0 0 auto; width: 100%; }
+    .projects-eclipse .nl-sidebar-label { margin-bottom: 0; }
 
-    .projects-newlook .showcase-item {
+    .projects-eclipse .showcase-item {
         padding: 24px 0;
     }
 
-    .projects-newlook .projects-embed-wrap {
+    .projects-eclipse .projects-embed-wrap {
         min-height: 560px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .projects-newlook * {
+    .projects-eclipse * {
         scroll-behavior: auto;
         transition: none;
     }

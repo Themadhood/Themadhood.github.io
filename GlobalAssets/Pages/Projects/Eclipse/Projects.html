@@ -10,27 +10,47 @@
     <link rel="stylesheet" href="/GlobalAssets/HeaderFooter/Classic/HeaderFooter.css">
     <link rel="stylesheet" href="/GlobalAssets/Pages/Showcase/Classic/Showcase.css">
     <link rel="stylesheet" href="/GlobalAssets/Pages/Projects/Classic/Projects.css">
-    <link rel="stylesheet" href="/GlobalAssets/Pages/Projects/NewLook/Projects.css">
+    <link rel="stylesheet" href="/GlobalAssets/Pages/Projects/Eclipse/Projects.css">
     <title>Themadhood | Projects</title>
 </head>
 
-<body data-page="projects" class="projects-newlook">
+<body data-page="projects" class="projects-eclipse">
     <div id="shared-header"></div>
 
     <!-- Same navigation/data hooks as Classic: preserves the existing tree. -->
     <div class="container projects-layout nl-projects-layout">
         <aside class="projects-sidebar" aria-label="Project branches">
-            <p class="nl-sidebar-label">BRANCH DIRECTORY</p>
-            <nav class="projects-menu" data-projects-menu hidden>
+            <div class="nl-sidebar-bar">
+                <p class="nl-sidebar-label">BRANCH DIRECTORY</p>
+                <button class="nl-mobile-menu-toggle" type="button" data-mobile-menu-toggle
+                        aria-controls="eclipse-projects-menu" aria-expanded="false">
+                    Browse branches <span aria-hidden="true">▾</span>
+                </button>
+            </div>
+            <nav id="eclipse-projects-menu" class="projects-menu" data-projects-menu hidden>
                 <div class="projects-menu-tree" data-projects-menu-tree></div>
             </nav>
         </aside>
 
         <main class="projects-page" id="projects-content">
             <div class="nl-projects-intro">
-                <p class="nl-eyebrow">THEMADHOOD / PROJECTS</p>
-                <h1>Project Explorer</h1>
-                <p>Explore projects and development work across the Themadhood network.</p>
+                <nav class="nl-breadcrumbs" aria-label="Project location" data-projects-breadcrumbs></nav>
+                <h1 data-projects-heading>Project Explorer</h1>
+                <p data-projects-description>Choose a branch to explore its work.</p>
+            </div>
+
+            <!-- These filters only affect the currently displayed node, not the branch tree. -->
+            <div class="nl-project-controls" data-project-controls>
+                <label class="nl-control">
+                    <span>Search projects</span>
+                    <input type="search" data-project-search placeholder="Search by name or description" autocomplete="off">
+                </label>
+                <label class="nl-control nl-status-control">
+                    <span>Status</span>
+                    <select data-project-status-filter>
+                        <option value="">All statuses</option>
+                    </select>
+                </label>
             </div>
 
             <!-- JS replaces this content when the selected branch changes. -->
@@ -54,7 +74,7 @@
 
     <script src="/GlobalAssets/JS/ErrorHandler.js"
             onerror="location.replace('/GlobalAssets/Pages/Error/Fatal.html')"></script>
-    <script type="module" src="/GlobalAssets/Pages/Projects/NewLook/Projects.js"
+    <script type="module" src="/GlobalAssets/Pages/Projects/Eclipse/Projects.js"
             onerror="window.SiteErrors.Fatal('MODULE_LOAD_FAILED')"></script>
 </body>
 </html>
