@@ -1,47 +1,69 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="description" content="Themadhood sites main page" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Themadhood network branch information and projects">
   <link rel="icon" data-site-favicon href="">
-  <link rel="stylesheet" href="/GlobalAssets/HeaderFooter/Classic/HeaderFooter.css" />
-  <link rel="stylesheet" href="/GlobalAssets/Pages/Main/Classic/Index.css" />
+  <link rel="stylesheet" href="/GlobalAssets/HeaderFooter/Classic/HeaderFooter.css">
+  <link rel="stylesheet" href="/GlobalAssets/Pages/Main/NewLook/Index.css">
   <title>Themadhood</title>
 </head>
-<body data-page="home">
-
+<body data-page="home" class="newlook-home">
   <div id="shared-header"></div>
-
-  <div class="container" style="padding-top:22px">
-    <div class="hero">
-      <div class="hero-bg" data-hero-bg></div>
-	  <img class="hero-headshot" data-hero-headshot alt="Headshot">
-      <div class="hero-content">
-        <h1 data-hero-headline></h1>
-        <div data-hero-body></div>
+  <main id="newlook-main">
+    <section class="nl-hero" aria-labelledby="nl-hero-title">
+      <div class="nl-shell nl-hero-layout">
+        <div class="nl-hero-copy">
+          <p class="nl-eyebrow" data-brand-context></p>
+          <h1 id="nl-hero-title" data-hero-headline></h1>
+          <div class="nl-lead" data-hero-body></div>
+          <div class="nl-actions">
+            <a class="nl-button" data-primary-link hidden>Explore our work <span aria-hidden="true">↗</span></a>
+            <a class="nl-text-link" href="#about">About this branch <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="nl-hero-visual" aria-hidden="true">
+          <div class="nl-grid-art"><span class="nl-diamond nl-diamond-outer"></span><span class="nl-diamond nl-diamond-inner"></span></div>
+          <span class="nl-art-caption">INPUT &nbsp;→&nbsp; PROCESS &nbsp;→&nbsp; OUTPUT</span>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="grid" style="margin-top:14px">
-      <div class="card" id="about">
-        <h2 data-about-title></h2>
-        <div data-about-body></div>
+    <section class="nl-section nl-section-tinted" id="about" aria-labelledby="nl-about-title">
+      <div class="nl-shell nl-editorial-layout">
+        <div class="nl-section-intro">
+          <p class="nl-eyebrow">ABOUT / <span data-branch-id></span></p>
+          <h2 id="nl-about-title" data-about-title></h2>
+        </div>
+        <div class="nl-editorial-details" data-about-body></div>
       </div>
-    </div>
+    </section>
 
-    <div class="grid" style="margin-top:14px">
-      <div class="card">
-        <h2 data-branches-title></h2>
-        <div class="grid cols-3" data-branches></div>
+    <section class="nl-section nl-section-black" id="work" aria-labelledby="nl-work-title">
+      <div class="nl-shell nl-editorial-layout">
+        <div class="nl-section-intro">
+          <p class="nl-eyebrow">CAPABILITIES / NETWORK</p>
+          <h2 id="nl-work-title" data-branches-title></h2>
+          <p class="nl-intro-note" data-branches-description></p>
+        </div>
+        <div class="nl-item-grid" data-branches></div>
       </div>
-    </div>
-    <section class="card contact-section" id="contact" hidden></section>
-  </div>
+    </section>
 
+    <section class="nl-inquiries" id="contact" hidden>
+      <div class="nl-shell nl-inquiries-layout">
+        <div class="nl-inquiries-copy">
+          <p class="nl-eyebrow" data-contact-eyebrow></p>
+          <h2 data-contact-title></h2>
+          <p data-contact-description></p>
+        </div>
+        <div class="nl-inquiries-actions" data-contact-actions></div>
+      </div>
+    </section>
+  </main>
   <div id="shared-footer"></div>
-
   <script src="/GlobalAssets/JS/ErrorHandler.js" onerror="location.replace('/GlobalAssets/Pages/Error/Fatal.html')"></script>
-  <script type="module" src="/GlobalAssets/Pages/Main/Classic/Index.js" onerror="window.SiteErrors.Fatal('MODULE_LOAD_FAILED')"></script>
+  <script type="module" src="/GlobalAssets/Pages/Main/NewLook/Index.js" onerror="window.SiteErrors.Fatal('MODULE_LOAD_FAILED')"></script>
 </body>
 </html>

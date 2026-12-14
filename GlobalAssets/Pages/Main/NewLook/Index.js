@@ -1,209 +1,99 @@
-import { loadHeaderFooter,HF_main,setText } from "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.js";
-import { loadBranch} from "/GlobalAssets/JS/OpenJsons.js";
+import {loadHeaderFooter,HF_main,setText} from "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.js";
+import {loadBranch} from "/GlobalAssets/JS/OpenJsons.js";
 
-
-function renderHeroHeadshot(settings){
-	const headshotImg = document.querySelector("[data-hero-headshot]");
-	const headshotSrc = settings.brand?.logo || "";
-
-	if(!headshotImg || !headshotSrc){
-		return;
-	}
-
-	headshotImg.src = headshotSrc;
-	headshotImg.alt = `${settings.brand?.title || "Profile"} headshot`;
+function Nonempty(items){
+  return (Array.isArray(items)?items:[]).filter(value=>typeof value==="string"&&value.trim());
 }
-
-function RenderContact(page, settings){
-  const host = document.querySelector("#contact");
-  if (!host) return;
+function AddText(parent,tag,value,className){
+  const node=document.createElement(tag);
+  if(className) node.className=className;
+  node.textContent=value;
+  parent.appendChild(node);
+  return node;
+}
+function AddLink(parent,href,label,className){
+  const link=document.createElement("a");
+  link.className=className;
+  link.href=href;
+  link.textContent=label;
+  if(/^https?:\/\//i.test(href)){link.target="_blank";link.rel="noopener noreferrer";}
+  parent.appendChild(link);
+  return link;
+}
+function RenderHero(page,settings){
+  setText(document.querySelector("[data-hero-headline]"),page.hero?.headline||settings.brand?.title||"Themadhood");
+  setText(document.querySelector("[data-brand-context]"),settings.brand?.brandContext||"Themadhood Network");
+  const host=document.querySelector("[data-hero-body]");
+  const paragraphs=Nonempty(page.hero?.body);
   host.replaceChildren();
-  const email = String(settings.brand?.email || "").trim();
-  for (const [key, config] of [["contact", page.contact], ["services", page.services]]) {
-    if (config?.enabled !== true) continue;
-    const section = document.createElement("div");
-    const body = Array.isArray(config.body) ? config.body : [];
-    const links = (Array.isArray(config.links) ? config.links : []).filter(link => typeof link?.href === "string" && link.href.trim() && link.label);
-    const showEmail = key === "contact" && config.showEmail === true && email;
-    if (!body.some(p => typeof p === "string" && p.trim()) && !links.length && !showEmail) continue;
-    if (config.title) {
-      const title = document.createElement("h2");
-      title.textContent = config.title;
-      section.appendChild(title);
-    }
-    for (const text of body) {
-      if (typeof text !== "string" || !text.trim()) continue;
-      const p = document.createElement("p");
-      p.textContent = text;
-      section.appendChild(p);
-    }
-    const actions = document.createElement("div");
-    actions.className = "contact-actions";
-    if (showEmail) {
-      const a = document.createElement("a");
-      a.href = "mailto:" + email;
-      a.textContent = email;
-      actions.appendChild(a);
-    }
-    for (const link of links) {
-      const a = document.createElement("a");
-      a.className = "contact-button";
-      a.href = link.href.trim();
-      a.textContent = link.label;
-      actions.appendChild(a);
-    }
-    if (actions.childElementCount) section.appendChild(actions);
-    host.appendChild(section);
-  }
-  host.hidden = !host.childElementCount;
+  paragraphs.forEach(p=>AddText(host,"p",p));
+  const firstLink=(settings.nav?.items||[]).find(item=>item?.href&&/projects|work|showcase/i.test(item.label||""));
+  const action=document.querySelector("[data-primary-link]");
+  if(firstLink){action.href=firstLink.href;action.hidden=false;}
 }
-
-function renderHome(indexData,settings){
-  const page = indexData || {};
-  RenderContact(page, settings);
-  const heroBg = document.querySelector("[data-hero-bg]");
-  if(heroBg && settings.brand?.background){
-    heroBg.style.backgroundImage = `url("${settings.brand.background}")`;
-  }
-  
-  renderHeroHeadshot(settings);
-  
-  setText(document.querySelector("[data-hero-headline]"), page.hero?.headline || "");
-  const heroBody = document.querySelector("[data-hero-body]");
-  if(heroBody){
-    heroBody.innerHTML = "";
-    for(const p of (page.hero?.body || [])){
-	  if(!p.trim()){
-		const spacer = document.createElement("div");
-		spacer.style.height = "12px";
-		heroBody.appendChild(spacer);
-		continue;
-	  }
-
-      const el = document.createElement("p");
-      el.textContent = p;
-      heroBody.appendChild(el);
-    }
-  }
-
-  setText(document.querySelector("[data-about-title]"), page.about?.title || "");
-  const aboutBody = document.querySelector("[data-about-body]");
-  if(aboutBody){
-    aboutBody.innerHTML = "";
-    for(const p of (page.about?.body || [])){
-	  if(!p.trim()){
-		const spacer = document.createElement("div");
-		spacer.style.height = "12px";
-		aboutBody.appendChild(spacer);
-		continue;
-	  }
-
-	  const el = document.createElement("p");
-	  el.textContent = p;
-	  aboutBody.appendChild(el);
-	}
-  }
-
-  setText(document.querySelector("[data-branches-title]"), page.branches?.title || "");
-  const branchesHost = document.querySelector("[data-branches]");
-  if(branchesHost){
-    branchesHost.innerHTML = "";
-    for(const item of (page.branches?.items || [])){
-      const card = document.createElement("div");
-      card.className = "card branch-item";
-      let img = null;
-
-	  if (item.icon && item.icon.trim() !== "") {
-	    img = document.createElement("img");
-	    img.src = item.icon;
-	    img.alt = item.title || "";
-	  }
-      const right = document.createElement("div");
-      let titleHTML;
-      if (item.href) {
-		titleHTML = `<h3><a href="${item.href}" style="text-decoration:none;color:inherit;">${item.title || ""}</a></h3>`;
-      } else {
-		titleHTML = `<h3>${item.title || ""}</h3>`;
-      }
-      right.innerHTML = `${titleHTML}<p>${item.body || ""}</p>`;
-      if(item.note){
-        const b = document.createElement("div");
-        b.className = "badge";
-        b.textContent = item.note;
-        right.appendChild(b);
-      }
-      if (img) {
-	    card.appendChild(img);
-	  }
-	  card.appendChild(right);
-      branchesHost.appendChild(card);
-    }
-  }
-
-  setText(document.querySelector("[data-affiliates-title]"), page.affiliates?.title || "");
-  const affHost = document.querySelector("[data-affiliates]");
-  if(affHost){
-    affHost.innerHTML = "";
-    for(const a of (page.affiliates?.items || [])){
-      const row = document.createElement("div");
-      row.className = "card branch-item";
-      let img = null;
-
-	  if (item.icon && item.icon.trim() !== "") {
-	    img = document.createElement("img");
-	    img.src = item.icon;
-	    img.alt = item.title || "";
-	  }
-      const right = document.createElement("div");
-      const name = document.createElement("h3");
-      name.textContent = a.name || "";
-      right.appendChild(name);
-
-      if(a.href){
-        const link = document.createElement("a");
-        link.href = a.href;
-        link.textContent = a.href;
-        link.className = "small";
-        link.rel = "noopener";
-        link.target = "_blank";
-        right.appendChild(link);
-      }
-      if(a.note){
-        const note = document.createElement("div");
-        note.className = "badge";
-        note.textContent = a.note;
-        right.appendChild(note);
-      }
-
-      if (img) {
-	    card.appendChild(img);
-	  }
-	  card.appendChild(right);
-      affHost.appendChild(row);
-    }
-  }
-
-  setText(document.querySelector("[data-contact-title]"), page.contact?.title || "");
-  const contactNote = document.querySelector("[data-contact-note]");
-  if(contactNote) contactNote.textContent = page.contact?.note || "";
+function RenderAbout(page,settings){
+  setText(document.querySelector("[data-about-title]"),page.about?.title||"About");
+  setText(document.querySelector("[data-branch-id]"),settings.branchId||"Themadhood");
+  const host=document.querySelector("[data-about-body]");
+  host.replaceChildren();
+  Nonempty(page.about?.body).forEach((paragraph,index)=>{
+    const item=document.createElement("article");
+    item.className="nl-detail";
+    AddText(item,"div","DETAIL / "+String(index+1).padStart(2,"0"),"nl-detail-kicker");
+    AddText(item,"p",paragraph);
+    host.appendChild(item);
+  });
+  document.querySelector("#about").hidden=host.childElementCount===0;
 }
-
-
-async function main(){
+function RenderItems(page){
+  setText(document.querySelector("[data-branches-title]"),page.branches?.title||"Our work");
+  const host=document.querySelector("[data-branches]");
+  host.replaceChildren();
+  const items=Array.isArray(page.branches?.items)?page.branches.items:[];
+  items.forEach((entry,index)=>{
+    if(!entry||(!entry.title&&!entry.body)) return;
+    const card=document.createElement("article");
+    card.className="nl-item";
+    AddText(card,"div","AREA / "+String(index+1).padStart(2,"0"),"nl-item-kicker");
+    const heading=document.createElement("h3");
+    if(entry.href) AddLink(heading,entry.href,entry.title||"Explore"); else heading.textContent=entry.title||"";
+    card.appendChild(heading);
+    if(entry.body) AddText(card,"p",entry.body);
+    host.appendChild(card);
+  });
+  document.querySelector("#work").hidden=!host.childElementCount;
+  const note=document.querySelector("[data-branches-description]");
+  note.textContent=items.length?"Explore the areas, projects, and services associated with this branch.":"";
+}
+function RenderContact(page,settings){
+  const section=document.querySelector("#contact");
+  const contact=page.contact?.enabled===true?page.contact:null;
+  const services=page.services?.enabled===true?page.services:null;
+  const visible=contact||services;
+  if(!visible){section.hidden=true;return;}
+  const email=String(settings.brand?.email||"").trim();
+  const links=[...(Array.isArray(services?.links)?services.links:[]),...(Array.isArray(contact?.links)?contact.links:[])]
+    .filter(item=>item&&typeof item.href==="string"&&item.href.trim()&&item.label);
+  const actions=document.querySelector("[data-contact-actions]");
+  actions.replaceChildren();
+  links.forEach(item=>AddLink(actions,item.href.trim(),item.label+" ↗","nl-button"));
+  if(contact?.showEmail===true&&email) AddLink(actions,"mailto:"+email,"Contact "+(settings.branchId||"us")+" ↗","nl-button");
+  const copy=Nonempty([...(contact?.body||[]),...(services?.body||[])]);
+  if(!copy.length&&!actions.childElementCount){section.hidden=true;return;}
+  setText(document.querySelector("[data-contact-eyebrow]"),services?"PROJECT INQUIRIES":"CONTACT");
+  setText(document.querySelector("[data-contact-title]"),services?"Better systems begin with a conversation.":contact?.title||"Get in touch.");
+  setText(document.querySelector("[data-contact-description]"),copy[0]||"");
+  section.hidden=false;
+}
+async function Main(){
   await loadHeaderFooter();
-  const { branch, settings } = await HF_main();
-  const indexData = await loadBranch(branch,'Index');
-  
-
-  const page = document.body.getAttribute("data-page");
-  renderHome(indexData, settings);
-  // If URL has a #hash (ex: #contact), scroll after dynamic render finishes
-  if (window.location.hash) {
-    const target = document.querySelector(window.location.hash);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }
+  const {branch,settings}=await HF_main();
+  const page=await loadBranch(branch,"Index")||{};
+  RenderHero(page,settings);
+  RenderAbout(page,settings);
+  RenderItems(page);
+  RenderContact(page,settings);
+  const hash=location.hash;
+  if(hash&&/^#[a-zA-Z][\w-]*$/.test(hash))document.querySelector(hash)?.scrollIntoView({block:"start"});
 }
-
-main().catch(error => window.SiteErrors.Handle(error));
+Main().catch(error=>window.SiteErrors.Handle(error));
