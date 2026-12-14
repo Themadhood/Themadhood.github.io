@@ -1,6 +1,7 @@
 /* NewLook home page — independent from the Classic home design. */
 /* Branch colors are provided by HeaderFooter.js from Settings.json. */
-:root { --nl-ink:var(--link-color,#f6f6f6); --nl-copy:var(--muted,#b8b8c7); --nl-highlight:var(--text,#f1f1f3); --nl-surface:var(--card,#171720); --nl-line:var(--border,#2a2a38); }
+/* Local variables are populated directly from the current branch settings. */
+:root { --nl-ink:var(--link-color,#f6f6f6); --nl-copy:var(--muted,#b8b8c7); --nl-highlight:var(--text,#f1f1f3); --nl-surface:var(--card,#171720); --nl-line:var(--border,#2a2a38); --nl-gradient-start:var(--card,#171720); --nl-gradient-end:var(--bg,#000); }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body.newlook-home{margin:0;padding-top:var(--header-height,0px);background:var(--bg,#000);color:var(--nl-ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
@@ -16,17 +17,17 @@ body.newlook-home{margin:0;padding-top:var(--header-height,0px);background:var(-
 .newlook-home .nl-lead p{margin:0 0 15px}
 .newlook-home .nl-lead p:not(:first-child){font-size:.88em}
 .newlook-home .nl-actions{display:flex;align-items:center;flex-wrap:wrap;gap:28px;margin-top:36px}
-.newlook-home .nl-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:18px 25px;min-height:58px;background:var(--button-bg,#0f0f12);color:var(--button-text,#fff);border:1px solid var(--nl-line);font-weight:750;text-decoration:none;transition:filter .15s}
+.newlook-home .nl-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:18px 25px;min-height:58px;background:var(--nl-button-bg,var(--button-bg,#0f0f12));color:var(--nl-button-text,var(--button-text,#fff));border:1px solid var(--nl-line);font-weight:750;text-decoration:none;transition:filter .15s}
 .newlook-home .nl-button:hover{filter:brightness(1.15)}
 .newlook-home [hidden]{display:none!important}
- .newlook-home .nl-text-link{color:var(--link-color,#f5f5f5);text-decoration:none;font-size:17px}
+ .newlook-home .nl-text-link{color:var(--nl-link-color,var(--link-color,#f5f5f5));text-decoration:none;font-size:17px}
 .newlook-home .nl-text-link:hover{text-decoration:underline}
 .newlook-home .nl-hero-visual{position:relative;width:100%;padding-top:12px}
 .newlook-home .nl-hero-image{display:block;width:100%;aspect-ratio:1.65;min-height:300px;max-height:470px;object-fit:cover;object-position:center;background:var(--nl-surface);border:1px solid var(--nl-line)}
 .newlook-home .nl-hero-visual:has(.nl-hero-image[hidden]){display:none}
 .newlook-home .nl-hero-layout:has(.nl-hero-image[hidden]){grid-template-columns:1fr}
 .newlook-home .nl-section{padding:104px 0 110px;scroll-margin-top:var(--header-height,80px);border-bottom:1px solid var(--nl-line)}
-.newlook-home .nl-section-tinted{background:var(--nl-surface)}
+.newlook-home .nl-section-tinted{background:linear-gradient(110deg,var(--nl-gradient-start),var(--nl-gradient-end))}
 .newlook-home .nl-section-black{background:var(--bg,#000)}
 .newlook-home .nl-editorial-layout{display:grid;grid-template-columns:minmax(0, .92fr) minmax(0,1.45fr);gap:clamp(42px,8vw,130px)}
 .newlook-home .nl-section-intro h2{font-size:clamp(36px,3.4vw,52px);letter-spacing:-.045em;line-height:1.16;margin:0 0 22px;max-width:14ch}

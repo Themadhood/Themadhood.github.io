@@ -20,6 +20,17 @@ function AddLink(parent,href,label,className){
   parent.appendChild(link);
   return link;
 }
+function ApplyNewLookTheme(settings){
+  const colors=settings.brand?.colors||{};
+  const root=document.documentElement;
+  // Explicit per-page mapping avoids accidental fallback to the template palette.
+  root.style.setProperty("--nl-button-bg",colors.buttonBg||"#0f0f12");
+  root.style.setProperty("--nl-button-text",colors.buttonText||"#f5f5f5");
+  root.style.setProperty("--nl-link-color",colors.linkColor||"#f5f5f5");
+  root.style.setProperty("--nl-gradient-start",colors.sectionGradientStart||colors.card||"#171720");
+  root.style.setProperty("--nl-gradient-end",colors.sectionGradientEnd||colors.bg||"#000000");
+}
+
 function RenderHero(page,settings){
   setText(document.querySelector("[data-hero-headline]"),page.hero?.headline||settings.brand?.title||"Themadhood");
   setText(document.querySelector("[data-brand-context]"),settings.brand?.brandContext||"Themadhood Network");
@@ -88,7 +99,7 @@ function RenderContact(page,settings){
   const copy=Nonempty([...(contact?.body||[]),...(services?.body||[])]);
   if(!copy.length&&!actions.childElementCount){section.hidden=true;return;}
   setText(document.querySelector("[data-contact-eyebrow]"),services?"PROJECT INQUIRIES":"CONTACT");
-  setText(document.querySelector("[data-contact-title]"),services?"Better systems begin with a conversation.":contact?.title||"Get in touch.");
+  setText(document.querySelector("[data-contact-title]"),services?.headline||contact?.headline||services?.title||contact?.title||"Get in touch.");
   setText(document.querySelector("[data-contact-description]"),copy[0]||"");
   section.hidden=false;
 }
@@ -96,6 +107,7 @@ async function Main(){
   await loadHeaderFooter();
   const {branch,settings}=await HF_main();
   const page=await loadBranch(branch,"Index")||{};
+  ApplyNewLookTheme(settings);
   RenderHero(page,settings);
   RenderAbout(page,settings);
   RenderItems(page);
