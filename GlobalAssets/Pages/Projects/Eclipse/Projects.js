@@ -911,8 +911,13 @@ function RenderEclipseHeading(node) {
   if (!breadcrumbs) return;
   breadcrumbs.replaceChildren();
 
-  chain.forEach((entry, index) => {
-    if (index) {
+  // The heading already names the selected branch. Breadcrumbs show only its
+  // ancestors, so visitors can navigate upward without duplicate text.
+  const parents = chain.slice(0, -1);
+  breadcrumbs.hidden = parents.length === 0;
+
+  parents.forEach((entry, index) => {
+    if (index > 0) {
       const separator = document.createElement("span");
       separator.textContent = "/";
       separator.setAttribute("aria-hidden", "true");
@@ -920,24 +925,21 @@ function RenderEclipseHeading(node) {
     }
 
     const label = EclipseNodeName(entry);
-    if (index === chain.length - 1 || !isRenderableNode(entry)) {
-      const span = document.createElement("span");
-      span.textContent = label;
-      if (index === chain.length - 1) {
-        span.className = "nl-current-crumb";
-        span.setAttribute("aria-current", "location");
-      }
-      breadcrumbs.appendChild(span);
-    } else {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = label;
-      button.addEventListener("click", () => {
-        const activeState = { node: entry };
-        SelectEclipseNode(entry, activeState, eclipseLightbox);
-      });
-      breadcrumbs.appendChild(button);
+    if (!isRenderableNode(entry)) {
+      // Organizational branches without content are breadcrumbs, not links.
+      const text = document.createElement("span");
+      text.textContent = label;
+      breadcrumbs.appendChild(text);
+      return;
     }
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.addEventListener("click", () => {
+      SelectEclipseNode(entry, { node: entry }, eclipseLightbox);
+    });
+    breadcrumbs.appendChild(button);
   });
 }
 
@@ -1032,6 +1034,7 @@ function RenderEclipseSearchResults(query, status) {
   // Keep the breadcrumb as an orientation to the root of the active tree.
   const breadcrumb = document.querySelector("[data-projects-breadcrumbs]");
   if (breadcrumb) {
+    breadcrumb.hidden = false;
     breadcrumb.replaceChildren();
     const crumb = document.createElement("span");
     crumb.className = "nl-current-crumb";

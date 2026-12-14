@@ -445,3 +445,8 @@ body.projects-eclipse {
 .projects-eclipse .nl-projects-intro {
     margin-top: 0;
 }
+
+/* Root branches have no parents; hide their empty breadcrumb row. */
+.projects-eclipse .nl-breadcrumbs[hidden] {
+    display: none;
+}
