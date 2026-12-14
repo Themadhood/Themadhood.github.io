@@ -1,5 +1,13 @@
+/**
+ * Projects/Classic loads the existing branch tree without changing its URLs.
+ * It retains Classic's sections, nested menu, image gallery and embedded pages.
+ * Search now indexes every loaded descendant beneath the root branch.
+ * Reusable UI / matching: /GlobalAssets/JS/SearchBar.js
+ * Appearance: Projects/Classic/Projects.css and shared SearchBar.css.
+ */
 import { loadHeaderFooter, HF_main } from "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.js";
 import { loadBranch, loadPath } from "/GlobalAssets/JS/OpenJsons.js";
+import { CreateSearchBar, SearchRecords, CollectSearchText } from "/GlobalAssets/JS/SearchBar.js";
 
 
 function getURLParam(name){
@@ -762,10 +770,7 @@ function closeSiblingProjectDropdowns(details){
 
 
 function selectNode(node, activeState, lightbox){
-  if(!isRenderableNode(node)) return;
-  activeState.node = node;
-  renderProjectNode(node, lightbox);
-  updateActiveMenuButtons(node);
+  SelectClassicNode(node, activeState, lightbox);
 }
 
 
@@ -800,8 +805,16 @@ function renderMenuNode(node, activeState, lightbox){
     if(details.open) closeSiblingProjectDropdowns(details);
   });
 
-  summary.addEventListener("click", () => {
-    if(isRenderableNode(node)) selectNode(node, activeState, lightbox);
+  summary.addEventListener("click", event => {
+    // Manage the native toggle explicitly before selecting the node.
+    // This prevents the same click from closing a mobile menu mid-toggle.
+    event.preventDefault();
+    const willOpen = !details.open;
+    details.open = willOpen;
+
+    if (isRenderableNode(node)) {
+      selectNode(node, activeState, lightbox);
+    }
   });
 
   const body = document.createElement("div");
@@ -839,6 +852,271 @@ function renderProjectMenu(rootNode, activeState, lightbox){
 }
 
 
+
+// -----------------------------------------------------------------------------
+// Classic display state. Selection stays inside the inherited Pequot tree.
+// Do not update the URL: the root branch context is intentional.
+// -----------------------------------------------------------------------------
+let classicSelectedNode = null;
+let classicRootNode = null;
+let classicLightbox = null;
+
+function ClassicLineage(root, target, path = []) {
+  if (!root) return null;
+  const lineage = [...path, root];
+  if (root === target) return lineage;
+
+  for (const child of root.children || []) {
+    const found = ClassicLineage(child, target, lineage);
+    if (found) return found;
+  }
+
+  return null;
+}
+
+/**
+ * Present the root Pequot identity consistently with other branch names.
+ * Keep every child branch's configured capitalization and title unchanged.
+ */
+function ClassicNodeName(node) {
+  const name = String(node?.title || node?.branch || "Branch").trim();
+  if (node === classicRootNode && String(node?.branch || "").toLowerCase() === "pequot") {
+    return "Themadhood Pequot";
+  }
+  return name;
+}
+
+function RenderClassicHeading(node) {
+  const data = node?.data || {};
+  const heading = document.querySelector("[data-projects-heading]");
+  const description = document.querySelector("[data-projects-description]");
+  const breadcrumbs = document.querySelector("[data-projects-breadcrumbs]");
+  const chain = ClassicLineage(classicRootNode, node) || (node ? [node] : []);
+
+  // The JSON's top-level title and description can describe any media type.
+  // If missing, use the selected branch name. Never append "Projects".
+  // A generic "Projects" title should not hide the actual branch name.
+  const configuredTitle = String(data.title || "").trim();
+  const displayTitle = configuredTitle && configuredTitle.toLowerCase() !== "projects"
+    ? configuredTitle
+    : ClassicNodeName(node);
+  if (heading) heading.textContent = displayTitle;
+  if (description) {
+    const value = data.description ?? data.body ?? "";
+    const lines = Array.isArray(value) ? value : [value];
+    description.textContent = lines.filter(v => typeof v === "string" && v.trim()).join(" ");
+    description.hidden = !description.textContent;
+  }
+
+  if (!breadcrumbs) return;
+  breadcrumbs.replaceChildren();
+
+  // The heading already names the selected branch. Breadcrumbs show only its
+  // ancestors, so visitors can navigate upward without duplicate text.
+  const parents = chain.slice(0, -1);
+  breadcrumbs.hidden = parents.length === 0;
+
+  parents.forEach((entry, index) => {
+    if (index > 0) {
+      const separator = document.createElement("span");
+      separator.textContent = "/";
+      separator.setAttribute("aria-hidden", "true");
+      breadcrumbs.appendChild(separator);
+    }
+
+    const label = ClassicNodeName(entry);
+    if (!isRenderableNode(entry)) {
+      // Organizational branches without content are breadcrumbs, not links.
+      const text = document.createElement("span");
+      text.textContent = label;
+      breadcrumbs.appendChild(text);
+      return;
+    }
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.addEventListener("click", () => {
+      SelectClassicNode(entry, { node: entry }, classicLightbox);
+    });
+    breadcrumbs.appendChild(button);
+  });
+}
+
+// -----------------------------------------------------------------------------
+// Global project index
+// -----------------------------------------------------------------------------
+// Build this once from every loaded node below the current root branch.
+// A result remembers its original node and section, so it can be presented
+// without changing the user's currently selected branch or browser URL.
+let classicSearchBar = null;
+let classicAllProjects = [];
+
+function BuildClassicProjectIndex(root) {
+  const records = [];
+
+  function VisitNode(node, path = []) {
+    if (!node) return;
+
+    const branchPath = [...path, ClassicNodeName(node)];
+
+    for (const section of (Array.isArray(node.data?.sections) ? node.data.sections : [])) {
+      for (const item of (Array.isArray(section?.items) ? section.items : [])) {
+        if (!item || typeof item !== "object") continue;
+
+        const status = String(
+          item.details?.Status ?? item.details?.status ?? item.status ?? ""
+        ).trim();
+
+        records.push({
+          node,
+          section,
+          item,
+          status,
+          branchPath: branchPath.join(" / "),
+          branchName: ClassicNodeName(node),
+          // An index that can match project text, branch, section, and metadata.
+          searchText: CollectSearchText({
+            branch: branchPath,
+            section: section.title,
+            title: item.title,
+            name: item.name,
+            description: item.description,
+            about: item.about,
+            details: item.details
+          })
+        });
+      }
+    }
+
+    for (const child of node.children || []) {
+      VisitNode(child, branchPath);
+    }
+  }
+
+  VisitNode(root);
+  return records;
+}
+
+function RefreshClassicStatuses() {
+  const select = document.querySelector("[data-project-status-filter]");
+  if (!select) return;
+
+  const previous = select.value;
+  const statuses = [...new Set(classicAllProjects.map(record => record.status).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b));
+
+  select.replaceChildren(new Option("All statuses", ""));
+  for (const status of statuses) {
+    select.add(new Option(status, status));
+  }
+  select.value = statuses.includes(previous) ? previous : "";
+}
+
+/**
+ * Show a global result view without changing the current branch selection.
+ * The existing project renderer handles descriptions, images and metadata.
+ */
+function RenderClassicSearchResults(query, status) {
+  const matches = SearchRecords(classicAllProjects, query, {
+    fields: ["searchText"]
+  }).filter(record => !status || record.status.toLowerCase() === status);
+
+  const heading = document.querySelector("[data-projects-heading]");
+  const description = document.querySelector("[data-projects-description]");
+  if (heading) heading.textContent = "Search results";
+  if (description) {
+    description.hidden = false;
+    description.textContent = matches.length + " matching project" +
+      (matches.length === 1 ? "" : "s") + " across the loaded network.";
+  }
+
+  // Keep the breadcrumb as an orientation to the root of the active tree.
+  const breadcrumb = document.querySelector("[data-projects-breadcrumbs]");
+  if (breadcrumb) {
+    breadcrumb.hidden = false;
+    breadcrumb.replaceChildren();
+    const crumb = document.createElement("span");
+    crumb.className = "nl-current-crumb";
+    crumb.textContent = ClassicNodeName(classicRootNode);
+    breadcrumb.appendChild(crumb);
+  }
+
+  // Group results by their source node, using its short branch name.
+  // The full hierarchy remains available to the search index but is not
+  // repeated in the visible result heading.
+  const grouped = new Map();
+  for (const record of matches) {
+    if (!grouped.has(record.node)) {
+      grouped.set(record.node, {
+        title: record.branchName,
+        description: "",
+        items: []
+      });
+    }
+    grouped.get(record.node).items.push(record.item);
+  }
+
+  const sections = [...grouped.values()];
+  if (!sections.length) {
+    const host = clearProjectHost();
+    const message = document.createElement("p");
+    message.className = "nl-no-results";
+    message.textContent = "No projects match your search and status filters.";
+    host?.appendChild(message);
+    return;
+  }
+
+  renderProjects({ sections }, classicLightbox);
+}
+
+/** Branch browsing remains independent of global search. */
+function RenderClassicSelection() {
+  if (!classicSelectedNode) return;
+
+  const query = String(classicSearchBar?.GetValue() || "").trim();
+  const status = String(
+    document.querySelector("[data-project-status-filter]")?.value || ""
+  ).trim().toLowerCase();
+
+  // Typing or filtering anywhere searches the full loaded branch tree.
+  if (query || status) {
+    RenderClassicSearchResults(query, status);
+    return;
+  }
+
+  RenderClassicHeading(classicSelectedNode);
+  renderProjectNode(classicSelectedNode, classicLightbox);
+}
+
+function SelectClassicNode(node, activeState, lightbox) {
+  if (!isRenderableNode(node)) return;
+  classicSelectedNode = node;
+  classicLightbox = lightbox;
+  activeState.node = node;
+  // Explicit branch selection returns to normal branch browsing.
+  // Searching itself does not change which node was selected.
+  classicSearchBar?.SetValue("");
+  const status = document.querySelector("[data-project-status-filter]");
+  if (status) status.value = "";
+  RenderClassicSelection();
+  updateActiveMenuButtons(node);
+
+  // On phones the navigation closes after a selection, making room for content.
+  if (window.matchMedia("(max-width: 1000px)").matches) {
+    SetClassicMobileMenu(false);
+  }
+}
+
+function SetClassicMobileMenu(open) {
+  const menu = document.querySelector("[data-projects-menu]");
+  const toggle = document.querySelector("[data-mobile-menu-toggle]");
+  if (!menu || !toggle) return;
+  menu.classList.toggle("is-mobile-collapsed", !open);
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.querySelector("span").textContent = open ? "▴" : "▾";
+}
+
 async function main(){
   await loadHeaderFooter();
   const headerState = await HF_main();
@@ -863,12 +1141,34 @@ async function main(){
   const firstProjectNode = findFirstProjectNode(rootNode);
   const activeState = { node: firstProjectNode };
 
+  classicRootNode = rootNode;
+  classicLightbox = lightbox;
+  classicAllProjects = BuildClassicProjectIndex(rootNode);
+  RefreshClassicStatuses();
+
+  // The shared component owns the input; this page supplies the results.
+  classicSearchBar = CreateSearchBar({
+    container: document.querySelector("[data-global-search]"),
+    label: "Search all projects",
+    placeholder: "Search all branches and projects",
+    onSearch: () => RenderClassicSelection()
+  });
+
+  SetClassicMobileMenu(false);
+  document.querySelector("[data-mobile-menu-toggle]")?.addEventListener("click", () => {
+    const toggle = document.querySelector("[data-mobile-menu-toggle]");
+    SetClassicMobileMenu(toggle?.getAttribute("aria-expanded") !== "true");
+  });
+  document.querySelector("[data-project-status-filter]")?.addEventListener("change", RenderClassicSelection);
+
   renderProjectMenu(rootNode, activeState, lightbox);
 
-  if(firstProjectNode){
-    renderProjectNode(firstProjectNode, lightbox);
-    updateActiveMenuButtons(firstProjectNode);
-  }else{
+  if (firstProjectNode) {
+    SelectClassicNode(firstProjectNode, activeState, lightbox);
+  } else {
+    // Even a root without direct projects can have searchable descendants.
+    classicSelectedNode = rootNode;
+    RenderClassicHeading(rootNode);
     renderProjects({ sections: [] }, lightbox);
   }
 }

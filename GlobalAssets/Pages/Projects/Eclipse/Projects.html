@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Browse Themadhood projects across branches.">
+    <link rel="icon" data-site-favicon href="">
+
+    <!-- Shared site branding, and the existing gallery functionality. -->
+    <link rel="stylesheet" href="/GlobalAssets/HeaderFooter/Classic/HeaderFooter.css">
+    <link rel="stylesheet" href="/GlobalAssets/Pages/Showcase/Classic/Showcase.css">
+    <link rel="stylesheet" href="/GlobalAssets/Pages/Projects/Classic/Projects.css">
+    <link rel="stylesheet" href="/GlobalAssets/JS/SearchBar.css">
+    <link rel="stylesheet" href="/GlobalAssets/Pages/Projects/Eclipse/Projects.css">
+    <title>Themadhood | Projects</title>
+</head>
+
+<body data-page="projects" class="projects-eclipse">
+    <div id="shared-header"></div>
+
+    <!-- Same navigation/data hooks as Classic: preserves the existing tree. -->
+    <div class="container projects-layout nl-projects-layout">
+        <aside class="projects-sidebar" aria-label="Project branches">
+            <div class="nl-sidebar-bar">
+                <p class="nl-sidebar-label">BRANCH DIRECTORY</p>
+                <button class="nl-mobile-menu-toggle" type="button" data-mobile-menu-toggle
+                        aria-controls="eclipse-projects-menu" aria-expanded="false">
+                    Browse branches <span aria-hidden="true">▾</span>
+                </button>
+            </div>
+            <nav id="eclipse-projects-menu" class="projects-menu" data-projects-menu hidden>
+                <div class="projects-menu-tree" data-projects-menu-tree></div>
+            </nav>
+        </aside>
+
+        <main class="projects-page" id="projects-content">
+            <!-- Global project search stays above the selected branch context. -->
+            <!-- Search includes all projects loaded under this root branch. Status filter applies to search results. -->
+            <div class="nl-project-controls" data-project-controls>
+                <!-- SearchBar.js injects a reusable, accessible search input here. -->
+                <div class="nl-control" data-global-search></div>
+                <label class="nl-control nl-status-control">
+                    <span>Status</span>
+                    <select data-project-status-filter>
+                        <option value="">All statuses</option>
+                    </select>
+                </label>
+            </div>
+
+
+            <!-- The breadcrumb and heading describe only the viewed branch. -->
+            <div class="nl-projects-intro">
+                <nav class="nl-breadcrumbs" aria-label="Project location" data-projects-breadcrumbs></nav>
+                <h1 data-projects-heading>Project Explorer</h1>
+                <p data-projects-description>Choose a branch to explore its work.</p>
+            </div>
+
+            <!-- JS replaces this content when the selected branch changes. -->
+            <div class="grid" data-projects-sections></div>
+        </main>
+    </div>
+
+    <div id="shared-footer"></div>
+
+    <!-- Existing gallery/lightbox hooks. Esc and arrow keys work as in Classic. -->
+    <div class="showcase-lightbox" data-showcase-lightbox hidden>
+        <div class="showcase-lightbox-backdrop" data-showcase-lightbox-close></div>
+        <div class="showcase-lightbox-panel" role="dialog" aria-modal="true" aria-label="Project images">
+            <button class="showcase-lightbox-close" type="button" data-showcase-lightbox-close aria-label="Close image">×</button>
+            <button class="showcase-lightbox-nav showcase-lightbox-prev" type="button" data-showcase-prev aria-label="Previous image">‹</button>
+            <img class="showcase-lightbox-image" data-showcase-lightbox-image src="" alt="">
+            <button class="showcase-lightbox-nav showcase-lightbox-next" type="button" data-showcase-next aria-label="Next image">›</button>
+            <div class="showcase-lightbox-caption" data-showcase-lightbox-caption></div>
+        </div>
+    </div>
+
+    <script src="/GlobalAssets/JS/ErrorHandler.js"
+            onerror="location.replace('/GlobalAssets/Pages/Error/Fatal.html')"></script>
+    <script type="module" src="/GlobalAssets/Pages/Projects/Eclipse/Projects.js"
+            onerror="window.SiteErrors.Fatal('MODULE_LOAD_FAILED')"></script>
+</body>
+</html>
