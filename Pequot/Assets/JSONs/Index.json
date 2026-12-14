@@ -17,28 +17,65 @@
                 "href": "#about",
                 "type": "link"
             }
-        ]
+        ],
+        "image": "/Pequot/Assets/Images/Themadhood Pequot Branches.png"
     },
     "selected_work": {
-        "title": "Selected Work",
-        "body": []
+        "title": "Current Work",
+        "eyebrow": "WORK / DEVELOPMENT",
+        "description": "A look at the types of work developed across Themadhood. Individual projects have different stages of development and availability.",
+        "items": [
+            {
+                "title": "Software & Development",
+                "body": "Applications, shared coding foundations, utilities, and experiments developed across Themadhood Codes. Some projects are public while others remain in active development.",
+                "href": "/Codes/"
+            },
+            {
+                "title": "Music & Creative Production",
+                "body": "Original music, themed releases, and creative projects developed under Themadhood Media and its music branch.",
+                "href": "/Music/"
+            },
+            {
+                "title": "Systems & Automation",
+                "body": "Reusable tools, system processes, and automation work intended to support ongoing development and maintenance.",
+                "href": "/Systems/"
+            }
+        ]
     },
     "explore": {
         "title": "Explore Themadhood",
-        "body": []
+        "eyebrow": "DISCOVER / THE NETWORK",
+        "description": "Find the part of Themadhood that matches what you came to see.",
+        "items": [
+            {
+                "title": "Browse Projects",
+                "body": "Find project pages and development information shared through the Pequot hub.",
+                "href": "/Pequot/Projects/"
+            },
+            {
+                "title": "Explore Themadhood Codes",
+                "body": "Visit the software division to discover the development branches and tools within the network.",
+                "href": "/Codes/"
+            },
+            {
+                "title": "Listen & Discover",
+                "body": "Visit the music branch for its catalog, releases, and music-related projects.",
+                "href": "/Music/"
+            }
+        ]
     },
     "about": {
         "title": "ABOUT US",
         "body": [
-			"Themadhood Pequot is both the parent brand of the Themadhood ecosystem and the creator name used across its projects. While individual branches may operate under their own identities, Themadhood Pequot remains the common point of attribution and public presence.",
-			"",
-			"In practice, a project may list a branch name for production or organization, while crediting Themadhood Pequot as the artist, author, or creator\u2014keeping structure clear without fragmenting identity."
+            "Themadhood Pequot is both the parent brand of the Themadhood ecosystem and the creator name used across its projects. While individual branches may operate under their own identities, Themadhood Pequot remains the common point of attribution and public presence.",
+            "",
+            "In practice, a project may list a branch name for production or organization, while crediting Themadhood Pequot as the artist, author, or creator—keeping structure clear without fragmenting identity."
         ]
     },
     "branches": {
         "title": "Themadhood Pequot",
         "description": "Themadhood Pequot connects the network's creative, technical, and commercial divisions under one shared identity. Each division maintains its own focus while remaining part of the larger Themadhood network.",
-		"items": [
+        "items": [
             {
                 "title": "Themadhood's Goods",
                 "href": "index.html?branch=goods",

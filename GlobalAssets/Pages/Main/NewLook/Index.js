@@ -39,7 +39,9 @@ function RenderHero(page,settings){
   setText(document.querySelector("[data-hero-headline]"),page.hero?.headline||settings.brand?.title||"Themadhood");
   setText(document.querySelector("[data-brand-context]"),settings.brand?.brandContext||"Themadhood Network");
   const image=document.querySelector("[data-hero-image]");
-  const imagePath=String(settings.brand?.background||"").trim();
+  // A homepage can use a different image from the brand background (used by BizCard).
+  // Legacy branches without hero.image keep their existing branding image.
+  const imagePath=String(page.hero?.image??settings.brand?.background??"").trim();
   if(image){
     image.hidden=!imagePath;
     if(imagePath) image.src=imagePath;
