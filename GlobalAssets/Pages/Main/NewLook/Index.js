@@ -219,6 +219,10 @@ function HasContent(value) {
  *
  * "body" = paragraph cards ("DETAIL / 01" etc.).
  * "items" = linked/unlinked area cards ("AREA / 01" etc.).
+ *
+ * Set "detailPrefix" or "areaPrefix" on each section to customize labels.
+ * Individual items may also specify "areaPrefix"; existing "label" overrides
+ * the full label (including its number) for backwards compatibility.
  * When both exist, body paragraphs appear above the cards.
  */
 function RenderSectionContents(section, host) {
@@ -247,7 +251,7 @@ function RenderSectionContents(section, host) {
             AddText(
                 card,
                 "div",
-                String(entry.label || "AREA / " + String(index + 1).padStart(2, "0")),
+                String(entry.label || (entry.areaPrefix ?? section.areaPrefix ?? "AREA") + " / " + String(index + 1).padStart(2, "0")),
                 "nl-item-kicker"
             );
 
@@ -292,7 +296,7 @@ function RenderSectionContents(section, host) {
             AddText(
                 detail,
                 "div",
-                "DETAIL / " + String(index + 1).padStart(2, "0"),
+                String(section.detailPrefix ?? "DETAIL") + " / " + String(index + 1).padStart(2, "0"),
                 "nl-detail-kicker"
             );
 

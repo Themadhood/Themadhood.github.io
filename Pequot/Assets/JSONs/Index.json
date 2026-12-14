@@ -40,7 +40,8 @@
                 "body": "Reusable tools, system processes, and automation work intended to support ongoing development and maintenance.",
                 "href": "/Systems/"
             }
-        ]
+        ],
+        "areaPrefix": "FOCUS"
     },
     "explore": {
         "title": "Explore Themadhood",
@@ -62,7 +63,8 @@
                 "body": "Visit the music branch for its catalog, releases, and music-related projects.",
                 "href": "/Music/"
             }
-        ]
+        ],
+        "areaPrefix": "DISCOVER"
     },
     "about": {
         "title": "ABOUT US",
@@ -71,7 +73,8 @@
             "Themadhood Pequot is both the parent brand of the Themadhood ecosystem and the creator name used across its projects. While individual branches may operate under their own identities, Themadhood Pequot remains the common point of attribution and public presence.",
             "",
             "In practice, a project may list a branch name for production or organization, while crediting Themadhood Pequot as the artist, author, or creator—keeping structure clear without fragmenting identity."
-        ]
+        ],
+        "detailPrefix": "STORY"
     },
     "branches": {
         "title": "THEMADHOOD PEQUOT",
@@ -102,7 +105,8 @@
                 "body": "Requests that don’t clearly fall under a specific branch, including custom, experimental, or cross-disciplinary work. These are reviewed at the parent level and delegated to the appropriate branch when applicable.",
                 "icon": ""
             }
-        ]
+        ],
+        "areaPrefix": "DIVISION"
     },
     "contact": {
         "enabled": true,
