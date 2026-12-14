@@ -29,7 +29,8 @@
             "buttonText": "#f5f5f5",
             "heroOverlay": "#0f0f12",
             "sectionGradientStart": "#101416",
-            "sectionGradientEnd": "#112021"
+            "sectionGradientEnd": "#112021",
+            "sectionGradientDirection": "LB-RT"
         }
     },
     "nav": {

@@ -29,6 +29,10 @@ function ApplyNewLookTheme(settings){
   root.style.setProperty("--nl-link-color",colors.linkColor||"#f5f5f5");
   root.style.setProperty("--nl-gradient-start",colors.sectionGradientStart||colors.card||"#171720");
   root.style.setProperty("--nl-gradient-end",colors.sectionGradientEnd||colors.bg||"#000000");
+  // Gradient starts at the first named side/corner and ends at the second.
+  const directions={"LB-RT":"45deg","LT-RB":"135deg","LR":"90deg","TB":"180deg"};
+  const direction=String(colors.sectionGradientDirection||"LB-RT").trim().toUpperCase();
+  root.style.setProperty("--nl-gradient-angle",directions[direction]||directions["LB-RT"]);
 }
 
 function RenderHero(page,settings){
