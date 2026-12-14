@@ -1,135 +1,386 @@
-:root{
-  --bg:#000000;
-  --card:#171720;
-  --text:#f1f1f3;
-  --muted:#b8b8c7;
-  --border:#2a2a38;
-  --accent:#b11a25;
-  --topbar-bg:#0f0f12;
-  --footer-bg:#0f0f12;
-  --link-color:#0f0f12;
-  --button-bg:#0f0f12;
-  --button-text:#0f0f12;
-  --hero-overlay:#0f0f12;
-}
-
-
-*{box-sizing:border-box}
-body{
-	margin:0;
-	font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
-	background:var(--bg);
-	color:var(--text);
-	padding-top: var(--header-height, 0px);
-	}
-a{color:inherit}
-
-/*-------------- Hero --------------*/
-[data-hero-body] p{
-  margin-bottom:12px;
-}
-
-.hero{
-	position:relative;
-}
-
-.hero-headshot{
-	position:absolute;
-	right:30px;
-	top:250px;
-	transform:translateY(-50%);
-	width:240px;
-	height:240px;
-	aspect-ratio:1 / 1;
-	display:block;
-	background:transparent;
-	border:3px solid var(--border);
-	border-radius:50%;
-	overflow:hidden;
-	object-fit:cover;
-	object-position:center;
-	z-index:2;
-}
-
 /*
-45deg	bottom-left → top-right
-135deg	top-left → bottom-right
-180deg	top → bottom
-90deg	left → right
-*/
-.hero{
-	border:1px solid var(--border);
-	border-radius:22px;
-	overflow:hidden;
-	background:linear-gradient(45deg, var(--card), color-mix(in srgb, var(--accent) 20%, var(--card)))
-	}
-.hero-bg{
-  height:250px;
-  background-size:cover;
-  background-position:center 80%;
-  background-repeat:no-repeat;
-  border-bottom:1px solid var(--border);
+ * Themadhood — NewLook homepage styles
+ *
+ * Color settings are loaded from each branch's Settings.json by HeaderFooter.js.
+ * The JavaScript also maps button, link, and gradient values to --nl-* variables.
+ *
+ * Changing this file affects NewLook only; Classic has its own stylesheet.
+ *
+ * CSS layout:
+ *   1. Theme variables and shared elements
+ *   2. Hero and its buttons
+ *   3. Data-driven middle sections
+ *   4. Contact / inquiries
+ *   5. Responsive layouts and accessibility
+ */
+
+/* NewLook home page — independent from the Classic home design. */
+/* Branch colors are provided by HeaderFooter.js from Settings.json. */
+/* Local variables are populated directly from the current branch settings. */
+:root {
+    --nl-ink:var(--link-color,#f6f6f6);
+    --nl-copy:var(--muted,#b8b8c7);
+    --nl-highlight:var(--text,#f1f1f3);
+    --nl-surface:var(--card,#171720);
+    --nl-line:var(--border,#2a2a38);
+    --nl-gradient-start:var(--card,#171720);
+    --nl-gradient-end:var(--bg,#000);
+    --nl-gradient-angle:45deg;
 }
-.hero-content{padding:22px}
-.hero h1{margin:0 0 10px 0;font-size:42px;line-height:1.05;white-space:pre-line}
-.hero p{margin:0 0 10px 0;color:var(--muted);max-width:70ch}
-.grid{display:grid;gap:14px}
-.grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-
-@media (max-width: 768px) {
-	.hero-bg {
-		height: 100px;
-	}
-	
-	.hero-headshot{
-		right:16px;
-		top:100px;
-		width:96px;
-		height:96px;
-	}
-
-	.hero-content{
-		padding-right:22px;
-		padding-top:60px;
-	}
+* {
+    box-sizing:border-box
 }
-
-
-/*-------------- About --------------*/
-[data-about-body] p{
-  margin-bottom:12px;
+html {
+    scroll-behavior:smooth
 }
-@media (max-width:900px){.grid.cols-3{grid-template-columns:1fr}}
-.card{border:1px solid var(--border);border-radius:18px;padding:16px;background:var(--card)}
-.card h1,.card h2,.card h3{margin:0 0 10px 0}
-.card p{margin:0;color:var(--muted)}
-
-
-/*-------------- Braches / serveces --------------*/
-.branch-item{display:flex;gap:12px;align-items:flex-start}
-.branch-item img{
-  width:44px;
-  height:44px;
-  border-radius:50%;
-  object-fit:contain;
-  border:none;
-  background:none;
+body.newlook-home {
+    margin:0;
+    padding-top:var(--header-height,0px);
+    background:var(--bg,#000);
+    color:var(--nl-ink);
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif
 }
-.branch.clickable{
-  cursor:pointer;
-  transition:transform .15s ease, box-shadow .15s ease;
+.newlook-home #newlook-main {
+    min-width:0
 }
-
-.branch.clickable:hover{
-  transform:translateY(-2px);
-  box-shadow:0 4px 12px rgba(0,0,0,.25);
+.newlook-home .nl-shell {
+    width:min(1320px,calc(100% - 12%));
+    margin-inline:auto
 }
-
-/* Contact and services */
-.contact-section{margin-top:14px;scroll-margin-top:calc(var(--header-height, 0px) + 14px);}
-.contact-section[hidden]{display:none;}
-.contact-section > div + div{margin-top:20px;padding-top:20px;border-top:1px solid var(--border);}
-.contact-section p + p{margin-top:10px;}
-.contact-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px;overflow-wrap:anywhere;}
-.contact-actions a{color:var(--link-color);}
-.contact-actions .contact-button{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--button-bg);color:var(--button-text);text-decoration:none;border:1px solid var(--border);}
+.newlook-home .nl-eyebrow {
+    margin:0 0 42px;
+    font:500 12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--nl-highlight)
+}
+.newlook-home h1,.newlook-home h2,.newlook-home h3 {
+    color:var(--nl-ink)
+}
+/* 2. Hero: two columns on desktop, stacked on narrow screens. */
+.newlook-home .nl-hero {
+    min-height:min(800px,calc(100dvh - var(--header-height,0px)));
+    display:flex;
+    align-items:center;
+    background:var(--bg,#000);
+    border-bottom:1px solid var(--nl-line);
+    padding:90px 0 105px
+}
+.newlook-home .nl-hero-layout {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(360px,1fr);
+    align-items:center;
+    gap:clamp(42px,8vw,140px)
+}
+.newlook-home .nl-hero-copy {
+    min-width:0
+}
+.newlook-home .nl-hero-copy h1 {
+    font-size:clamp(52px,6.5vw,102px);
+    letter-spacing:-.065em;
+    line-height:1.03;
+    margin:0 0 30px;
+    font-weight:800;
+    max-width:11ch;
+    overflow-wrap:break-word
+}
+.newlook-home .nl-lead {
+    max-width:640px;
+    color:var(--nl-copy);
+    font-size:clamp(17px,1.55vw,22px);
+    line-height:1.72
+}
+.newlook-home .nl-lead p {
+    margin:0 0 15px
+}
+.newlook-home .nl-lead p:not(:first-child) {
+    font-size:.88em
+}
+.newlook-home .nl-actions {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:28px;
+    margin-top:36px
+}
+.newlook-home .nl-button {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:18px 25px;
+    min-height:58px;
+    background:var(--nl-button-bg,var(--button-bg,#0f0f12));
+    color:var(--nl-button-text,var(--button-text,#fff));
+    border:1px solid var(--nl-line);
+    font-weight:750;
+    text-decoration:none;
+    transition:filter .15s
+}
+.newlook-home .nl-button:hover {
+    filter:brightness(1.15)
+}
+.newlook-home [hidden] {
+    display:none!important
+}
+.newlook-home .nl-text-link {
+    color:var(--nl-link-color,var(--link-color,#f5f5f5));
+    text-decoration:none;
+    font-size:17px
+}
+.newlook-home .nl-text-link:hover {
+    text-decoration:underline
+}
+.newlook-home .nl-hero-visual {
+    position:relative;
+    width:100%;
+    padding-top:12px
+}
+.newlook-home .nl-hero-image {
+    display:block;
+    width:100%;
+    aspect-ratio:1.65;
+    min-height:300px;
+    max-height:470px;
+    object-fit:cover;
+    object-position:center;
+    background:var(--nl-surface);
+    border:1px solid var(--nl-line)
+}
+.newlook-home .nl-hero-visual:has(.nl-hero-image[hidden]) {
+    display:none
+}
+.newlook-home .nl-hero-layout:has(.nl-hero-image[hidden]) {
+    grid-template-columns:1fr
+}
+/* 3. Middle sections: odd sections use the gradient, even sections use bg. */
+.newlook-home .nl-section {
+    padding:104px 0 110px;
+    scroll-margin-top:var(--header-height,80px);
+    border-bottom:1px solid var(--nl-line)
+}
+.newlook-home .nl-section-tinted {
+    background:linear-gradient(var(--nl-gradient-angle),var(--nl-gradient-start),var(--nl-gradient-end))
+}
+.newlook-home .nl-section-black {
+    background:var(--bg,#000)
+}
+.newlook-home .nl-editorial-layout {
+    display:grid;
+    grid-template-columns:minmax(0, .92fr) minmax(0,1.45fr);
+    gap:clamp(42px,8vw,130px)
+}
+.newlook-home .nl-section-intro h2 {
+    font-size:clamp(36px,3.4vw,52px);
+    letter-spacing:-.045em;
+    line-height:1.16;
+    margin:0 0 22px;
+    max-width:14ch
+}
+.newlook-home .nl-editorial-details {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:32px;
+    row-gap:42px;
+    align-content:start
+}
+.newlook-home .nl-detail {
+    border-bottom:1px solid var(--nl-line);
+    padding-bottom:29px
+}
+.newlook-home .nl-detail-kicker,.newlook-home .nl-item-kicker {
+    font:500 12px ui-monospace,SFMono-Regular,Consolas,monospace;
+    color:var(--nl-highlight);
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    margin:0 0 25px
+}
+.newlook-home .nl-detail h3,.newlook-home .nl-item h3 {
+    font-size:clamp(20px,1.6vw,25px);
+    letter-spacing:-.025em;
+    line-height:1.28;
+    margin:0 0 17px
+}
+.newlook-home .nl-detail p,.newlook-home .nl-item p,.newlook-home .nl-intro-note {
+    color:var(--nl-copy);
+    font-size:clamp(16px,1.35vw,20px);
+    line-height:1.63;
+    margin:0
+}
+.newlook-home .nl-intro-note {
+    max-width:36ch
+}
+.newlook-home .nl-item-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:44px 32px
+}
+.newlook-home .nl-item {
+    min-width:0;
+    padding:0 0 28px;
+    border-bottom:1px solid var(--nl-line)
+}
+.newlook-home .nl-item h3 a {
+    color:inherit;
+    text-decoration:none
+}
+.newlook-home .nl-item h3 a:hover {
+    color:var(--nl-highlight)
+}
+/* 4. Contact / inquiries stays below all dynamically generated sections. */
+.newlook-home .nl-inquiries {
+    border-top:3px solid var(--nl-highlight);
+    padding:84px 0 88px;
+    background:var(--nl-surface)
+}
+.newlook-home .nl-inquiries-layout {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(260px,360px);
+    align-items:center;
+    gap:clamp(24px,5vw,70px)
+}
+.newlook-home .nl-inquiries-copy {
+    min-width:0;
+    width:100%
+}
+.newlook-home .nl-inquiries .nl-eyebrow {
+    margin-bottom:32px
+}
+.newlook-home .nl-inquiries h2 {
+    font-size:clamp(30px,3.1vw,48px);
+    letter-spacing:-.045em;
+    line-height:1.2;
+    margin:0;
+    max-width:26ch
+}
+.newlook-home .nl-inquiries-copy>p:last-child {
+    color:var(--nl-copy);
+    margin:16px 0 0;
+    max-width:72ch;
+    font-size:16px;
+    line-height:1.6
+}
+.newlook-home .nl-inquiries-actions {
+    display:flex;
+    min-width:0;
+    gap:12px;
+    flex-wrap:wrap;
+    justify-content:flex-end
+}
+.newlook-home .nl-inquiries-actions .nl-button {
+    white-space:nowrap
+}
+/* 5. Tablet layout */
+@media(max-width:950px) {
+    .newlook-home .nl-hero-layout {
+        grid-template-columns:1fr
+    }
+    .newlook-home .nl-hero {
+        min-height:auto;
+        padding:75px 0
+    }
+    .newlook-home .nl-hero-copy h1 {
+        max-width:15ch
+    }
+    .newlook-home .nl-hero-visual {
+        max-width:720px
+    }
+    .newlook-home .nl-editorial-layout {
+        grid-template-columns:1fr;
+        gap:40px
+    }
+    .newlook-home .nl-section {
+        padding:80px 0
+    }
+}
+/* Small screens */
+@media(max-width:640px) {
+    .newlook-home .nl-shell {
+        width:calc(100% - 36px)
+    }
+    .newlook-home .nl-hero {
+        padding:54px 0 65px
+    }
+    .newlook-home .nl-hero-copy h1 {
+        font-size:clamp(43px,11vw,66px)
+    }
+    .newlook-home .nl-eyebrow {
+        margin-bottom:26px
+    }
+    .newlook-home .nl-hero-layout {
+        gap:45px
+    }
+    .newlook-home .nl-hero-image {
+        min-height:215px
+    }
+    .newlook-home .nl-editorial-details,.newlook-home .nl-item-grid {
+        grid-template-columns:1fr;
+        gap:24px
+    }
+    .newlook-home .nl-inquiries {
+        padding:55px 0
+    }
+    .newlook-home .nl-inquiries-layout {
+        grid-template-columns:1fr;
+        gap:27px
+    }
+    .newlook-home .nl-inquiries-actions {
+        justify-content:flex-start
+    }
+    .newlook-home .nl-inquiries-actions .nl-button {
+        white-space:normal
+    }
+}
+/* Respect visitors' reduced-motion preference. */
+@media(prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior:auto
+    }
+}
+/* Data-driven middle sections. Alternation follows visible section order. */
+.newlook-home .nl-section-body {
+    grid-column:1/-1;
+    color:var(--nl-copy);
+    font-size:clamp(16px,1.35vw,20px);
+    line-height:1.63
+}
+.newlook-home .nl-section-body p {
+    margin:0 0 16px
+}
+.newlook-home .nl-item-icon {
+    width:48px;
+    height:48px;
+    object-fit:contain;
+    margin-bottom:14px
+}
+.newlook-home .nl-item-note {
+    margin-top:12px!important;
+    font-size:14px!important
+}
+/* A visible, clickable email address works without a configured mail application. */
+.newlook-home .nl-email-actions {
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:12px;
+    max-width:100%;
+    min-width:0
+}
+.newlook-home .nl-email-address {
+    color:var(--nl-link-color,var(--link-color,#f5f5f5));
+    overflow-wrap:anywhere;
+    text-align:right;
+    user-select:text;
+    text-decoration:none
+}
+.newlook-home .nl-email-address:hover {
+    text-decoration:underline
+}
+@media(max-width:950px) {
+    .newlook-home .nl-email-actions {
+        align-items:flex-start
+    }
+    .newlook-home .nl-email-address {
+        text-align:left
+    }
+}

@@ -305,12 +305,12 @@
 			{
 			"title": "Creation of Themadhood (Music, Photos, Videos)",
 			"href": "",
-			"image": "/Media/Assets/Branding/THEMADHOOD Media O 2k-2k.png",
+			"image": "/Media/Assets/Branding/THEMADHOOD Media CIR 500-500.png",
 			"imageMax": 320,
 			"gallery": [
-				"/Music/Assets/Branding/THEMADHOOD Music O 2k-2k.png",
-				"/Photos/Assets/Branding/THEMADHOOD Photos O 2k-2k.png",
-				"/Videos/Assets/Branding/THEMADHOOD Video O 2k-2k.png"
+				"/Music/Assets/Branding/THEMADHOOD Music CIR 500-500.png",
+				"/Photos/Assets/Branding/THEMADHOOD Photos CIR 500-500.png",
+				"/Videos/Assets/Branding/THEMADHOOD Videos CIR 500-500.png"
 			],
 			"Story": [
 				"In spring I reconnected with a friend I had been searching for for nearly a decade. The experience inspired me to write a song, but I struggled to translate the melody into a finished piece.",
@@ -328,7 +328,7 @@
 
 			{
 			"title": "Logo Clean UP",
-			"image": "/Pequot/Assets/Branding/THEMADHOOD Pequot O 2k-2k.png",
+			"image": "/Pequot/Assets/Branding/THEMADHOOD Pequot CIR 500-500.png",
 			"imageMax": 320,
 			"gallery": [
 				"",
@@ -400,14 +400,15 @@
 			{
 			"title": "Physical Goods Discontinued",
 			"href": "",
-			"image": "",
+			"image": "/Goods/Assets/Branding/THEMADHOOD Goods CIR 500-500.png",
 			"imageMax": 320,
 			"gallery": [
-				"",
-				{
-				"src": "",
-				"alt": "Album One Inside View"
-				}
+				"/Goods/Archive/Art/Imgs/Logo.png",
+				"/Goods/Archive/Creations/Imgs/Logo.png",
+				"/Goods/Archive/Jewelry/Imgs/Logo.png",
+				"/Goods/Archive/LeatherGoods/Imgs/Logo.png",
+				"/Goods/Archive/StainedGlass/Imgs/Logo.png",
+				"/Goods/Archive/Trinkets/Imgs/Logo.png"
 			],
 			"Story": [
 				"As of 2026, physical goods are no longer available through Themadhood.",

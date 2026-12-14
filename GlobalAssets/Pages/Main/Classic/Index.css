@@ -133,3 +133,14 @@ a{color:inherit}
 .contact-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px;overflow-wrap:anywhere;}
 .contact-actions a{color:var(--link-color);}
 .contact-actions .contact-button{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--button-bg);color:var(--button-text);text-decoration:none;border:1px solid var(--border);}
+
+/* Dynamic homepage sections: follow top-level Index.json order. */
+.classic-dynamic-section{margin-top:14px}
+.classic-dynamic-section>.card{min-width:0}
+.classic-dynamic-section .section-description{margin:0 0 16px;color:var(--muted)}
+.classic-section-content>p{margin:0 0 12px;color:var(--muted)}
+.classic-section-content>.grid{margin-top:14px}
+.classic-section-content .branch-item>div{min-width:0}
+.classic-section-content .branch-item a{color:var(--link-color,var(--text));text-decoration:none}
+.classic-section-content .branch-item a:hover{text-decoration:underline}
+.classic-dynamic-section .card .badge{margin-top:8px}

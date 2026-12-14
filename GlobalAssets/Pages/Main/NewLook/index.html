@@ -1,47 +1,72 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="description" content="Themadhood sites main page" />
-  <link rel="icon" data-site-favicon href="">
-  <link rel="stylesheet" href="/GlobalAssets/HeaderFooter/Classic/HeaderFooter.css" />
-  <link rel="stylesheet" href="/GlobalAssets/Pages/Main/Classic/Index.css" />
-  <title>Themadhood</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Themadhood network branch information and projects">
+
+    <!-- The shared header/footer supplies the brand, navigation, and theme colors. -->
+    <link rel="icon" data-site-favicon href="">
+    <link rel="stylesheet" href="/GlobalAssets/HeaderFooter/Classic/HeaderFooter.css">
+    <link rel="stylesheet" href="/GlobalAssets/Pages/Main/NewLook/Index.css">
+    <title>Themadhood</title>
 </head>
-<body data-page="home">
 
-  <div id="shared-header"></div>
+<body data-page="home" class="newlook-home">
+    <!-- Header and footer are inserted by HeaderFooter.js. -->
+    <div id="shared-header"></div>
 
-  <div class="container" style="padding-top:22px">
-    <div class="hero">
-      <div class="hero-bg" data-hero-bg></div>
-	  <img class="hero-headshot" data-hero-headshot alt="Headshot">
-      <div class="hero-content">
-        <h1 data-hero-headline></h1>
-        <div data-hero-body></div>
-      </div>
-    </div>
+    <main id="newlook-main">
 
-    <div class="grid" style="margin-top:14px">
-      <div class="card" id="about">
-        <h2 data-about-title></h2>
-        <div data-about-body></div>
-      </div>
-    </div>
+        <!-- HERO: headline, description, image, and any number of links/buttons.
+             Content is read from the "hero" object in the branch's Index.json.
+             "hero.image" overrides brand.background for this page only. -->
+        <section class="nl-hero" aria-labelledby="nl-hero-title">
+            <div class="nl-shell nl-hero-layout">
+                <div class="nl-hero-copy">
+                    <p class="nl-eyebrow" data-brand-context></p>
+                    <h1 id="nl-hero-title" data-hero-headline></h1>
+                    <div class="nl-lead" data-hero-body></div>
+                    <div class="nl-actions" data-hero-actions></div>
+                </div>
 
-    <div class="grid" style="margin-top:14px">
-      <div class="card">
-        <h2 data-branches-title></h2>
-        <div class="grid cols-3" data-branches></div>
-      </div>
-    </div>
-    <section class="card contact-section" id="contact" hidden></section>
-  </div>
+                <div class="nl-hero-visual" aria-hidden="true">
+                    <img class="nl-hero-image" data-hero-image alt="" hidden>
+                </div>
+            </div>
+        </section>
 
-  <div id="shared-footer"></div>
+        <!-- MIDDLE SECTIONS: generated in the same order as Index.json keys.
+             Add a top-level object with a "body" or "items" array to add a section.
+             "hero", "contact", and legacy "services" are handled separately. -->
+        <div id="newlook-sections" data-dynamic-sections></div>
 
-  <script src="/GlobalAssets/ErrorHandling/ErrorHandler.js" onerror="location.replace('/GlobalAssets/Pages/Error/Fatal.html')"></script>
-  <script type="module" src="/GlobalAssets/Pages/Main/Classic/Index.js" onerror="window.SiteErrors.Fatal('MODULE_LOAD_FAILED')"></script>
+        <!-- CONTACT: always the final content section.
+             Supports unified "contact" and legacy "contact" + "services". -->
+        <section class="nl-inquiries" id="contact" hidden>
+            <div class="nl-shell nl-inquiries-layout">
+                <div class="nl-inquiries-copy">
+                    <p class="nl-eyebrow" data-contact-eyebrow></p>
+                    <h2 data-contact-title></h2>
+                    <p data-contact-description></p>
+                </div>
+
+                <div class="nl-inquiries-actions" data-contact-actions></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="shared-footer"></div>
+
+    <!-- Load the error handler before the page's JavaScript module. -->
+    <script
+        src="/GlobalAssets/JS/ErrorHandler.js"
+        onerror="location.replace('/GlobalAssets/Pages/Error/Fatal.html')">
+    </script>
+    <script
+        type="module"
+        src="/GlobalAssets/Pages/Main/NewLook/Index.js"
+        onerror="window.SiteErrors.Fatal('MODULE_LOAD_FAILED')">
+    </script>
 </body>
 </html>
