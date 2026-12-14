@@ -69,7 +69,7 @@ function RenderSectionContents(section,host){
   if(items.length){
     host.className="nl-item-grid";
     for(const [index,entry] of items.entries()){
-      if(!HasContent(entry.title)&&!HasContent(entry.body)&&!HasContent(entry.note)&&!HasContent(entry.icon))continue;
+      if(!HasContent(entry.title)&&!HasContent(entry.name)&&!HasContent(entry.body)&&!HasContent(entry.note)&&!HasContent(entry.icon))continue;
       const card=document.createElement("article");
       card.className="nl-item";
       AddText(card,"div",String(entry.label||"AREA / "+String(index+1).padStart(2,"0")),"nl-item-kicker");
@@ -77,13 +77,13 @@ function RenderSectionContents(section,host){
         const icon=document.createElement("img");
         icon.className="nl-item-icon";
         icon.src=entry.icon;
-        icon.alt=entry.title||"";
+        icon.alt=entry.title||entry.name||"";
         card.appendChild(icon);
       }
-      if(entry.title){
+      if(entry.title||entry.name){
         const heading=document.createElement("h3");
-        if(entry.href)AddLink(heading,entry.href,String(entry.title));
-        else heading.textContent=String(entry.title);
+        if(entry.href)AddLink(heading,entry.href,String(entry.title||entry.name));
+        else heading.textContent=String(entry.title||entry.name);
         card.appendChild(heading);
       }
       if(HasContent(entry.body))AddText(card,"p",String(entry.body));
@@ -112,7 +112,7 @@ function RenderSectionContents(section,host){
 function RenderMiddleSections(page,settings){
   const container=document.querySelector("[data-dynamic-sections]");
   container.replaceChildren();
-  const reserved=new Set(["hero","contact","services","affiliates"]);
+  const reserved=new Set(["hero","contact","services"]);
   const usedIDs=new Set(["contact","work"]);
   let visibleIndex=0;
   for(const [key,section] of Object.entries(page)){
