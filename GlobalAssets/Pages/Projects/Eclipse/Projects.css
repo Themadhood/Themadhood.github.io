@@ -23,8 +23,10 @@ body.projects-eclipse {
     grid-template-columns: var(--projects-menu-width) minmax(0, 1fr);
     align-items: start;
     gap: var(--nl-gap);
-    width: min(1480px, calc(100% - 8%));
-    padding: 56px 0 100px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1620px;
+    padding: 56px clamp(24px, 4vw, 72px) 100px;
     margin: 0 auto;
     max-width: none;
 }
@@ -331,8 +333,8 @@ body.projects-eclipse {
     .projects-eclipse .nl-projects-layout {
         grid-template-columns: 1fr;
         gap: 30px;
-        width: calc(100% - 40px);
-        padding: 35px 0 70px;
+        width: 100%;
+        padding: 35px 24px 70px;
     }
 
     .projects-eclipse .projects-sidebar {
@@ -358,7 +360,9 @@ body.projects-eclipse {
 
 @media (max-width: 650px) {
     .projects-eclipse .nl-projects-layout {
-        width: calc(100% - 30px);
+        width: 100%;
+        padding-left: 20px;
+        padding-right: 20px;
     }
 
     .projects-eclipse .showcase-item-inner {
@@ -390,5 +394,44 @@ body.projects-eclipse {
     .projects-eclipse * {
         scroll-behavior: auto;
         transition: none;
+    }
+}
+
+/* Extra breathing room between sections and at viewport edges. */
+.projects-eclipse .nl-projects-layout > * {
+    min-width: 0;
+}
+
+.projects-eclipse .projects-page,
+.projects-eclipse .projects-sidebar {
+    box-sizing: border-box;
+}
+
+.projects-eclipse [data-projects-sections] {
+    min-width: 0;
+}
+
+.projects-eclipse .nl-control[data-global-search] {
+    padding: 0;
+}
+
+/* Search result grouping is intentionally simple and consistent with listings. */
+.projects-eclipse .nl-results-caption {
+    color: var(--muted);
+    margin: 0 0 14px;
+    line-height: 1.5;
+}
+
+@media (max-width: 1000px) {
+    .projects-eclipse .nl-projects-layout {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+}
+
+@media (max-width: 650px) {
+    .projects-eclipse .nl-projects-layout {
+        padding-left: 20px;
+        padding-right: 20px;
     }
 }

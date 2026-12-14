@@ -1,0 +1,39 @@
+/*
+ * Shared Themadhood search input.
+ * Inherit colors from the selected branch's Settings.json variables.
+ */
+.tm-search-bar {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+.tm-search-label {
+    font-size: .85rem;
+    color: var(--muted, #b8b8c2);
+}
+
+.tm-search-input {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 10px 13px;
+    font: inherit;
+    color: var(--text, #f5f5f5);
+    border: 1px solid var(--border, #393942);
+    border-radius: 6px;
+    background: var(--card, #1a1a20);
+}
+
+.tm-search-input:focus-visible {
+    outline: 2px solid var(--accent, var(--link-color, #fff));
+    outline-offset: 1px;
+}
+
+.tm-search-input::placeholder {
+    color: var(--muted, #b8b8c2);
+    opacity: .8;
+}

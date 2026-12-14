@@ -1,11 +1,13 @@
 /**
- * Projects/Eclipse uses the existing tested Projects renderer and branch-tree
- * behavior. This copy intentionally keeps selection, JSON loading, embedded
- * pages, gallery lightbox, and deep-link handling identical to Classic.
- * Appearance is controlled by Projects/Eclipse/Projects.css.
+ * Projects/Eclipse loads the existing branch tree without changing its URLs.
+ * It retains Classic's sections, nested menu, image gallery and embedded pages.
+ * Search now indexes every loaded descendant beneath the root branch.
+ * Reusable UI / matching: /GlobalAssets/JS/SearchBar.js
+ * Appearance: Projects/Eclipse/Projects.css and shared SearchBar.css.
  */
 import { loadHeaderFooter, HF_main } from "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.js";
 import { loadBranch, loadPath } from "/GlobalAssets/JS/OpenJsons.js";
+import { CreateSearchBar, SearchRecords, CollectSearchText } from "/GlobalAssets/JS/SearchBar.js";
 
 
 function getURLParam(name){
@@ -803,8 +805,16 @@ function renderMenuNode(node, activeState, lightbox){
     if(details.open) closeSiblingProjectDropdowns(details);
   });
 
-  summary.addEventListener("click", () => {
-    if(isRenderableNode(node)) selectNode(node, activeState, lightbox);
+  summary.addEventListener("click", event => {
+    // Manage the native toggle explicitly before selecting the node.
+    // This prevents the same click from closing a mobile menu mid-toggle.
+    event.preventDefault();
+    const willOpen = !details.open;
+    details.open = willOpen;
+
+    if (isRenderableNode(node)) {
+      selectNode(node, activeState, lightbox);
+    }
   });
 
   const body = document.createElement("div");
@@ -873,7 +883,12 @@ function RenderEclipseHeading(node) {
 
   // The JSON's top-level title and description can describe any media type.
   // If missing, use the selected branch name. Never append "Projects".
-  if (heading) heading.textContent = String(data.title || node?.title || "Explore Themadhood");
+  // A generic "Projects" title should not hide the actual branch name.
+  const configuredTitle = String(data.title || "").trim();
+  const displayTitle = configuredTitle && configuredTitle.toLowerCase() !== "projects"
+    ? configuredTitle
+    : String(node?.title || "Explore Themadhood");
+  if (heading) heading.textContent = displayTitle;
   if (description) {
     const value = data.description ?? data.body ?? "";
     const lines = Array.isArray(value) ? value : [value];
@@ -914,69 +929,147 @@ function RenderEclipseHeading(node) {
   });
 }
 
-function EclipseAvailableStatuses(data) {
-  const statuses = new Set();
-  for (const section of (Array.isArray(data?.sections) ? data.sections : [])) {
-    for (const item of (Array.isArray(section?.items) ? section.items : [])) {
-      const value = String(item?.details?.Status ?? item?.details?.status ?? item?.status ?? "").trim();
-      if (value) statuses.add(value);
+// -----------------------------------------------------------------------------
+// Global project index
+// -----------------------------------------------------------------------------
+// Build this once from every loaded node below the current root branch.
+// A result remembers its original node and section, so it can be presented
+// without changing the user's currently selected branch or browser URL.
+let eclipseSearchBar = null;
+let eclipseAllProjects = [];
+
+function BuildEclipseProjectIndex(root) {
+  const records = [];
+
+  function VisitNode(node, path = []) {
+    if (!node) return;
+
+    const branchPath = [...path, String(node.title || node.branch || "Branch")];
+
+    for (const section of (Array.isArray(node.data?.sections) ? node.data.sections : [])) {
+      for (const item of (Array.isArray(section?.items) ? section.items : [])) {
+        if (!item || typeof item !== "object") continue;
+
+        const status = String(
+          item.details?.Status ?? item.details?.status ?? item.status ?? ""
+        ).trim();
+
+        records.push({
+          node,
+          section,
+          item,
+          status,
+          branchPath: branchPath.join(" / "),
+          // An index that can match project text, branch, section, and metadata.
+          searchText: CollectSearchText({
+            branch: branchPath,
+            section: section.title,
+            title: item.title,
+            name: item.name,
+            description: item.description,
+            about: item.about,
+            details: item.details
+          })
+        });
+      }
+    }
+
+    for (const child of node.children || []) {
+      VisitNode(child, branchPath);
     }
   }
-  return [...statuses].sort((a, b) => a.localeCompare(b));
+
+  VisitNode(root);
+  return records;
 }
 
-function RefreshEclipseStatuses(data) {
-  const input = document.querySelector("[data-project-status-filter]");
-  if (!input) return;
-  input.replaceChildren(new Option("All statuses", ""));
-  EclipseAvailableStatuses(data).forEach(status => input.add(new Option(status, status)));
+function RefreshEclipseStatuses() {
+  const select = document.querySelector("[data-project-status-filter]");
+  if (!select) return;
+
+  const previous = select.value;
+  const statuses = [...new Set(eclipseAllProjects.map(record => record.status).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b));
+
+  select.replaceChildren(new Option("All statuses", ""));
+  for (const status of statuses) {
+    select.add(new Option(status, status));
+  }
+  select.value = statuses.includes(previous) ? previous : "";
 }
 
-function FilterEclipseData(data) {
-  const search = String(document.querySelector("[data-project-search]")?.value || "").trim().toLowerCase();
-  const status = String(document.querySelector("[data-project-status-filter]")?.value || "").trim().toLowerCase();
-  if (!search && !status) return data;
+/**
+ * Show a global result view without changing the current branch selection.
+ * The existing project renderer handles descriptions, images and metadata.
+ */
+function RenderEclipseSearchResults(query, status) {
+  const matches = SearchRecords(eclipseAllProjects, query, {
+    fields: ["searchText"]
+  }).filter(record => !status || record.status.toLowerCase() === status);
 
-  const sections = (Array.isArray(data?.sections) ? data.sections : [])
-    .map(section => ({
-      ...section,
-      items: (Array.isArray(section.items) ? section.items : []).filter(item => {
-        const itemStatus = String(item?.details?.Status ?? item?.details?.status ?? item?.status ?? "").trim().toLowerCase();
-        const words = [item?.title, item?.name, item?.description, item?.about]
-          .flatMap(v => Array.isArray(v) ? v : [v])
-          .filter(v => typeof v === "string")
-          .join(" ")
-          .toLowerCase();
-        return (!search || words.includes(search)) && (!status || itemStatus === status);
-      })
-    }))
-    .filter(section => section.items.length > 0);
+  const heading = document.querySelector("[data-projects-heading]");
+  const description = document.querySelector("[data-projects-description]");
+  if (heading) heading.textContent = "Search results";
+  if (description) {
+    description.hidden = false;
+    description.textContent = matches.length + " matching project" +
+      (matches.length === 1 ? "" : "s") + " across the loaded network.";
+  }
 
-  return { ...data, sections };
+  // Keep the breadcrumb as an orientation to the root of the active tree.
+  const breadcrumb = document.querySelector("[data-projects-breadcrumbs]");
+  if (breadcrumb) {
+    breadcrumb.replaceChildren();
+    const crumb = document.createElement("span");
+    crumb.className = "nl-current-crumb";
+    crumb.textContent = eclipseRootNode?.title || "Themadhood";
+    breadcrumb.appendChild(crumb);
+  }
+
+  // Group results by their original branch and section. No JSON is rewritten.
+  const grouped = new Map();
+  for (const record of matches) {
+    const key = record.branchPath + " / " + (record.section.title || "Projects");
+    if (!grouped.has(key)) {
+      grouped.set(key, {
+        title: key,
+        description: "",
+        items: []
+      });
+    }
+    grouped.get(key).items.push(record.item);
+  }
+
+  const sections = [...grouped.values()];
+  if (!sections.length) {
+    const host = clearProjectHost();
+    const message = document.createElement("p");
+    message.className = "nl-no-results";
+    message.textContent = "No projects match your search and status filters.";
+    host?.appendChild(message);
+    return;
+  }
+
+  renderProjects({ sections }, eclipseLightbox);
 }
 
+/** Branch browsing remains independent of global search. */
 function RenderEclipseSelection() {
-  const node = eclipseSelectedNode;
-  if (!node) return;
+  if (!eclipseSelectedNode) return;
 
-  if (hasSections(node.data)) {
-    const filtered = FilterEclipseData(node.data);
-    const controls = document.querySelector("[data-project-controls]");
-    if (controls) controls.hidden = false;
-    if (filtered.sections.length) {
-      renderProjects(filtered, eclipseLightbox);
-    } else {
-      const host = clearProjectHost();
-      const message = document.createElement("p");
-      message.className = "nl-no-results";
-      message.textContent = "No projects match these filters.";
-      host?.appendChild(message);
-    }
-  } else {
-    const controls = document.querySelector("[data-project-controls]");
-    if (controls) controls.hidden = true;
-    renderProjectNode(node, eclipseLightbox);
+  const query = String(eclipseSearchBar?.GetValue() || "").trim();
+  const status = String(
+    document.querySelector("[data-project-status-filter]")?.value || ""
+  ).trim().toLowerCase();
+
+  // Typing or filtering anywhere searches the full loaded branch tree.
+  if (query || status) {
+    RenderEclipseSearchResults(query, status);
+    return;
   }
+
+  RenderEclipseHeading(eclipseSelectedNode);
+  renderProjectNode(eclipseSelectedNode, eclipseLightbox);
 }
 
 function SelectEclipseNode(node, activeState, lightbox) {
@@ -984,12 +1077,11 @@ function SelectEclipseNode(node, activeState, lightbox) {
   eclipseSelectedNode = node;
   eclipseLightbox = lightbox;
   activeState.node = node;
-  const search = document.querySelector("[data-project-search]");
-  if (search) search.value = "";
-  RefreshEclipseStatuses(node.data);
+  // Explicit branch selection returns to normal branch browsing.
+  // Searching itself does not change which node was selected.
+  eclipseSearchBar?.SetValue("");
   const status = document.querySelector("[data-project-status-filter]");
   if (status) status.value = "";
-  RenderEclipseHeading(node);
   RenderEclipseSelection();
   updateActiveMenuButtons(node);
 
@@ -1034,21 +1126,32 @@ async function main(){
 
   eclipseRootNode = rootNode;
   eclipseLightbox = lightbox;
+  eclipseAllProjects = BuildEclipseProjectIndex(rootNode);
+  RefreshEclipseStatuses();
+
+  // The shared component owns the input; this page supplies the results.
+  eclipseSearchBar = CreateSearchBar({
+    container: document.querySelector("[data-global-search]"),
+    label: "Search all projects",
+    placeholder: "Search all branches and projects",
+    onSearch: () => RenderEclipseSelection()
+  });
+
   SetEclipseMobileMenu(false);
   document.querySelector("[data-mobile-menu-toggle]")?.addEventListener("click", () => {
     const toggle = document.querySelector("[data-mobile-menu-toggle]");
     SetEclipseMobileMenu(toggle?.getAttribute("aria-expanded") !== "true");
   });
-  document.querySelector("[data-project-search]")?.addEventListener("input", RenderEclipseSelection);
   document.querySelector("[data-project-status-filter]")?.addEventListener("change", RenderEclipseSelection);
 
   renderProjectMenu(rootNode, activeState, lightbox);
 
-  if(firstProjectNode){
+  if (firstProjectNode) {
     SelectEclipseNode(firstProjectNode, activeState, lightbox);
-  }else{
+  } else {
+    // Even a root without direct projects can have searchable descendants.
+    eclipseSelectedNode = rootNode;
     RenderEclipseHeading(rootNode);
-    document.querySelector("[data-project-controls]").hidden = true;
     renderProjects({ sections: [] }, lightbox);
   }
 }

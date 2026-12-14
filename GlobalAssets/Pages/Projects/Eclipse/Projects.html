@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="/GlobalAssets/HeaderFooter/Classic/HeaderFooter.css">
     <link rel="stylesheet" href="/GlobalAssets/Pages/Showcase/Classic/Showcase.css">
     <link rel="stylesheet" href="/GlobalAssets/Pages/Projects/Classic/Projects.css">
+    <link rel="stylesheet" href="/GlobalAssets/JS/SearchBar.css">
     <link rel="stylesheet" href="/GlobalAssets/Pages/Projects/Eclipse/Projects.css">
     <title>Themadhood | Projects</title>
 </head>
@@ -39,12 +40,10 @@
                 <p data-projects-description>Choose a branch to explore its work.</p>
             </div>
 
-            <!-- These filters only affect the currently displayed node, not the branch tree. -->
+            <!-- Search includes all projects loaded under this root branch. Status filter applies to search results. -->
             <div class="nl-project-controls" data-project-controls>
-                <label class="nl-control">
-                    <span>Search projects</span>
-                    <input type="search" data-project-search placeholder="Search by name or description" autocomplete="off">
-                </label>
+                <!-- SearchBar.js injects a reusable, accessible search input here. -->
+                <div class="nl-control" data-global-search></div>
                 <label class="nl-control nl-status-control">
                     <span>Status</span>
                     <select data-project-status-filter>
