@@ -1,0 +1,272 @@
+{
+    "title": "Showcase Component Test",
+    "body": "Sample data to test the general-purpose Showcase renderer. Everything below is fictional test content.",
+    "sections": [
+        {
+            "title": "01 — Test Page URL",
+            "description": [
+                "Copy either address into your browser. The first uses your local Python HTTP server; the second uses the GitHub Pages site.",
+                "This opening section intentionally has no images, to test text-only content."
+            ],
+            "URL": [
+                "http://localhost:8000/GlobalAssets/Pages/Showcase/Classic/Showcase.html?branch=pequot&data-json=ShowcaseTest",
+                "https://themadhood.github.io/GlobalAssets/Pages/Showcase/Classic/Showcase.html?branch=pequot&data-json=ShowcaseTest"
+            ],
+            "details": {
+                "Purpose": "Navigation and baseline text",
+                "Data file": "Pequot/Assets/JSONs/ShowcaseTest.json",
+                "Mode": "Example only"
+            },
+            "items": [
+                {
+                    "title": "Open the test page",
+                    "href": "http://localhost:8000/GlobalAssets/Pages/Showcase/Classic/Showcase.html?branch=pequot&data-json=ShowcaseTest",
+                    "description": "Click this title to open the local Showcase test (opens in a new tab).",
+                    "notes": "The live link is also included above."
+                }
+            ]
+        },
+        {
+            "title": "02 — Images and Gallery",
+            "description": "Image, imageMax, gallery, linked heading, arbitrary text blocks, and metadata.",
+            "image": "/Pequot/Assets/Images/Themadhood Pequot Branches.png",
+            "imageMax": 320,
+            "details": {
+                "Image source": "Pequot branch art",
+                "Section example": "Media header"
+            },
+            "items": [
+                {
+                    "title": "Themadhood Network",
+                    "href": "/Pequot/",
+                    "image": "/Pequot/Assets/Images/Themadhood Pequot Branches.png",
+                    "imageMax": 360,
+                    "gallery": [
+                        "/Pequot/Assets/Images/Themadhood Pequot Branches.png",
+                        {
+                            "src": "/Pequot/Assets/Branding/THEMADHOOD Pequot CIR 500-500.png",
+                            "alt": "Red Pequot logo"
+                        },
+                        {
+                            "src": "/Codes/Assets/Branding/THEMADHOOD Codes CIR 500-500.png",
+                            "alt": "Gray Codes logo"
+                        },
+                        {
+                            "src": "/Media/Assets/Branding/THEMADHOOD Media CIR 500-500.png",
+                            "alt": "Magenta Media logo"
+                        },
+                        {
+                            "src": "/Goods/Assets/Branding/THEMADHOOD Goods CIR 500-500.png",
+                            "alt": "Blue Goods logo"
+                        }
+                    ],
+                    "description": [
+                        "This entry has a primary image plus four gallery images.",
+                        "Click the image to test previous/next controls, keyboard arrows, Escape, and the image counter."
+                    ],
+                    "about": "The image and all referenced logos already exist in the site repository.",
+                    "notes": [
+                        "This is an example paragraph.",
+                        "A second paragraph demonstrates multiline text."
+                    ],
+                    "details": {
+                        "Type": "Image gallery",
+                        "Images": "5",
+                        "Status": "Sample",
+                        "Tags": [
+                            "Network",
+                            "Branding",
+                            "Gallery"
+                        ]
+                    }
+                },
+                {
+                    "title": "Single Image — Codes",
+                    "image": "/Codes/Assets/Branding/THEMADHOOD Codes CIR 500-500.png",
+                    "imageMax": 220,
+                    "description": "This item tests a single image and custom imageMax.",
+                    "details": {
+                        "Type": "Single image",
+                        "Status": "Example"
+                    }
+                },
+                {
+                    "title": "No Image / Text Only",
+                    "summary": "Generic extra keys, such as summary, become titled text blocks automatically.",
+                    "details": {
+                        "Type": "Text only",
+                        "Completed": false,
+                        "Count": 0
+                    }
+                }
+            ]
+        },
+        {
+            "title": "03 — Different Text and Metadata",
+            "description": [
+                "A section can include its own text as well as multiple cards.",
+                "Arbitrary non-reserved string and string-array keys render as named text blocks."
+            ],
+            "items": [
+                {
+                    "title": "Long-Form Text",
+                    "Story": [
+                        "First paragraph of a fictional example. This is intentionally longer to check line length, wrapping, and paragraph spacing on both mobile and desktop.",
+                        "",
+                        "A separate paragraph after an empty line tests the spacing behavior of arrays. This is filler content and not a public announcement."
+                    ],
+                    "Features": [
+                        "Works with any Showcase-compatible branch JSON.",
+                        "Does not require a special Story page.",
+                        "Supports arrays of text and optional images."
+                    ],
+                    "details": {
+                        "Time Frame": "2020–2026",
+                        "Category": "Demonstration",
+                        "Version": "1.0",
+                        "Status": "Test entry"
+                    }
+                },
+                {
+                    "title": "Data and Optional Fields",
+                    "description": "This entry has no image but has flexible metadata, an external link, and several additional text fields.",
+                    "href": "https://github.com/Themadhood/Themadhood.github.io",
+                    "info": "The title is a link to the site's GitHub repository.",
+                    "notes": "Dates and details here are sample values.",
+                    "details": {
+                        "Type": "Example",
+                        "Quantity": 12,
+                        "Published": "Not applicable",
+                        "Topics": [
+                            "Design",
+                            "Code",
+                            "Content"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "title": "04 — Collapsible Dropdowns",
+            "description": "Shows text, list, and rich-entry dropdowns. Expand each to test behavior.",
+            "items": [
+                {
+                    "title": "Dropdown Types",
+                    "description": "Three collapsible blocks using each rendering mode.",
+                    "dropdowns": [
+                        {
+                            "title": "Text dropdown",
+                            "render": "text",
+                            "content": [
+                                "This is a collapsible text paragraph.",
+                                "You can add several paragraphs with the content array."
+                            ]
+                        },
+                        {
+                            "title": "Bullet-list dropdown",
+                            "render": "list",
+                            "content": [
+                                "First example bullet",
+                                "Second example bullet",
+                                "Third example bullet"
+                            ]
+                        },
+                        {
+                            "title": "Rich content dropdown (image and metadata)",
+                            "image": "/Media/Assets/Branding/THEMADHOOD Media CIR 500-500.png",
+                            "imageMax": 200,
+                            "about": "A dropdown without content/body/text/lines is rendered as a full entry.",
+                            "details": {
+                                "Type": "Rich dropdown",
+                                "Image": "Media logo",
+                                "Example": "Nested content"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "title": "Multiple Rich Dropdowns",
+                    "description": "This entry tests multiple rich panels and additional media.",
+                    "dropdowns": [
+                        {
+                            "title": "Pequot example",
+                            "image": "/Pequot/Assets/Branding/THEMADHOOD Pequot CIR 500-500.png",
+                            "description": "Pequot is represented by its red logo.",
+                            "details": {
+                                "Identity": "Pequot"
+                            }
+                        },
+                        {
+                            "title": "Goods example",
+                            "image": "/Goods/Assets/Branding/THEMADHOOD Goods CIR 500-500.png",
+                            "description": "Goods is represented by its blue logo.",
+                            "details": {
+                                "Identity": "Goods"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "05 — Section-Level Dropdowns",
+            "description": "The section object can itself contain dropdowns, not only its items.",
+            "dropdowns": [
+                {
+                    "title": "Section explanation",
+                    "render": "text",
+                    "content": "This dropdown belongs directly to the section rather than a card."
+                },
+                {
+                    "title": "Section list",
+                    "render": "list",
+                    "content": [
+                        "A section may have a title and description.",
+                        "Its dropdowns appear under that information.",
+                        "Items can be omitted entirely."
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "06 — Empty and Missing Values",
+            "description": [
+                "The gallery contains intentionally empty entries to verify the renderer ignores them.",
+                "Blank optional fields should not create visible clutter."
+            ],
+            "items": [
+                {
+                    "title": "Missing Optional Information",
+                    "image": "",
+                    "gallery": [
+                        "",
+                        {
+                            "src": "",
+                            "alt": "Blank"
+                        }
+                    ],
+                    "description": [
+                        "Text still appears even without an image."
+                    ],
+                    "details": {
+                        "Type": "Fallback test",
+                        "Empty": "",
+                        "Null": null,
+                        "Empty list": [],
+                        "Visible": "Yes"
+                    }
+                },
+                {
+                    "title": "Narrow Mobile Test",
+                    "notes": [
+                        "A long sample entry to check wrapping of long content on narrow screens.",
+                        "Another line for vertical rhythm and legibility."
+                    ],
+                    "details": {
+                        "Compatibility": "Mobile and desktop"
+                    }
+                }
+            ]
+        }
+    ]
+}
