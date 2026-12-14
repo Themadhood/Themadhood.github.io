@@ -24,6 +24,7 @@
         "title": "Current Work",
         "eyebrow": "WORK / DEVELOPMENT",
         "description": "A look at the types of work developed across Themadhood. Individual projects have different stages of development and availability.",
+        "areaPrefix": "FOCUS",
         "items": [
             {
                 "title": "Software & Development",
@@ -40,13 +41,13 @@
                 "body": "Reusable tools, system processes, and automation work intended to support ongoing development and maintenance.",
                 "href": "/Systems/"
             }
-        ],
-        "areaPrefix": "FOCUS"
+        ]
     },
     "explore": {
         "title": "Explore Themadhood",
         "eyebrow": "DISCOVER / THE NETWORK",
         "description": "Find the part of Themadhood that matches what you came to see.",
+        "areaPrefix": "DISCOVER",
         "items": [
             {
                 "title": "Browse Projects",
@@ -63,23 +64,23 @@
                 "body": "Visit the music branch for its catalog, releases, and music-related projects.",
                 "href": "/Music/"
             }
-        ],
-        "areaPrefix": "DISCOVER"
+        ]
     },
     "about": {
         "title": "ABOUT US",
         "eyebrow": "about / pequot",
+        "detailPrefix": "STORY",
         "body": [
             "Themadhood Pequot is both the parent brand of the Themadhood ecosystem and the creator name used across its projects. While individual branches may operate under their own identities, Themadhood Pequot remains the common point of attribution and public presence.",
             "",
-            "In practice, a project may list a branch name for production or organization, while crediting Themadhood Pequot as the artist, author, or creator—keeping structure clear without fragmenting identity."
-        ],
-        "detailPrefix": "STORY"
+            "In practice, a project may list a branch name for production or organization, while crediting Themadhood Pequot as the artist, author, or creator, keeping structure clear without fragmenting identity."
+        ]
     },
     "branches": {
         "title": "THEMADHOOD PEQUOT",
         "eyebrow": "branches / pequot",
         "description": "Themadhood Pequot connects the network's creative, technical, and commercial divisions under one shared identity. Each division maintains its own focus while remaining part of the larger Themadhood network.",
+        "areaPrefix": "DIVISION",
         "items": [
             {
                 "title": "Themadhood's Goods",
@@ -105,8 +106,7 @@
                 "body": "Requests that don’t clearly fall under a specific branch, including custom, experimental, or cross-disciplinary work. These are reviewed at the parent level and delegated to the appropriate branch when applicable.",
                 "icon": ""
             }
-        ],
-        "areaPrefix": "DIVISION"
+        ]
     },
     "contact": {
         "enabled": true,
