@@ -53,39 +53,92 @@ function RenderHero(page,settings){
   const action=document.querySelector("[data-primary-link]");
   if(firstLink){action.href=firstLink.href;action.hidden=false;}
 }
-function RenderAbout(page,settings){
-  setText(document.querySelector("[data-about-title]"),page.about?.title||"About");
-  setText(document.querySelector("[data-branch-id]"),settings.branchId||"Themadhood");
-  const host=document.querySelector("[data-about-body]");
-  host.replaceChildren();
-  Nonempty(page.about?.body).forEach((paragraph,index)=>{
-    const item=document.createElement("article");
-    item.className="nl-detail";
-    AddText(item,"div","DETAIL / "+String(index+1).padStart(2,"0"),"nl-detail-kicker");
-    AddText(item,"p",paragraph);
-    host.appendChild(item);
-  });
-  document.querySelector("#about").hidden=host.childElementCount===0;
+// Top-level sections between hero and contact are data-driven and ordered
+// exactly as they appear in each branch's Index.json.
+function SectionID(key,index){
+  const slug=String(key).toLowerCase().replace(/[^a-z0-9_-]+/g,"-").replace(/^-+|-+$/g,"");
+  return slug||"section-"+String(index+1);
 }
-function RenderItems(page){
-  setText(document.querySelector("[data-branches-title]"),page.branches?.title||"Our work");
-  const host=document.querySelector("[data-branches]");
-  host.replaceChildren();
-  const items=Array.isArray(page.branches?.items)?page.branches.items:[];
-  items.forEach((entry,index)=>{
-    if(!entry||(!entry.title&&!entry.body)) return;
-    const card=document.createElement("article");
-    card.className="nl-item";
-    AddText(card,"div","AREA / "+String(index+1).padStart(2,"0"),"nl-item-kicker");
-    const heading=document.createElement("h3");
-    if(entry.href) AddLink(heading,entry.href,entry.title||"Explore"); else heading.textContent=entry.title||"";
-    card.appendChild(heading);
-    if(entry.body) AddText(card,"p",entry.body);
-    host.appendChild(card);
-  });
-  document.querySelector("#work").hidden=!host.childElementCount;
-  const note=document.querySelector("[data-branches-description]");
-  note.textContent=items.length?"Explore the areas, projects, and services associated with this branch.":"";
+function HasContent(value){
+  return typeof value==="string"?Boolean(value.trim()):Boolean(value);
+}
+function RenderSectionContents(section,host){
+  const body=Nonempty(section.body);
+  const items=Array.isArray(section.items)?section.items.filter(entry=>entry&&typeof entry==="object"):[];
+
+  if(items.length){
+    host.className="nl-item-grid";
+    for(const [index,entry] of items.entries()){
+      if(!HasContent(entry.title)&&!HasContent(entry.body)&&!HasContent(entry.note)&&!HasContent(entry.icon))continue;
+      const card=document.createElement("article");
+      card.className="nl-item";
+      AddText(card,"div",String(entry.label||"AREA / "+String(index+1).padStart(2,"0")),"nl-item-kicker");
+      if(entry.icon){
+        const icon=document.createElement("img");
+        icon.className="nl-item-icon";
+        icon.src=entry.icon;
+        icon.alt=entry.title||"";
+        card.appendChild(icon);
+      }
+      if(entry.title){
+        const heading=document.createElement("h3");
+        if(entry.href)AddLink(heading,entry.href,String(entry.title));
+        else heading.textContent=String(entry.title);
+        card.appendChild(heading);
+      }
+      if(HasContent(entry.body))AddText(card,"p",String(entry.body));
+      if(HasContent(entry.note))AddText(card,"p",String(entry.note),"nl-item-note");
+      host.appendChild(card);
+    }
+  }else{
+    host.className="nl-editorial-details";
+    for(const [index,paragraph] of body.entries()){
+      const detail=document.createElement("article");
+      detail.className="nl-detail";
+      AddText(detail,"div","DETAIL / "+String(index+1).padStart(2,"0"),"nl-detail-kicker");
+      AddText(detail,"p",paragraph);
+      host.appendChild(detail);
+    }
+  }
+  // Sections can contain both an intro/body and an item collection.
+  if(items.length&&body.length){
+    const intro=document.createElement("div");
+    intro.className="nl-section-body";
+    body.forEach(paragraph=>AddText(intro,"p",paragraph));
+    host.prepend(intro);
+  }
+  return host.childElementCount>0;
+}
+function RenderMiddleSections(page,settings){
+  const container=document.querySelector("[data-dynamic-sections]");
+  container.replaceChildren();
+  const reserved=new Set(["hero","contact","services","affiliates"]);
+  const usedIDs=new Set(["contact","work"]);
+  let visibleIndex=0;
+  for(const [key,section] of Object.entries(page)){
+    if(reserved.has(key.toLowerCase())||!section||typeof section!=="object"||Array.isArray(section)||section.enabled===false)continue;
+    if(!Array.isArray(section.body)&&!Array.isArray(section.items))continue;
+    const host=document.createElement("div");
+    if(!RenderSectionContents(section,host))continue;
+    const wrapper=document.createElement("section");
+    wrapper.className="nl-section "+(visibleIndex%2===0?"nl-section-tinted":"nl-section-black");
+    let id=SectionID(key,visibleIndex);
+    if(usedIDs.has(id))id+="-"+String(visibleIndex+1);
+    usedIDs.add(id);
+    wrapper.id=id;
+    wrapper.setAttribute("aria-label",String(section.title||key));
+    const shell=document.createElement("div");
+    shell.className="nl-shell nl-editorial-layout";
+    const intro=document.createElement("div");
+    intro.className="nl-section-intro";
+    AddText(intro,"p",String(section.eyebrow||key+" / "+(settings.branchId||"THEMADHOOD")),"nl-eyebrow");
+    AddText(intro,"h2",String(section.title||key));
+    if(HasContent(section.description))AddText(intro,"p",String(section.description),"nl-intro-note");
+    shell.append(intro,host);
+    wrapper.appendChild(shell);
+    container.appendChild(wrapper);
+    visibleIndex++;
+  }
 }
 function RenderContact(page,settings){
   const section=document.querySelector("#contact");
@@ -113,8 +166,7 @@ async function Main(){
   const page=await loadBranch(branch,"Index")||{};
   ApplyNewLookTheme(settings);
   RenderHero(page,settings);
-  RenderAbout(page,settings);
-  RenderItems(page);
+  RenderMiddleSections(page,settings);
   RenderContact(page,settings);
   const hash=location.hash;
   if(hash&&/^#[a-zA-Z][\w-]*$/.test(hash))document.querySelector(hash)?.scrollIntoView({block:"start"});
