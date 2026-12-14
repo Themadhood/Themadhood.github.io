@@ -82,20 +82,20 @@
 ## #120: Pequot
 
 - State: open
-- Updated: 2026-04-03T21:59:14Z
+- Updated: 2026-12-14T18:25:24Z
 - URL: https://github.com/Themadhood/Themadhood.github.io/issues/120
 - Labels: None
 
-+ Branch Directory
+- Branch Directory
   - Visual tree navigation
 
-+ Featured Work
+- Featured Work
   - From all branches
 
-+ System Overview
+- System Overview
   - How everything connects
 
-+ Updates (global)
+- Updates (global)
   - Major releases across branches
 
 ---

@@ -1,6 +1,7 @@
 {
     "hero": {
         "headline": "Themadhood Pequot",
+        "image": "/Pequot/Assets/Images/Themadhood Pequot Branches.png",
         "body": [
             "Themadhood Pequot is the primary hub and parent entity for the Themadhood network. It serves as the central point of reference for projects, products, and accounts that operate across multiple branches of the ecosystem..",
             "",
@@ -13,12 +14,11 @@
                 "type": "button"
             },
             {
-                "label": "About this branch →",
+                "label": "About Us →",
                 "href": "#about",
                 "type": "link"
             }
-        ],
-        "image": "/Pequot/Assets/Images/Themadhood Pequot Branches.png"
+        ]
     },
     "selected_work": {
         "title": "Current Work",
