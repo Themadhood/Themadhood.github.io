@@ -49,9 +49,22 @@ function RenderHero(page,settings){
   const paragraphs=Nonempty(page.hero?.body);
   host.replaceChildren();
   paragraphs.forEach(p=>AddText(host,"p",p));
-  const firstLink=(settings.nav?.items||[]).find(item=>item?.href&&/projects|work|showcase/i.test(item.label||""));
-  const action=document.querySelector("[data-primary-link]");
-  if(firstLink){action.href=firstLink.href;action.hidden=false;}
+  const actions=document.querySelector("[data-hero-actions]");
+  actions.replaceChildren();
+  // Current format: hero.buttons = [{label, href, type:"button"|"link"}].
+  // Legacy pages without the key keep the previous two default actions.
+  const configured=page.hero?.buttons;
+  const legacyProject=(settings.nav?.items||[]).find(item=>item?.href&&/projects|work|showcase/i.test(item.label||""));
+  const buttons=Array.isArray(configured)?configured:[
+    ...(legacyProject?[{label:"Explore our work ↗",href:legacyProject.href,type:"button"}]:[]),
+    {label:"About this branch →",href:"#about",type:"link"}
+  ];
+  for(const button of buttons){
+    if(typeof button?.href!=="string"||!button.href.trim()||typeof button.label!=="string"||!button.label.trim())continue;
+    const type=String(button.type||"button").toLowerCase();
+    const style=(type==="link"||type==="text")?"nl-text-link":"nl-button";
+    AddLink(actions,button.href.trim(),button.label.trim(),style);
+  }
 }
 // Top-level sections between hero and contact are data-driven and ordered
 // exactly as they appear in each branch's Index.json.
@@ -144,20 +157,31 @@ function RenderContact(page,settings){
   const section=document.querySelector("#contact");
   const contact=page.contact?.enabled===true?page.contact:null;
   const services=page.services?.enabled===true?page.services:null;
-  const visible=contact||services;
-  if(!visible){section.hidden=true;return;}
+  if(!contact&&!services){section.hidden=true;return;}
+
+  // Unified format: everything lives in contact. Legacy format merges
+  // contact + services, preferring the historical services headline.
+  const unified=Boolean(contact&&!services);
+  const primary=unified?contact:(services||contact);
   const email=String(settings.brand?.email||"").trim();
-  const links=[...(Array.isArray(services?.links)?services.links:[]),...(Array.isArray(contact?.links)?contact.links:[])]
-    .filter(item=>item&&typeof item.href==="string"&&item.href.trim()&&item.label);
   const actions=document.querySelector("[data-contact-actions]");
   actions.replaceChildren();
-  links.forEach(item=>AddLink(actions,item.href.trim(),item.label+" ↗","nl-button"));
-  if(contact?.showEmail===true&&email) AddLink(actions,"mailto:"+email,"Contact "+(settings.branchId||"us")+" ↗","nl-button");
-  const copy=Nonempty([...(contact?.body||[]),...(services?.body||[])]);
+  const links=[...(Array.isArray(primary?.links)?primary.links:[]),
+    ...(!unified&&primary!==contact&&Array.isArray(contact?.links)?contact.links:[])];
+  for(const item of links){
+    if(typeof item?.href!=="string"||!item.href.trim()||typeof item.label!=="string"||!item.label.trim())continue;
+    const type=String(item.type||"button").toLowerCase();
+    AddLink(actions,item.href.trim(),item.label.trim()+(item.arrow===false?"":" ↗"),
+      type==="link"||type==="text"?"nl-text-link":"nl-button");
+  }
+  if(contact?.showEmail===true&&email){
+    AddLink(actions,"mailto:"+email,contact.emailLabel||"Contact "+(settings.branchId||"us")+" ↗","nl-button");
+  }
+  const copy=unified?Nonempty(contact.body):Nonempty([...(contact?.body||[]),...(services?.body||[])]);
   if(!copy.length&&!actions.childElementCount){section.hidden=true;return;}
-  setText(document.querySelector("[data-contact-eyebrow]"),services?"PROJECT INQUIRIES":"CONTACT");
-  setText(document.querySelector("[data-contact-title]"),services?.headline||contact?.headline||services?.title||contact?.title||"Get in touch.");
-  setText(document.querySelector("[data-contact-description]"),copy[0]||"");
+  setText(document.querySelector("[data-contact-eyebrow]"),primary?.eyebrow||(services?"PROJECT INQUIRIES":"CONTACT"));
+  setText(document.querySelector("[data-contact-title]"),primary?.headline||primary?.title||"Get in touch.");
+  setText(document.querySelector("[data-contact-description]"),copy.join(" "));
   section.hidden=false;
 }
 async function Main(){
