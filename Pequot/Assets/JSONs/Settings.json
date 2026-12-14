@@ -16,19 +16,22 @@
             "bg": "#000000",
             "text": "#c70100",
             "muted": "#b8b8c2",
+			
             "card": "#17171c",
             "border": "#2a2a34",
             "accent": "#74131c",
+			
             "qrBackground": "#74131c",
             "accentSoft": "rgba(177,26,37,.15)",
+            "linkColor": "#f5f5f5",
+            "buttonBg": "#74131c",
+            "buttonText": "#f5f5f5",
+            "heroOverlay": "#0f0f12",
+			
             "topbarBg": "#74131c",
             "topbarText": "#f5f5f5",
             "footerBg": "#74131c",
             "footerText": "#f5f5f5",
-            "linkColor": "#f5f5f5",
-            "buttonBg": "#d20001",
-            "buttonText": "#f5f5f5",
-            "heroOverlay": "#0f0f12",
 			
             "sectionGradientStart": "#d20001",
             "sectionGradientEnd": "#300000"

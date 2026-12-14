@@ -19,7 +19,19 @@ a{color:inherit}
 .tagline{margin:14px 0 0;color:var(--muted);line-height:1.5}
 .tagline p{margin:0 0 10px}
 .action-list{margin-top:24px;display:grid;gap:12px}
-.action-button{display:flex;align-items:center;justify-content:center;min-height:56px;padding:14px 18px;border:1px solid var(--border);border-radius:18px;background:color-mix(in srgb, var(--button-bg, var(--card)) 88%, white 12%);color:var(--button-text, var(--text));text-decoration:none;font-weight:600;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+.action-button{
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	min-height:56px;
+	padding:14px 18px;
+	border:1px solid var(--border);
+	border-radius:18px;
+	background:var(--button-bg, var(--card));
+	color:var(--button-text, var(--text));
+	text-decoration:none;
+	font-weight:600;
+	transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
 .action-button:hover{transform:translateY(-2px);border-color:color-mix(in srgb, var(--accent) 35%, var(--border));box-shadow:0 10px 20px rgba(0,0,0,.25)}
 .meta-list{margin-top:22px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;color:var(--muted);font-size:.95rem}
 .meta-list a{text-decoration:none}
