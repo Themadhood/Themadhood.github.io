@@ -1,5 +1,6 @@
 import { loadHeaderFooter, HF_main, setText } from "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.js";
 import { loadBranch } from "/GlobalAssets/JS/OpenJsons.js";
+import { CreateSearchBar, SearchRecords } from "/GlobalAssets/JS/SearchBar.js";
 
 
 
@@ -668,6 +669,19 @@ function renderShowcase(showcaseData){
 
 	const lightbox = createLightbox();
 
+    // Optional document-level heading and intro, separate from section cards.
+    const pageTitle = document.querySelector("[data-showcase-title]");
+    const pageIntro = document.querySelector("[data-showcase-intro]");
+    const title = String(page.title || "").trim();
+    const body = page.body || "";
+    if (pageTitle) pageTitle.textContent = title || "Showcase";
+    if (pageIntro) addParagraphs(pageIntro, body);
+    const header = document.querySelector("[data-showcase-header]");
+    const hasBody = Array.isArray(body)
+        ? body.some(value => String(value || "").trim())
+        : Boolean(String(body).trim());
+    if (header) header.hidden = !title && !hasBody;
+
 	for(const section of (page.sections || [])){
 		const grid = document.createElement("div");
 		grid.className = "grid";
@@ -704,6 +718,90 @@ function renderShowcase(showcaseData){
 }
 
 
+/**
+ * Shared search input with Classic-specific filtering.
+ *
+ * Searchable values come from the JSON itself, including nested metadata and
+ * dropdowns. A section-title/description match shows all of its items; a
+ * matching item shows only that item. Clearing search restores all content.
+ */
+function SetupShowcaseSearch(showcaseData) {
+    const searchContainer = document.querySelector("[data-showcase-search]");
+    const sectionsContainer = document.querySelector("[data-showcase-sections]");
+    const countLabel = document.querySelector("[data-showcase-search-count]");
+    const emptyMessage = document.querySelector("[data-showcase-no-results]");
+    if (!searchContainer || !sectionsContainer) return;
+
+    const sections = Array.isArray(showcaseData?.sections)
+        ? showcaseData.sections : [];
+
+    // Keep each rendered card aligned with its corresponding source record.
+    const sectionElements = [...sectionsContainer.children];
+    const records = sections.map((section, sectionIndex) => {
+        const sectionData = section && typeof section === "object" ? section : {};
+        const { items, ...headerFields } = sectionData;
+        const element = sectionElements[sectionIndex];
+        const itemElements = element
+            ? [...element.querySelectorAll(".showcase-items > .showcase-item")]
+            : [];
+
+        return {
+            element,
+            headerFields,
+            items: (Array.isArray(items) ? items : []).map((data, index) => ({
+                data,
+                element: itemElements[index]
+            }))
+        };
+    });
+
+    function FilterShowcase(query) {
+        const searching = Boolean(query.trim());
+        let sectionCount = 0;
+        let itemCount = 0;
+
+        for (const record of records) {
+            if (!record.element) continue;
+
+            const headerMatches = searching &&
+                SearchRecords([record.headerFields], query).length > 0;
+
+            let matchingItems = 0;
+            for (const item of record.items) {
+                const matches = !searching || headerMatches ||
+                    SearchRecords([item.data], query).length > 0;
+
+                if (item.element) item.element.hidden = !matches;
+                if (matches) matchingItems++;
+            }
+
+            const visible = !searching || headerMatches || matchingItems > 0;
+            record.element.hidden = !visible;
+            if (visible) {
+                sectionCount++;
+                itemCount += matchingItems;
+            }
+        }
+
+        if (countLabel) {
+            countLabel.textContent =
+                sectionCount + " sections · " + itemCount + " entries";
+        }
+        if (emptyMessage) emptyMessage.hidden = !searching || sectionCount > 0;
+    }
+
+    CreateSearchBar({
+        container: searchContainer,
+        label: "Search this showcase",
+        placeholder: "Search sections, items, details, and descriptions…",
+        onSearch: FilterShowcase
+    });
+
+    FilterShowcase("");
+}
+
+
+
 async function main(){
 	await loadHeaderFooter();
 	const { branch } = await HF_main();
@@ -712,6 +810,7 @@ async function main(){
 	const showcaseData = await loadBranch(branch, jsonFile);
 
 	renderShowcase(showcaseData);
+    SetupShowcaseSearch(showcaseData);
 	openItemFromURL();
 }
 

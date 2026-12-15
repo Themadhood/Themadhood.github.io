@@ -1,29 +1,35 @@
 <!doctype html>
 <html lang="en">
 <head>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width,initial-scale=1" />
-	<meta name="description" content="Themadhood's sites links" />
-	<link rel="icon" data-site-favicon href="">
-	<link rel="stylesheet" href="/GlobalAssets/HeaderFooter/Classic/HeaderFooter.css" />
-	<link rel="stylesheet" href="/GlobalAssets/Pages/Links/Classic/Links.css" />
-	<title>Themadhood Links</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Themadhood links and network resources">
+    <link rel="icon" data-site-favicon href="">
+    <link rel="stylesheet" href="/GlobalAssets/HeaderFooter/Classic/HeaderFooter.css">
+    <link rel="stylesheet" href="/GlobalAssets/Pages/Links/Eclipse/Links.css">
+    <title>Themadhood Links</title>
 </head>
-<body data-page="links">
+<body data-page="links" class="eclipse-links">
+    <div id="shared-header"></div>
 
-	<div id="shared-header"></div>
+    <main>
+        <!-- Intro: optional title/body from the branch's Links.json. -->
+        <header class="el-hero">
+            <div class="el-shell">
+                <p class="el-eyebrow">THEMADHOOD / DIRECTORY</p>
+                <h1 data-links-title></h1>
+                <div class="el-intro" data-links-intro></div>
+            </div>
+        </header>
 
-	<div class="container" style="padding-top:0px">
-		<div class="links-panel" style="margin-top:0px">
-			<div class="links-body">
-				<div class="grid" data-links-sections></div>
-			</div>
-		</div>
-	</div>
+        <!-- Full-width sections generated from Links.json and external branch links. -->
+        <div data-links-sections></div>
+        <p class="el-empty" data-links-empty hidden>No links are available yet.</p>
+    </main>
 
-	<div id="shared-footer"></div>
+    <div id="shared-footer"></div>
 
-	<script src="/GlobalAssets/JS/ErrorHandler.js" onerror="location.replace('/GlobalAssets/Pages/Error/Fatal.html')"></script>
-  <script type="module" src="/GlobalAssets/Pages/Links/Classic/Links.js" onerror="window.SiteErrors.Fatal('MODULE_LOAD_FAILED')"></script>
+    <script src="/GlobalAssets/JS/ErrorHandler.js" onerror="location.replace('/GlobalAssets/Pages/Error/Fatal.html')"></script>
+    <script type="module" src="/GlobalAssets/Pages/Links/Eclipse/Links.js" onerror="window.SiteErrors.Fatal('MODULE_LOAD_FAILED')"></script>
 </body>
 </html>

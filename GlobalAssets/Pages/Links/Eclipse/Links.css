@@ -1,64 +1,134 @@
-:root{
-  --bg:#000000;
-  --card:#171720;
-  --text:#f1f1f3;
-  --muted:#b8b8c7;
-  --border:#2a2a38;
-  --accent:#b11a25;
-  --topbar-bg:#0f0f12;
-  --footer-bg:#0f0f12;
-  --link-color:#0f0f12;
-  --button-bg:#0f0f12;
-  --button-text:#0f0f12;
-  --hero-overlay:#0f0f12;
-  
+/*
+ * Eclipse Links — full-width editorial directory.
+ * Classic remains a separate compact directory with its own styling.
+ * Theme colors and gradients come from each branch's Settings.json.
+ */
+:root {
+    --el-gradient-start: var(--card, #171720);
+    --el-gradient-end: var(--bg, #000);
+    --el-gradient-angle: 45deg;
+    --el-foreground: var(--link-color, #f5f5f5);
+    --el-accent: var(--text, #f5f5f5);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body.eclipse-links {
+    margin: 0;
+    padding-top: var(--header-height, 0px);
+    background: var(--bg, #000);
+    color: var(--el-foreground);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+.eclipse-links [hidden] { display: none !important; }
+.eclipse-links .el-shell {
+    width: min(1320px, calc(100% - 12%));
+    margin-inline: auto;
 }
 
-*{box-sizing:border-box}
-body{
-	padding-top: 80px;
-	margin:0;
-	font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
-	background:var(--bg);
-	color:var(--text);
-	padding-top: var(--header-height, 0px);
-	}
-a{color:inherit}
+/* Compact editorial introduction: Links is a directory, not a full landing page. */
+.eclipse-links .el-hero {
+    background: var(--bg, #000);
+    border-bottom: 1px solid var(--border, #32323a);
+    padding: clamp(40px, 5vw, 70px) 0 clamp(36px, 4vw, 60px);
+}
+.eclipse-links .el-eyebrow,
+.eclipse-links .el-section-index {
+    color: var(--el-accent);
+    font: 500 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+.eclipse-links .el-eyebrow { margin: 0 0 18px; }
+.eclipse-links .el-hero h1 {
+    margin: 0 0 15px;
+    max-width: 20ch;
+    font-size: clamp(36px, 4.7vw, 66px);
+    letter-spacing: -.06em;
+    line-height: 1.06;
+    font-weight: 800;
+}
+.eclipse-links .el-intro {
+    max-width: 70ch;
+    color: var(--muted, #b8b8c7);
+    font-size: clamp(15px, 1.25vw, 18px);
+    line-height: 1.7;
+}
+.eclipse-links .el-intro p { margin: 0 0 10px; }
 
-/*-------------- Links --------------*/
-.list{display:flex;flex-direction:column;gap:10px}
-.badge{display:inline-block;margin-top:8px;color:var(--muted);font-size:13px}
-
-/*-------------- Links Panel --------------*/
-.links-panel{
-	margin-top:14px;
+/* Full-width groups with tighter vertical rhythm; no surrounding cards. */
+.eclipse-links .el-section {
+    padding: clamp(35px, 4.5vw, 62px) 0;
+    border-bottom: 1px solid var(--border, #32323a);
+}
+.eclipse-links .el-section-gradient {
+    background: linear-gradient(
+        var(--el-gradient-angle),
+        var(--el-gradient-start),
+        var(--el-gradient-end)
+    );
+}
+.eclipse-links .el-section-plain { background: var(--bg, #000); }
+.eclipse-links .el-section-index { margin: 0 0 20px; }
+.eclipse-links .el-section-description {
+    max-width: 70ch;
+    color: var(--muted, #b8b8c7);
+    line-height: 1.6;
+    margin: -6px 0 20px;
 }
 
-.links-body{
-  padding:16px;
-  background:var(--card);
-  border-left:1px solid var(--border);
-  border-right:1px solid var(--border);
-  border-bottom:1px solid var(--border);
-  border-radius:0 0 18px 18px;
+/* Flexible two-column directory with understated separators. */
+.eclipse-links .el-links-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(24px, 4.5vw, 70px);
 }
-
-.links-body .grid{
-  gap:14px;
+.eclipse-links .el-link {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border, #393942);
+    color: var(--el-foreground);
+    font-size: clamp(16px, 1.35vw, 20px);
+    line-height: 1.25;
+    font-weight: 650;
+    letter-spacing: -.025em;
+    text-decoration: none;
+    overflow-wrap: anywhere;
 }
-
-.links-section-title{
-	color:var(--text);
+.eclipse-links .el-link-name { min-width: 0; }
+.eclipse-links .el-link-arrow {
+    flex: 0 0 auto;
+    font-size: 17px;
+    font-weight: 400;
+    transition: transform .15s ease;
 }
-
-.links-item{
-	color:var(--link-color);
-	text-decoration:underline;
+.eclipse-links a.el-link:hover .el-link-arrow { transform: translate(3px, -3px); }
+.eclipse-links a.el-link:hover { color: var(--el-accent); }
+.eclipse-links a.el-link:focus-visible {
+    outline: 2px solid var(--el-accent);
+    outline-offset: 4px;
 }
-
-.links-item-coming-soon{
-	color: var(--muted);
-	text-decoration: none;
-	cursor: default;
-	pointer-events: none;
+.eclipse-links .el-link-unavailable {
+    color: var(--muted, #b8b8c7);
+    opacity: .7;
+    cursor: default;
+}
+.eclipse-links .el-empty {
+    padding: 72px 24px;
+    text-align: center;
+    color: var(--muted, #b8b8c7);
+}
+@media (max-width: 720px) {
+    .eclipse-links .el-shell { width: calc(100% - 36px); }
+    .eclipse-links .el-hero { padding: 40px 0 46px; }
+    .eclipse-links .el-section { padding: 36px 0; }
+    .eclipse-links .el-links-grid { grid-template-columns: 1fr; }
+    .eclipse-links .el-link { padding: 12px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .eclipse-links .el-link-arrow { transition: none; }
 }

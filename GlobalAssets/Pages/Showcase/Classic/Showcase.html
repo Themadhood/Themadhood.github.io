@@ -6,6 +6,7 @@
   <meta name="description" content="Themadhood showcase page" />
   <link rel="icon" data-site-favicon href="">
   <link rel="stylesheet" href="/GlobalAssets/HeaderFooter/Classic/HeaderFooter.css" />
+  <link rel="stylesheet" href="/GlobalAssets/JS/SearchBar.css" />
   <link rel="stylesheet" href="/GlobalAssets/Pages/Showcase/Classic/Showcase.css" />
   <title>Themadhood Showcase</title>
 </head>
@@ -15,7 +16,20 @@
 
   <div class="container" style="padding-top:22px">
 
+    <!-- Root title and body come from the selected Showcase JSON file. -->
+    <header class="card showcase-page-header" data-showcase-header hidden>
+      <h1 data-showcase-title></h1>
+      <div data-showcase-intro></div>
+    </header>
+
+    <!-- Shared search component; Classic filters its existing section/item cards. -->
+    <div class="card showcase-search-panel">
+      <div data-showcase-search></div>
+      <p data-showcase-search-count role="status" aria-live="polite"></p>
+    </div>
+
     <div class="grid" data-showcase-sections></div>
+    <p class="card showcase-no-results" data-showcase-no-results hidden>No matching showcase entries found.</p>
 
   </div>
 

@@ -1,0 +1,253 @@
+/*
+ * Classic Timeline — reusable chronological viewer.
+ *
+ * It uses the same JSON format and timeline behavior as Eclipse.
+ * Styles intentionally match the Classic site's rounded, bordered cards.
+ * All colors inherit from the active branch's Settings.json.
+ *
+ * &embed=1 hides the header/footer for use inside other pages.
+ */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body.timeline-classic {
+    margin: 0;
+    padding-top: var(--header-height, 0px);
+    background: var(--bg, #000);
+    color: var(--link-color, #f5f5f5);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.timeline-classic .tl-shell {
+    width: min(1100px, calc(100% - 36px));
+    margin: 0 auto;
+    padding: 22px 0 65px;
+}
+
+/* Classic header card: title, description and filters. */
+.timeline-classic .tl-header {
+    padding: clamp(18px, 3vw, 28px);
+    border: 1px solid var(--border, #393942);
+    border-radius: 18px;
+    background: var(--card, #171720);
+}
+.timeline-classic .tl-eyebrow {
+    margin: 0 0 10px;
+    color: var(--text, #f1f1f3);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.timeline-classic .tl-header h1 {
+    margin: 0 0 12px;
+    font-size: clamp(27px, 3.2vw, 42px);
+    line-height: 1.2;
+}
+.timeline-classic .tl-intro {
+    color: var(--muted, #b8b8c2);
+    max-width: 78ch;
+}
+.timeline-classic .tl-intro p { margin: 0 0 10px; }
+
+.timeline-classic .tl-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0 10px;
+}
+.timeline-classic .tl-filter {
+    padding: 9px 15px;
+    border: 1px solid var(--border, #393942);
+    border-radius: 10px;
+    background: var(--card, #171720);
+    color: var(--link-color, #f5f5f5);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+.timeline-classic .tl-filter[aria-pressed="true"] {
+    background: var(--button-bg, var(--accent, #74131c));
+    color: var(--button-text, #fff);
+}
+.timeline-classic .tl-status {
+    margin: 8px 0 16px;
+    color: var(--muted, #b8b8c2);
+    font-size: 13px;
+}
+
+/* Each event is an independent Classic-style card. */
+.timeline-classic .tl-events {
+    display: grid;
+    gap: 14px;
+}
+.timeline-classic .tl-event {
+    display: grid;
+    grid-template-columns: 145px minmax(0, 1fr);
+    gap: 20px;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--border, #393942);
+    border-radius: 18px;
+    background: var(--card, #171720);
+}
+.timeline-classic .tl-date {
+    color: var(--text, #f1f1f3);
+    font-size: clamp(17px, 1.8vw, 23px);
+    font-weight: 750;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+.timeline-classic .tl-entry {
+    min-width: 0;
+    border-left: 2px solid var(--accent, #74131c);
+    padding-left: 20px;
+}
+.timeline-classic .tl-entry h2 {
+    margin: 0 0 10px;
+    line-height: 1.25;
+    font-size: clamp(19px, 2vw, 25px);
+}
+.timeline-classic .tl-entry h2 a {
+    color: inherit;
+    text-decoration: none;
+}
+.timeline-classic .tl-entry h2 a:hover { text-decoration: underline; }
+.timeline-classic .tl-preview {
+    margin: 0 0 12px;
+    color: var(--muted, #b8b8c2);
+}
+.timeline-classic .tl-expand {
+    padding: 9px 13px;
+    background: var(--button-bg, var(--accent, #74131c));
+    color: var(--button-text, #fff);
+    border: 1px solid var(--border, #393942);
+    border-radius: 9px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+}
+.timeline-classic .tl-expand:hover,
+.timeline-classic .tl-filter:hover { filter: brightness(1.15); }
+.timeline-classic .tl-expand:focus-visible,
+.timeline-classic .tl-filter:focus-visible,
+.timeline-classic .tl-image-button:focus-visible {
+    outline: 2px solid var(--link-color, #fff);
+    outline-offset: 2px;
+}
+
+/* Expanded body uses the same body-and-metadata conventions as Classic. */
+.timeline-classic .tl-details {
+    margin-top: 15px;
+    padding: 16px;
+    border: 1px solid var(--border, #393942);
+    border-radius: 12px;
+    background: var(--bg, #000);
+    overflow-wrap: anywhere;
+}
+.timeline-classic .tl-details p {
+    margin: 0 0 12px;
+    color: var(--muted, #b8b8c2);
+    white-space: pre-wrap;
+}
+.timeline-classic .tl-details h3 {
+    margin: 18px 0 6px;
+    font-size: 15px;
+    color: var(--text, #f1f1f3);
+}
+.timeline-classic .tl-meta {
+    display: grid;
+    grid-template-columns: minmax(100px, 150px) minmax(0, 1fr);
+    gap: 7px 16px;
+    border-top: 1px solid var(--border, #393942);
+    margin-top: 14px;
+    padding-top: 15px;
+}
+.timeline-classic .tl-meta dt { color: var(--text, #f1f1f3); font-weight: 700; }
+.timeline-classic .tl-meta dd {
+    margin: 0;
+    color: var(--muted, #b8b8c2);
+    overflow-wrap: anywhere;
+}
+.timeline-classic .tl-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 16px 0;
+}
+.timeline-classic .tl-image-button {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    cursor: zoom-in;
+}
+.timeline-classic .tl-image-button img {
+    width: min(180px, 40vw);
+    height: 135px;
+    display: block;
+    border: 1px solid var(--border, #393942);
+    border-radius: 10px;
+    object-fit: contain;
+}
+
+/* Image lightbox and embed mode. */
+.timeline-classic [hidden] { display: none !important; }
+.timeline-classic .tl-lightbox {
+    width: min(1100px, 95vw);
+    max-height: 92dvh;
+    padding: 14px;
+    border: 1px solid var(--border, #393942);
+    border-radius: 16px;
+    background: var(--card, #171720);
+    color: var(--link-color, #f5f5f5);
+}
+.timeline-classic .tl-lightbox::backdrop { background: rgba(0, 0, 0, .9); }
+.timeline-classic .tl-lightbox-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 10px;
+}
+.timeline-classic .tl-lightbox-bar button,
+.timeline-classic .tl-lightbox-view button {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font-size: 32px;
+}
+.timeline-classic .tl-lightbox-view {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    align-items: center;
+}
+.timeline-classic .tl-lightbox-view img {
+    min-width: 0;
+    max-width: 100%;
+    max-height: 75dvh;
+    object-fit: contain;
+    justify-self: center;
+}
+
+body.timeline-embedded { padding-top: 0 !important; }
+.timeline-embedded #shared-header,
+.timeline-embedded #shared-footer { display: none !important; }
+.timeline-embedded .tl-shell { padding-top: 16px; padding-bottom: 20px; }
+
+@media (max-width: 620px) {
+    .timeline-classic .tl-shell { width: calc(100% - 26px); }
+    .timeline-classic .tl-event {
+        grid-template-columns: 1fr;
+        gap: 9px;
+        padding: 15px;
+    }
+    .timeline-classic .tl-entry { padding-left: 12px; }
+    .timeline-classic .tl-meta { grid-template-columns: 1fr; gap: 2px; }
+    .timeline-classic .tl-lightbox-view {
+        grid-template-columns: 34px minmax(0, 1fr) 34px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}

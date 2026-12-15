@@ -403,3 +403,45 @@ a{color:inherit}
 
 
 
+
+/* Showcase's top-level JSON title, introductory body, and shared search bar. */
+.showcase-page-header {
+  margin-bottom:14px;
+}
+.showcase-page-header h1 {
+  margin:0 0 12px;
+  font-size:clamp(26px,3vw,40px);
+}
+.showcase-page-header [data-showcase-intro] p {
+  margin:0 0 12px;
+  color:var(--muted);
+  line-height:1.6;
+}
+.showcase-search-panel {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:end;
+  gap:16px;
+  margin-bottom:14px;
+}
+.showcase-search-panel [data-showcase-search] {
+  flex:1 1 320px;
+  min-width:0;
+  max-width:680px;
+}
+.showcase-search-panel [data-showcase-search-count] {
+  margin:0 0 12px;
+  font-size:13px;
+  color:var(--muted);
+}
+.showcase-no-results {
+  margin-top:14px;
+  text-align:center;
+  color:var(--muted);
+}
+.showcase-page-header[hidden],
+.showcase-no-results[hidden],
+[data-showcase-sections] > .grid[hidden],
+.showcase-items > .showcase-item[hidden] {
+  display:none !important;
+}

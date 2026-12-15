@@ -1,8 +1,44 @@
 {
     "hero": {
         "headline": "Themadhood Media",
+        "image": "/Media/Assets/Images/Neon Cinematic Media Studio.png",
         "body": [
             "Themadhood Media is the creative production division within the broader Themadhood ecosystem, dedicated to developing and distributing visual and audio media projects. Through branches such as music, video, and photography, it organizes creative work while maintaining a consistent identity across releases. The division exists to provide structure for creative projects while allowing individual works and creators to maintain their own voice and direction."
+        ],
+        "buttons": [
+            {
+                "label": "View Projects ↗",
+                "href": "/Media/Projects",
+                "type": "button"
+            },
+            {
+                "label": "About Us →",
+                "href": "#about",
+                "type": "link"
+            }
+        ]
+    },
+    "featuredWork": {
+        "title": "Featured Work",
+        "eyebrow": "FEATURED / MEDIA",
+        "description": "Explore creative work across Themadhood Media's music, video, and photography branches.",
+        "areaPrefix": "FEATURE",
+        "items": [
+            {
+                "title": "Music & Audio",
+                "href": "/GlobalAssets/Pages/Projects/Eclipse/Projects.html?branch=media&select=music",
+                "body": "Discover music releases, albums, and other original audio projects."
+            },
+            {
+                "title": "Videos & Motion",
+                "href": "/GlobalAssets/Pages/Projects/Eclipse/Projects.html?branch=media&select=videos",
+                "body": "Explore video productions, motion media, and visual projects."
+            },
+            {
+                "title": "Photography & Images",
+                "href": "/GlobalAssets/Pages/Projects/Eclipse/Projects.html?branch=media&select=photos",
+                "body": "Browse photography, visual collections, and curated imagery."
+            }
         ]
     },
     "about": {
@@ -42,20 +78,75 @@
             }
         ]
     },
-    "contact": {
+    "exploreContent": {
+        "title": "Explore Our Content",
+        "eyebrow": "DISCOVER / MEDIA",
+        "description": "Find the branches and destinations where Themadhood Media organizes and publishes its work.",
+        "areaPrefix": "EXPLORE",
+        "items": [
+            {
+                "title": "Music",
+                "href": "/GlobalAssets/Pages/Projects/Eclipse/Projects.html?branch=media&select=music",
+                "body": "Music, audio releases, and related projects."
+            },
+            {
+                "title": "Videos",
+                "href": "/GlobalAssets/Pages/Projects/Eclipse/Projects.html?branch=media&select=videos",
+                "body": "Videos, motion work, and related releases."
+            },
+            {
+                "title": "Photos",
+                "href": "/GlobalAssets/Pages/Projects/Eclipse/Projects.html?branch=media&select=photos",
+                "body": "Photography, image galleries, and visual collections."
+            },
+            {
+                "title": "Projects",
+                "href": "/Media/Projects/",
+                "body": "Projects and cross-format work under Themadhood Media."
+            }
+        ]
+    },
+    "collections": {
+        "title": "Collections & Projects",
+        "eyebrow": "COLLECTIONS / MEDIA",
+        "description": "Explore related work together rather than searching across individual releases.",
+        "areaPrefix": "COLLECTION",
+        "items": [
+            {
+                "title": "Albums",
+                "href": "/GlobalAssets/Pages/Projects/Eclipse/Projects.html?branch=media&select=music",
+                "body": "Music organized into albums and connected releases."
+            },
+            {
+                "title": "Photo Gallery",
+                "href": "/GlobalAssets/Pages/Projects/Eclipse/Projects.html?branch=media&select=photos",
+                "body": "Browse photography and visual sets."
+            },
+            {
+                "title": "Media Projects",
+                "href": "/Media/Projects/",
+                "body": "Explore Media's project listings and related works."
+            }
+        ]
+    },
+    "latestUpdates": {
+        "enabled": false,
+        "title": "Latest Updates",
+        "eyebrow": "UPDATES / MEDIA",
+        "description": "Enable this section when there are verified releases or production updates to share.",
+        "areaPrefix": "UPDATE",
+        "items": []
+    },
+	"contact": {
         "enabled": true,
+        "eyebrow": "Contact",
+        "headline": "Contact",
         "title": "Contact",
         "body": [
             "For general inquiries regarding published content, releases, or media-related matters, please contact us by email."
         ],
-        "showEmail": true
-    },
-    "services": {
-        "enabled": false,
-        "title": "Custom Services & Freelance",
-        "body": [
-            "Custom projects and freelance requests related to this branch are reviewed upon request. Contact us to discuss your requirements."
-        ],
+        "showEmail": true,
+        "emailLabel": "Contact pequot ↗",
         "links": [
             {
                 "label": "Request a Service",
