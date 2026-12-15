@@ -191,6 +191,32 @@ function findFirstProjectNode(node){
 }
 
 
+/**
+ * Find a renderable project branch from ?select=branchId.
+ * Searches nested branches too; an unknown selection keeps the default page.
+ */
+function FindSelectedProjectNode(rootNode, branchId){
+  const requested = String(branchId || "").trim().toLowerCase();
+  if(!requested) return null;
+
+  function Visit(node){
+    if(!node) return null;
+
+    if(String(node.branch || "").toLowerCase() === requested && isRenderableNode(node)){
+      return node;
+    }
+
+    for(const child of node.children || []){
+      const found = Visit(child);
+      if(found) return found;
+    }
+
+    return null;
+  }
+
+  return Visit(rootNode);
+}
+
 function getImageMax(value, fallback = 280){
   const num = Number(value);
   return Number.isFinite(num) && num > 0 ? num : fallback;
@@ -1138,7 +1164,9 @@ async function main(){
   }
 
   const lightbox = createLightbox();
-  const firstProjectNode = findFirstProjectNode(rootNode);
+  // ?select=videos opens that branch; missing or invalid values use the first project.
+  const selectedProjectNode = FindSelectedProjectNode(rootNode, getURLParam("select"));
+  const firstProjectNode = selectedProjectNode || findFirstProjectNode(rootNode);
   const activeState = { node: firstProjectNode };
 
   classicRootNode = rootNode;
