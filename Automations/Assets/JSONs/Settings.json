@@ -28,8 +28,8 @@
             "buttonBg": "#0f0f12",
             "buttonText": "#f5f5f5",
             "heroOverlay": "#0f0f12",
-            "sectionGradientStart": "#101416",
-            "sectionGradientEnd": "#112021",
+            "sectionGradientStart": "#242424",
+            "sectionGradientEnd": "#000000",
             "sectionGradientDirection": "LB-RT"
         }
     },
