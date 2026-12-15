@@ -26,18 +26,17 @@
         "items": [
             {
                 "title": "Music & Audio",
-                "body": "Discover music releases, albums, and other original audio projects.",
-				"project": "/Media/Projects/",
-				"branch": "music"
+                "href": "/GlobalAssets/Pages/Projects/Eclipse/Projects.html?branch=media&select=music",
+                "body": "Discover music releases, albums, and other original audio projects."
             },
             {
                 "title": "Videos & Motion",
-                "href": "/Media/Videos/",
+                "href": "/GlobalAssets/Pages/Projects/Eclipse/Projects.html?branch=media&select=videos",
                 "body": "Explore video productions, motion media, and visual projects."
             },
             {
                 "title": "Photography & Images",
-                "href": "/Media/Photos/Gallery/",
+                "href": "/GlobalAssets/Pages/Projects/Eclipse/Projects.html?branch=media&select=photos",
                 "body": "Browse photography, visual collections, and curated imagery."
             }
         ]
@@ -87,17 +86,17 @@
         "items": [
             {
                 "title": "Music",
-                "href": "/Media/Music/",
+                "href": "/GlobalAssets/Pages/Projects/Eclipse/Projects.html?branch=media&select=music",
                 "body": "Music, audio releases, and related projects."
             },
             {
                 "title": "Videos",
-                "href": "/Media/Videos/",
+                "href": "/GlobalAssets/Pages/Projects/Eclipse/Projects.html?branch=media&select=videos",
                 "body": "Videos, motion work, and related releases."
             },
             {
                 "title": "Photos",
-                "href": "/Media/Photos/",
+                "href": "/GlobalAssets/Pages/Projects/Eclipse/Projects.html?branch=media&select=photos",
                 "body": "Photography, image galleries, and visual collections."
             },
             {
@@ -115,12 +114,12 @@
         "items": [
             {
                 "title": "Albums",
-                "href": "/Media/Music/Albums/",
+                "href": "/GlobalAssets/Pages/Projects/Eclipse/Projects.html?branch=media&select=music",
                 "body": "Music organized into albums and connected releases."
             },
             {
                 "title": "Photo Gallery",
-                "href": "/Media/Photos/Gallery/",
+                "href": "/GlobalAssets/Pages/Projects/Eclipse/Projects.html?branch=media&select=photos",
                 "body": "Browse photography and visual sets."
             },
             {
