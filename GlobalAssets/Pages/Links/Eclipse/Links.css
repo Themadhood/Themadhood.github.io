@@ -25,11 +25,11 @@ body.eclipse-links {
     margin-inline: auto;
 }
 
-/* Editorial introduction matches the style of the Eclipse homepage. */
+/* Compact editorial introduction: Links is a directory, not a full landing page. */
 .eclipse-links .el-hero {
     background: var(--bg, #000);
     border-bottom: 1px solid var(--border, #32323a);
-    padding: clamp(70px, 9vw, 125px) 0 clamp(64px, 7vw, 98px);
+    padding: clamp(40px, 5vw, 70px) 0 clamp(36px, 4vw, 60px);
 }
 .eclipse-links .el-eyebrow,
 .eclipse-links .el-section-index {
@@ -38,11 +38,11 @@ body.eclipse-links {
     letter-spacing: .14em;
     text-transform: uppercase;
 }
-.eclipse-links .el-eyebrow { margin: 0 0 32px; }
+.eclipse-links .el-eyebrow { margin: 0 0 18px; }
 .eclipse-links .el-hero h1 {
-    margin: 0 0 24px;
-    max-width: 16ch;
-    font-size: clamp(46px, 6.8vw, 94px);
+    margin: 0 0 15px;
+    max-width: 20ch;
+    font-size: clamp(36px, 4.7vw, 66px);
     letter-spacing: -.06em;
     line-height: 1.06;
     font-weight: 800;
@@ -50,14 +50,14 @@ body.eclipse-links {
 .eclipse-links .el-intro {
     max-width: 70ch;
     color: var(--muted, #b8b8c7);
-    font-size: clamp(16px, 1.5vw, 21px);
+    font-size: clamp(15px, 1.25vw, 18px);
     line-height: 1.7;
 }
 .eclipse-links .el-intro p { margin: 0 0 10px; }
 
-/* Each link group spans the full viewport; no surrounding cards. */
+/* Full-width groups with tighter vertical rhythm; no surrounding cards. */
 .eclipse-links .el-section {
-    padding: clamp(65px, 7.5vw, 105px) 0;
+    padding: clamp(35px, 4.5vw, 62px) 0;
     border-bottom: 1px solid var(--border, #32323a);
 }
 .eclipse-links .el-section-gradient {
@@ -68,30 +68,30 @@ body.eclipse-links {
     );
 }
 .eclipse-links .el-section-plain { background: var(--bg, #000); }
-.eclipse-links .el-section-index { margin: 0 0 32px; }
+.eclipse-links .el-section-index { margin: 0 0 20px; }
 .eclipse-links .el-section-description {
     max-width: 70ch;
     color: var(--muted, #b8b8c7);
     line-height: 1.6;
-    margin: -12px 0 32px;
+    margin: -6px 0 20px;
 }
 
 /* Flexible two-column directory with understated separators. */
 .eclipse-links .el-links-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(34px, 6vw, 100px);
+    column-gap: clamp(24px, 4.5vw, 70px);
 }
 .eclipse-links .el-link {
     min-width: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    padding: 20px 0;
+    gap: 14px;
+    padding: 12px 0;
     border-bottom: 1px solid var(--border, #393942);
     color: var(--el-foreground);
-    font-size: clamp(18px, 1.8vw, 26px);
+    font-size: clamp(16px, 1.35vw, 20px);
     line-height: 1.25;
     font-weight: 650;
     letter-spacing: -.025em;
@@ -101,7 +101,7 @@ body.eclipse-links {
 .eclipse-links .el-link-name { min-width: 0; }
 .eclipse-links .el-link-arrow {
     flex: 0 0 auto;
-    font-size: 20px;
+    font-size: 17px;
     font-weight: 400;
     transition: transform .15s ease;
 }
@@ -123,10 +123,10 @@ body.eclipse-links {
 }
 @media (max-width: 720px) {
     .eclipse-links .el-shell { width: calc(100% - 36px); }
-    .eclipse-links .el-hero { padding: 60px 0 72px; }
-    .eclipse-links .el-section { padding: 60px 0; }
+    .eclipse-links .el-hero { padding: 40px 0 46px; }
+    .eclipse-links .el-section { padding: 36px 0; }
     .eclipse-links .el-links-grid { grid-template-columns: 1fr; }
-    .eclipse-links .el-link { padding: 16px 0; }
+    .eclipse-links .el-link { padding: 12px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
