@@ -1,8 +1,49 @@
 {
     "hero": {
         "headline": "Themadhood's Codes",
+        "image": "/Codes/Assets/Images/Code hero image.png",
         "body": [
             "Themadhood's Codes is the technical development division of the Themadhood ecosystem, responsible for software systems, automation tools, and digital infrastructure. The branch focuses on building reliable, modular technologies that support both internal projects and independent software releases. Through its structure of specialized sub-branches, Themadhood's Codes provides a foundation for experimentation, development, and long-term technical growth."
+        ],
+        "buttons": [
+            {
+                "label": "View Projects ↗",
+                "href": "/Codes/Projects",
+                "type": "button"
+            },
+            {
+                "label": "About Us →",
+                "href": "#about",
+                "type": "link"
+            }
+        ]
+    },
+    "featuredProjects": {
+        "title": "Featured Projects",
+        "eyebrow": "FEATURED / CODES",
+        "description": "A selection of software, systems, and technical work from across Themadhood's Codes.",
+        "areaPrefix": "PROJECT",
+        "items": [
+            {
+                "title": "Directory Sync",
+                "href": "/GlobalAssets/HTML/Project.html?branch=automations&data-json=Directory-Sync",
+                "body": "Compare directories and copy file changes between locations for reliable file synchronization."
+            },
+            {
+                "title": "PI-Panic",
+                "href": "/GlobalAssets/HTML/Project.html?branch=PI-Utilities&data-json=PI-Panic",
+                "body": "Monitor networked devices and trigger alerts based on severity and priority."
+            },
+            {
+                "title": "Repo Sync",
+                "href": "/GlobalAssets/HTML/Project.html?branch=development-tools&data-json=Repo-Sync",
+                "body": "Simplify repository synchronization and maintenance across development projects."
+            },
+            {
+                "title": "EVG",
+                "href": "/GlobalAssets/HTML/Project.html?branch=Games&data-json=EVG",
+                "body": "A modular sandbox-style board system supporting structured worlds and evolving gameplay mechanics."
+            }
         ]
     },
     "about": {
@@ -42,20 +83,77 @@
             }
         ]
     },
+    "developmentAreas": {
+        "title": "Development Areas",
+        "eyebrow": "DEVELOPMENT / CODES",
+        "description": "The technical work behind Themadhood's applications, tools, and infrastructure.",
+        "areaPrefix": "AREA",
+        "items": [
+            {
+                "title": "Software & Applications",
+                "body": "Desktop software, web applications, utilities, and user-facing tools."
+            },
+            {
+                "title": "Systems & Infrastructure",
+                "body": "Shared libraries, back-end systems, databases, and modular foundations."
+            },
+            {
+                "title": "Automation & Raspberry Pi",
+                "body": "Automation workflows, device management, deployments, and Raspberry Pi solutions."
+            },
+            {
+                "title": "Experimental Development",
+                "body": "Prototypes, game systems, AI experiments, and new technical concepts."
+            }
+        ]
+    },
+    "currentDevelopment": {
+        "enabled": false,
+        "title": "Current Development",
+        "eyebrow": "IN PROGRESS / CODES",
+        "description": "Enable this section when you are ready to highlight active projects and their statuses.",
+        "areaPrefix": "STATUS",
+        "items": []
+    },
+    "exploreProjects": {
+        "title": "Explore Our Projects",
+        "eyebrow": "EXPLORE / CODES",
+        "description": "Browse project collections organized by technical branch.",
+        "areaPrefix": "EXPLORE",
+        "items": [
+            {
+                "title": "Applications",
+                "href": "/GlobalAssets/Pages/Projects/Eclipse/Projects.html?branch=codes&select=applications",
+                "body": "Browse applications and user-facing tools."
+            },
+            {
+                "title": "Systems",
+                "href": "/GlobalAssets/Pages/Projects/Eclipse/Projects.html?branch=codes&select=systems",
+                "body": "Explore shared systems and underlying infrastructure."
+            },
+            {
+                "title": "PI Solutions",
+                "href": "/GlobalAssets/Pages/Projects/Eclipse/Projects.html?branch=codes&select=pi-solutions",
+                "body": "Browse Raspberry Pi solutions and automation projects."
+            },
+            {
+                "title": "All Codes Projects",
+                "href": "/Codes/Projects/",
+                "body": "Open the full Codes project directory."
+            }
+        ]
+    },
     "contact": {
         "enabled": true,
+        "eyebrow": "PROJECT INQUIRIES",
+        "headline": "Better systems begin with a conversation.",
         "title": "Contact",
         "body": [
-            "For general inquiries regarding this branch and its projects, please contact us by email."
+            "For general inquiries or assistance finding the appropriate branch, contact Themadhood's Codes.",
+            "Custom projects and freelance requests are reviewed through Themadhood Pequot and routed to the appropriate branch when applicable."
         ],
-        "showEmail": true
-    },
-    "services": {
-        "enabled": true,
-        "title": "Custom Services & Freelance",
-        "body": [
-            "Custom projects and freelance requests related to this branch are reviewed upon request. Contact us to discuss your requirements."
-        ],
+        "showEmail": true,
+        "emailLabel": "Contact ↗",
         "links": [
             {
                 "label": "Request a Service",

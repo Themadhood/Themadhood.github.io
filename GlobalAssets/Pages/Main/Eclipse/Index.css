@@ -82,7 +82,9 @@ body.newlook-home {
     margin:0 0 30px;
     font-weight:800;
     max-width:11ch;
-    overflow-wrap:break-word
+    /* Keep names such as "Themadhood's" together instead of splitting at the apostrophe. */
+    overflow-wrap:normal;
+    word-break:normal
 }
 .newlook-home .nl-lead {
     max-width:640px;

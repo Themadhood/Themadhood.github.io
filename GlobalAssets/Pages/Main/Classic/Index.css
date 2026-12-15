@@ -144,3 +144,93 @@ a{color:inherit}
 .classic-section-content .branch-item a{color:var(--link-color,var(--text));text-decoration:none}
 .classic-section-content .branch-item a:hover{text-decoration:underline}
 .classic-dynamic-section .card .badge{margin-top:8px}
+
+
+/* --------------------------------------------------------------------------
+   Eclipse-compatible dynamic sections, presented in the Classic card layout.
+   The first visible section uses the configured gradient; the next is plain.
+   -------------------------------------------------------------------------- */
+
+.classic-dynamic-section {
+  margin-top: 14px;
+  min-width: 0;
+  scroll-margin-top: calc(var(--header-height, 0px) + 14px);
+}
+
+.classic-section-tinted > .classic-section-card {
+  background: linear-gradient(
+    var(--classic-section-gradient-angle, 45deg),
+    var(--classic-section-gradient-start, var(--card)),
+    var(--classic-section-gradient-end, var(--bg))
+  );
+}
+
+.classic-section-plain > .classic-section-card {
+  background: var(--card);
+}
+
+.classic-section-eyebrow,
+.classic-section-kicker {
+  font: 500 11px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.classic-section-card > .classic-section-eyebrow {
+  margin: 0 0 12px;
+}
+
+.classic-section-kicker {
+  margin-bottom: 12px;
+}
+
+.classic-section-content {
+  min-width: 0;
+}
+
+.classic-section-content .classic-section-paragraph {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+.classic-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.classic-detail {
+  min-width: 0;
+  padding: 12px 0 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.classic-detail p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.classic-item-grid {
+  margin-top: 14px;
+}
+
+.classic-item {
+  min-width: 0;
+}
+
+.classic-item h3 {
+  overflow-wrap: anywhere;
+}
+
+.classic-section-content .classic-item-note {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: .9em;
+}
+
+@media (max-width: 900px) {
+  .classic-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}

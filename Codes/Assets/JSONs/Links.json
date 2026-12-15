@@ -9,7 +9,7 @@
                 },
 				{
                     "label": "T.Codes Store",
-                    "href": "https://Themadhoods-Codes.lemonsqueezy.com"
+                    "href": ""
                 }
             ]
         },
@@ -18,7 +18,7 @@
             "links": [
                 {
                     "label": "More From Themadhood",
-                    "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=pequot"
+                    "href": "/Pequot/Links"
                 } 
             ]
         },
@@ -27,15 +27,15 @@
             "links": [
                 {
                     "label": "Themadhood's Applications",
-                    "href": "/index.html?branch=applications"
+                    "href": "/Applications"
                 },
                 {
                     "label": "Themadhood's PI Solutions",
-                    "href": "/index.html?branch=pi-solutions"
+                    "href": "/PI-solutions"
                 },
 				{
                     "label": "Themadhood's Systems",
-                    "href": "/index.html?branch=systems"
+                    "href": "/Systems"
                 }
             ]
         }
