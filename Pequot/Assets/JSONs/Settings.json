@@ -52,11 +52,11 @@
         }
     },
     "nav": {
-        "homePath": "/GlobalAssets/Pages/Main/Eclipse/index.html",
+        "homePath": "/index.html",
         "items": [
             {
                 "label": "Home",
-                "href": "/GlobalAssets/Pages/Main/Eclipse/index.html"
+                "href": "/index.html"
             },
             {
                 "label": "Projects",
@@ -68,11 +68,11 @@
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html"
+                "href": "/Pequot/BizCard"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/Pages/Links/Eclipse/Links.html?branch=pequot"
+                "href": "/Pequot/Links"
             }
         ]
     }
