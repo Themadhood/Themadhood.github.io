@@ -9,8 +9,8 @@
                 "This opening section intentionally has no images, to test text-only content."
             ],
             "URL": [
-                "http://localhost:8000/GlobalAssets/Pages/Showcase/Classic/Showcase.html?branch=pequot&data-json=ShowcaseTest",
-                "https://themadhood.github.io/GlobalAssets/Pages/Showcase/Classic/Showcase.html?branch=pequot&data-json=ShowcaseTest"
+                "http://localhost:8000/GlobalAssets/Pages/Showcase/Eclipse/Showcase.html?branch=pequot&data-json=ShowcaseTest",
+                "https://themadhood.github.io/GlobalAssets/Pages/Showcase/Eclipse/Showcase.html?branch=pequot&data-json=ShowcaseTest"
             ],
             "details": {
                 "Purpose": "Navigation and baseline text",
@@ -20,7 +20,7 @@
             "items": [
                 {
                     "title": "Open the test page",
-                    "href": "http://localhost:8000/GlobalAssets/Pages/Showcase/Classic/Showcase.html?branch=pequot&data-json=ShowcaseTest",
+                    "href": "http://localhost:8000/GlobalAssets/Pages/Showcase/Eclipse/Showcase.html?branch=pequot&data-json=ShowcaseTest",
                     "description": "Click this title to open the local Showcase test (opens in a new tab).",
                     "notes": "The live link is also included above."
                 }

@@ -1,43 +1,44 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="description" content="Themadhood showcase page" />
-  <link rel="icon" data-site-favicon href="">
-  <link rel="stylesheet" href="/GlobalAssets/HeaderFooter/Classic/HeaderFooter.css" />
-  <link rel="stylesheet" href="/GlobalAssets/Pages/Showcase/Classic/Showcase.css" />
-  <title>Themadhood Showcase</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Themadhood network showcases and collections">
+    <link rel="icon" data-site-favicon href="">
+    <link rel="stylesheet" href="/GlobalAssets/HeaderFooter/Classic/HeaderFooter.css">
+    <!-- Eclipse owns its styles and JavaScript, not Classic's. -->
+    <link rel="stylesheet" href="/GlobalAssets/Pages/Showcase/Eclipse/Showcase.css">
+    <title>Themadhood Showcase</title>
 </head>
-<body data-page="showcase">
+<body class="eclipse-showcase" data-page="showcase">
+    <div id="shared-header"></div>
+    <main>
+        <!-- Optional title and description from the showcase JSON root. -->
+        <header class="eclipse-page-header" data-showcase-header>
+            <div class="eclipse-shell">
+                <p class="eclipse-eyebrow">THEMADHOOD / SHOWCASE</p>
+                <h1 data-showcase-title></h1>
+                <div class="eclipse-page-intro" data-showcase-intro></div>
+            </div>
+        </header>
 
-  <div id="shared-header"></div>
+        <!-- The Showcase JS renders any number of sections here. -->
+        <div data-showcase-sections></div>
+    </main>
+    <div id="shared-footer"></div>
 
-  <div class="container" style="padding-top:22px">
-
-    <div class="grid" data-showcase-sections></div>
-
-  </div>
-
-  <div id="shared-footer"></div>
-
-  <div class="showcase-lightbox" data-showcase-lightbox hidden>
-    <div class="showcase-lightbox-backdrop" data-showcase-lightbox-close></div>
-
-    <div class="showcase-lightbox-panel">
-      <button class="showcase-lightbox-close" type="button" data-showcase-lightbox-close>×</button>
-
-      <button class="showcase-lightbox-nav showcase-lightbox-prev" type="button" data-showcase-prev>‹</button>
-
-      <img class="showcase-lightbox-image" data-showcase-lightbox-image src="" alt="">
-
-      <button class="showcase-lightbox-nav showcase-lightbox-next" type="button" data-showcase-next>›</button>
-
-      <div class="showcase-lightbox-caption" data-showcase-lightbox-caption></div>
+    <!-- Gallery lightbox: Escape and arrows work as in Classic. -->
+    <div class="showcase-lightbox" data-showcase-lightbox hidden>
+        <div class="showcase-lightbox-backdrop" data-showcase-lightbox-close></div>
+        <div class="showcase-lightbox-panel" role="dialog" aria-modal="true" aria-label="Image gallery">
+            <button class="showcase-lightbox-close" type="button" data-showcase-lightbox-close aria-label="Close gallery">×</button>
+            <button class="showcase-lightbox-nav showcase-lightbox-prev" type="button" data-showcase-prev aria-label="Previous image">‹</button>
+            <img class="showcase-lightbox-image" data-showcase-lightbox-image src="" alt="">
+            <button class="showcase-lightbox-nav showcase-lightbox-next" type="button" data-showcase-next aria-label="Next image">›</button>
+            <div class="showcase-lightbox-caption" data-showcase-lightbox-caption></div>
+        </div>
     </div>
-  </div>
-
-  <script src="/GlobalAssets/JS/ErrorHandler.js" onerror="location.replace('/GlobalAssets/Pages/Error/Fatal.html')"></script>
-  <script type="module" src="/GlobalAssets/Pages/Showcase/Classic/Showcase.js" onerror="window.SiteErrors.Fatal('MODULE_LOAD_FAILED')"></script>
+    <script src="/GlobalAssets/JS/ErrorHandler.js" onerror="location.replace('/GlobalAssets/Pages/Error/Fatal.html')"></script>
+    <script type="module" src="/GlobalAssets/Pages/Showcase/Eclipse/Showcase.js" onerror="window.SiteErrors.Fatal('MODULE_LOAD_FAILED')"></script>
 </body>
 </html>

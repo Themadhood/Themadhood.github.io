@@ -1,7 +1,26 @@
-import { loadHeaderFooter, HF_main, setText } from "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.js";
+/**
+ * Eclipse Showcase — standalone presentation of the Classic Showcase JSON schema.
+ * Keep the rendering helpers for galleries, nested dropdowns and deep links.
+ * Layout and page palette are intentionally independent of Classic.
+ */
+import { loadHeaderFooter, HF_main } from "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.js";
 import { loadBranch } from "/GlobalAssets/JS/OpenJsons.js";
 
 
+
+
+/** Map branch colors to Eclipse-only variables; Classic and BizCard are unchanged. */
+function ApplyEclipseTheme(settings) {
+    const colors = settings.brand?.colors || {};
+    const root = document.documentElement;
+    root.style.setProperty("--ec-gradient-start", colors.sectionGradientStart || colors.card || "#17171c");
+    root.style.setProperty("--ec-gradient-end", colors.sectionGradientEnd || colors.bg || "#000000");
+    root.style.setProperty("--ec-link", colors.linkColor || "#f5f5f5");
+    root.style.setProperty("--ec-accent", colors.text || colors.accent || "#c70100");
+    const directions = {"LB-RT": "45deg", "LT-RB": "135deg", "LR": "90deg", "TB": "180deg"};
+    const direction = String(colors.sectionGradientDirection || "LB-RT").toUpperCase();
+    root.style.setProperty("--ec-gradient-angle", directions[direction] || directions["LB-RT"]);
+}
 
 function getURLParam(name){
 	const params = new URLSearchParams(window.location.search);
@@ -656,57 +675,92 @@ function buildDropdownBlocks(entry, lightbox, parentPath = ""){
 }
 
 
-function renderShowcase(showcaseData){
-	const page = showcaseData || {};
+/**
+ * Editorial Eclipse layout.
+ *
+ * This uses the same entry builders as Classic, so Showcase JSON files keep
+ * working with images, galleries, metadata, custom text fields and dropdowns.
+ * Section order comes directly from the "sections" array.
+ */
+function renderShowcase(showcaseData) {
+    const page = showcaseData || {};
+    const sectionsHost = document.querySelector("[data-showcase-sections]");
+    if (!sectionsHost) return;
 
-	const sectionsHost = document.querySelector("[data-showcase-sections]");
-	if(!sectionsHost){
-		return;
-	}
+    sectionsHost.replaceChildren();
+    const lightbox = createLightbox();
 
-	sectionsHost.innerHTML = "";
+    // The page introduction is optional and lives outside the section list.
+    const pageTitle = document.querySelector("[data-showcase-title]");
+    const pageBody = document.querySelector("[data-showcase-intro]");
+    const title = String(page.title || "").trim();
+    const description = page.body || "";
 
-	const lightbox = createLightbox();
+    if (pageTitle) pageTitle.textContent = title || "Showcase";
+    if (pageBody) addParagraphs(pageBody, description);
 
-	for(const section of (page.sections || [])){
-		const grid = document.createElement("div");
-		grid.className = "grid";
-		grid.style.marginTop = "14px";
+    const header = document.querySelector("[data-showcase-header]");
+    if (header) header.hidden = !title && !String(description || "").trim();
 
-		const card = document.createElement("div");
-		card.className = "card showcase-section";
+    for (const [sectionIndex, section] of (page.sections || []).entries()) {
+        if (!section || typeof section !== "object") continue;
 
-		const sectionSlug = makeSlug(section.title);
-		card.dataset.showcasePath = sectionSlug;
+        const sectionSlug = makeSlug(section.title || "section-" + (sectionIndex + 1));
+        const sectionElement = document.createElement("section");
+        sectionElement.className = "eclipse-section " +
+            (sectionIndex % 2 === 0 ? "eclipse-section-tinted" : "eclipse-section-plain");
+        sectionElement.dataset.showcasePath = sectionSlug;
+        sectionElement.id = sectionSlug;
 
-		card.appendChild(buildEntryRender(section, lightbox, "h2", 320, sectionSlug));
+        const shell = document.createElement("div");
+        shell.className = "eclipse-shell";
 
-		const itemsWrap = document.createElement("div");
-		itemsWrap.className = "showcase-items";
+        const sectionHeader = document.createElement("div");
+        sectionHeader.className = "eclipse-section-heading";
 
-		for(const item of (section.items || [])){
-			const itemCard = document.createElement("div");
-			itemCard.className = "card showcase-item";
+        const kicker = document.createElement("p");
+        kicker.className = "eclipse-eyebrow";
+        kicker.textContent = String(section.eyebrow || "COLLECTION / " +
+            String(sectionIndex + 1).padStart(2, "0"));
+        sectionHeader.appendChild(kicker);
 
-			const targetId = getItemTargetId(section, item);
-			itemCard.id = targetId;
-			itemCard.dataset.itemId = targetId;
-			itemCard.dataset.showcasePath = targetId;
+        // Render section-level image, descriptive fields, metadata and dropdowns.
+        const sectionEntry = buildEntryRender(section, lightbox, "h2", 320, sectionSlug);
+        sectionEntry.classList.add("eclipse-section-intro");
+        sectionHeader.appendChild(sectionEntry);
+        shell.appendChild(sectionHeader);
 
-			itemCard.appendChild(buildEntryRender(item, lightbox, "h3", 280, targetId));
-			itemsWrap.appendChild(itemCard);
-		}
-		
-		card.appendChild(itemsWrap);
-		grid.appendChild(card);
-		sectionsHost.appendChild(grid);
-	}
+        const items = Array.isArray(section.items) ? section.items : [];
+        if (items.length) {
+            const itemsWrap = document.createElement("div");
+            itemsWrap.className = "showcase-items";
+
+            for (const item of items) {
+                if (!item || typeof item !== "object") continue;
+                const itemCard = document.createElement("article");
+                itemCard.className = "showcase-item";
+
+                const targetId = getItemTargetId(section, item);
+                itemCard.id = targetId;
+                itemCard.dataset.itemId = targetId;
+                itemCard.dataset.showcasePath = targetId;
+                itemCard.appendChild(buildEntryRender(item, lightbox, "h3", 280, targetId));
+                itemsWrap.appendChild(itemCard);
+            }
+            shell.appendChild(itemsWrap);
+        }
+
+        sectionElement.appendChild(shell);
+        sectionsHost.appendChild(sectionElement);
+    }
 }
 
 
 async function main(){
 	await loadHeaderFooter();
-	const { branch } = await HF_main();
+	const { branch, settings } = await HF_main();
+
+    ApplyEclipseTheme(settings);
 
 	const jsonFile = getJsonFileName();
 	const showcaseData = await loadBranch(branch, jsonFile);
