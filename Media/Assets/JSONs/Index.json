@@ -1,8 +1,21 @@
 {
     "hero": {
         "headline": "Themadhood Media",
+        "image": "/Media/Assets/Images/Neon Cinematic Media Studio.png",
         "body": [
             "Themadhood Media is the creative production division within the broader Themadhood ecosystem, dedicated to developing and distributing visual and audio media projects. Through branches such as music, video, and photography, it organizes creative work while maintaining a consistent identity across releases. The division exists to provide structure for creative projects while allowing individual works and creators to maintain their own voice and direction."
+        ],
+        "buttons": [
+            {
+                "label": "View Projects ↗",
+                "href": "/Media/Projects",
+                "type": "button"
+            },
+            {
+                "label": "About Us →",
+                "href": "#about",
+                "type": "link"
+            }
         ]
     },
     "featuredWork": {
@@ -124,20 +137,16 @@
         "areaPrefix": "UPDATE",
         "items": []
     },
-    "contact": {
+	"contact": {
         "enabled": true,
+        "eyebrow": "Contact",
+        "headline": "Contact",
         "title": "Contact",
         "body": [
             "For general inquiries regarding published content, releases, or media-related matters, please contact us by email."
         ],
-        "showEmail": true
-    },
-    "services": {
-        "enabled": false,
-        "title": "Custom Services & Freelance",
-        "body": [
-            "Custom projects and freelance requests related to this branch are reviewed upon request. Contact us to discuss your requirements."
-        ],
+        "showEmail": true,
+        "emailLabel": "Contact pequot ↗",
         "links": [
             {
                 "label": "Request a Service",
