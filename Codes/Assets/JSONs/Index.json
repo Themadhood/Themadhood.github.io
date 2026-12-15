@@ -25,19 +25,24 @@
         "areaPrefix": "PROJECT",
         "items": [
             {
-                "title": "Vittlery",
-                "href": "/Apps/Projects/Vittlery/",
-                "body": "Recipe management application developed under Themadhood's applications."
+                "title": "T.Automations — Directory Sync",
+                "href": "/GlobalAssets/HTML/Project.html?branch=automations&data-json=Directory-Sync",
+                "body": "Compare directories and copy file changes between locations for reliable file synchronization."
             },
             {
-                "title": "Game Development",
-                "href": "/Games/Projects/",
-                "body": "Game foundations, world systems, and reusable components for interactive projects."
+                "title": "T.PI Utilities — PI-Panic",
+                "href": "/GlobalAssets/HTML/Project.html?branch=PI-Utilities&data-json=PI-Panic",
+                "body": "Monitor networked devices and trigger alerts based on severity and priority."
             },
             {
-                "title": "Database Modules",
-                "href": "/Databases/Projects/",
-                "body": "Reusable database structures and supporting modules for technical projects."
+                "title": "T.Development Tools — Repo Sync",
+                "href": "/GlobalAssets/HTML/Project.html?branch=development-tools&data-json=Repo-Sync",
+                "body": "Simplify repository synchronization and maintenance across development projects."
+            },
+            {
+                "title": "T.Games — EVG",
+                "href": "/GlobalAssets/HTML/Project.html?branch=Games&data-json=EVG",
+                "body": "A modular sandbox-style board system supporting structured worlds and evolving gameplay mechanics."
             }
         ]
     },
@@ -138,7 +143,7 @@
             }
         ]
     },
-	"contact": {
+    "contact": {
         "enabled": true,
         "eyebrow": "PROJECT INQUIRIES",
         "headline": "Better systems begin with a conversation.",
