@@ -48,15 +48,15 @@
 		"links": [
 			{
 			"label": "Themadhood's Goods",
-			"href": "/index.html?branch=goods"
+			"href": "/Goods"
 			},
 			{
 			"label": "Themadhood's Media",
-			"href": "/index.html?branch=media"
+			"href": "/Media"
 			},
 			{
 			"label": "Themadhood's Codes",
-			"href": "/index.html?branch=codes"
+			"href": "/Codes"
 			}
 			]
 		}
