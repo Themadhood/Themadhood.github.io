@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Themadhood timeline viewer">
+    <link rel="icon" data-site-favicon href="">
+    <link rel="stylesheet" href="/GlobalAssets/HeaderFooter/Classic/HeaderFooter.css">
+    <link rel="stylesheet" href="/GlobalAssets/Pages/Timeline/Classic/Timeline.css">
+    <title>Timeline</title>
+</head>
+<body class="timeline-classic" data-page="timeline">
+    <!-- Classic presentation; ?embed=1 hides shared navigation for embedding. -->
+    <div id="shared-header"></div>
+    <main class="tl-shell" id="timeline">
+        <header class="tl-header">
+            <p class="tl-eyebrow" data-timeline-eyebrow></p>
+            <h1 data-timeline-title></h1>
+            <div class="tl-intro" data-timeline-body></div>
+        </header>
+        <!-- Filter buttons are generated from event years, not hardcoded dates. -->
+        <nav class="tl-filters" data-timeline-filters aria-label="Filter timeline by year"></nav>
+        <p class="tl-status" data-timeline-status aria-live="polite"></p>
+        <div class="tl-events" data-timeline-events></div>
+    </main>
+    <div id="shared-footer"></div>
+
+    <!-- Optional image viewer for event galleries. -->
+    <dialog class="tl-lightbox" data-timeline-dialog aria-label="Timeline image gallery">
+        <div class="tl-lightbox-bar">
+            <span data-timeline-caption></span>
+            <button type="button" data-timeline-close aria-label="Close image">×</button>
+        </div>
+        <div class="tl-lightbox-view">
+            <button type="button" data-timeline-prev aria-label="Previous image">‹</button>
+            <img data-timeline-image alt="">
+            <button type="button" data-timeline-next aria-label="Next image">›</button>
+        </div>
+    </dialog>
+
+    <script src="/GlobalAssets/JS/ErrorHandler.js" onerror="location.replace('/GlobalAssets/Pages/Error/Fatal.html')"></script>
+    <script type="module" src="/GlobalAssets/Pages/Timeline/Classic/Timeline.js" onerror="window.SiteErrors.Fatal('MODULE_LOAD_FAILED')"></script>
+</body>
+</html>
