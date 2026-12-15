@@ -1,7 +1,7 @@
 {
     "hero": {
         "headline": "Themadhood's Codes",
-        "image": "/Media/Assets/Images/Code hero image.png",
+        "image": "/Codes/Assets/Images/Code hero image.png",
         "body": [
             "Themadhood's Codes is the technical development division of the Themadhood ecosystem, responsible for software systems, automation tools, and digital infrastructure. The branch focuses on building reliable, modular technologies that support both internal projects and independent software releases. Through its structure of specialized sub-branches, Themadhood's Codes provides a foundation for experimentation, development, and long-term technical growth."
         ],
@@ -118,17 +118,17 @@
         "items": [
             {
                 "title": "Applications",
-                "href": "/GlobalAssets/Pages/Projects/Classic/Projects.html?branch=codes&select=applications",
+                "href": "/GlobalAssets/Pages/Projects/Eclipse/Projects.html?branch=codes&select=applications",
                 "body": "Browse applications and user-facing tools."
             },
             {
                 "title": "Systems",
-                "href": "/GlobalAssets/Pages/Projects/Classic/Projects.html?branch=codes&select=systems",
+                "href": "/GlobalAssets/Pages/Projects/Eclipse/Projects.html?branch=codes&select=systems",
                 "body": "Explore shared systems and underlying infrastructure."
             },
             {
                 "title": "PI Solutions",
-                "href": "/GlobalAssets/Pages/Projects/Classic/Projects.html?branch=codes&select=pi-solutions",
+                "href": "/GlobalAssets/Pages/Projects/Eclipse/Projects.html?branch=codes&select=pi-solutions",
                 "body": "Browse Raspberry Pi solutions and automation projects."
             },
             {
