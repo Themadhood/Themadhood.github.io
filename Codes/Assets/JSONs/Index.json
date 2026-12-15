@@ -25,22 +25,22 @@
         "areaPrefix": "PROJECT",
         "items": [
             {
-                "title": "T.Automations — Directory Sync",
+                "title": "Directory Sync",
                 "href": "/GlobalAssets/HTML/Project.html?branch=automations&data-json=Directory-Sync",
                 "body": "Compare directories and copy file changes between locations for reliable file synchronization."
             },
             {
-                "title": "T.PI Utilities — PI-Panic",
+                "title": "PI-Panic",
                 "href": "/GlobalAssets/HTML/Project.html?branch=PI-Utilities&data-json=PI-Panic",
                 "body": "Monitor networked devices and trigger alerts based on severity and priority."
             },
             {
-                "title": "T.Development Tools — Repo Sync",
+                "title": "Repo Sync",
                 "href": "/GlobalAssets/HTML/Project.html?branch=development-tools&data-json=Repo-Sync",
                 "body": "Simplify repository synchronization and maintenance across development projects."
             },
             {
-                "title": "T.Games — EVG",
+                "title": "EVG",
                 "href": "/GlobalAssets/HTML/Project.html?branch=Games&data-json=EVG",
                 "body": "A modular sandbox-style board system supporting structured worlds and evolving gameplay mechanics."
             }
