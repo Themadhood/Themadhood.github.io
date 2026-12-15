@@ -26,8 +26,9 @@
         "items": [
             {
                 "title": "Music & Audio",
-                "href": "/Media/Music/Albums/",
-                "body": "Discover music releases, albums, and other original audio projects."
+                "body": "Discover music releases, albums, and other original audio projects.",
+				"project": "/Media/Projects/",
+				"branch": "music"
             },
             {
                 "title": "Videos & Motion",
