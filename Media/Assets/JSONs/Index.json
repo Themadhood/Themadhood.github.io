@@ -5,6 +5,29 @@
             "Themadhood Media is the creative production division within the broader Themadhood ecosystem, dedicated to developing and distributing visual and audio media projects. Through branches such as music, video, and photography, it organizes creative work while maintaining a consistent identity across releases. The division exists to provide structure for creative projects while allowing individual works and creators to maintain their own voice and direction."
         ]
     },
+    "featuredWork": {
+        "title": "Featured Work",
+        "eyebrow": "FEATURED / MEDIA",
+        "description": "Explore creative work across Themadhood Media's music, video, and photography branches.",
+        "areaPrefix": "FEATURE",
+        "items": [
+            {
+                "title": "Music & Audio",
+                "href": "/Media/Music/Albums/",
+                "body": "Discover music releases, albums, and other original audio projects."
+            },
+            {
+                "title": "Videos & Motion",
+                "href": "/Media/Videos/",
+                "body": "Explore video productions, motion media, and visual projects."
+            },
+            {
+                "title": "Photography & Images",
+                "href": "/Media/Photos/Gallery/",
+                "body": "Browse photography, visual collections, and curated imagery."
+            }
+        ]
+    },
     "about": {
         "title": "ABOUT US",
         "body": [
@@ -41,6 +64,65 @@
                 "icon": ""
             }
         ]
+    },
+    "exploreContent": {
+        "title": "Explore Our Content",
+        "eyebrow": "DISCOVER / MEDIA",
+        "description": "Find the branches and destinations where Themadhood Media organizes and publishes its work.",
+        "areaPrefix": "EXPLORE",
+        "items": [
+            {
+                "title": "Music",
+                "href": "/Media/Music/",
+                "body": "Music, audio releases, and related projects."
+            },
+            {
+                "title": "Videos",
+                "href": "/Media/Videos/",
+                "body": "Videos, motion work, and related releases."
+            },
+            {
+                "title": "Photos",
+                "href": "/Media/Photos/",
+                "body": "Photography, image galleries, and visual collections."
+            },
+            {
+                "title": "Projects",
+                "href": "/Media/Projects/",
+                "body": "Projects and cross-format work under Themadhood Media."
+            }
+        ]
+    },
+    "collections": {
+        "title": "Collections & Projects",
+        "eyebrow": "COLLECTIONS / MEDIA",
+        "description": "Explore related work together rather than searching across individual releases.",
+        "areaPrefix": "COLLECTION",
+        "items": [
+            {
+                "title": "Albums",
+                "href": "/Media/Music/Albums/",
+                "body": "Music organized into albums and connected releases."
+            },
+            {
+                "title": "Photo Gallery",
+                "href": "/Media/Photos/Gallery/",
+                "body": "Browse photography and visual sets."
+            },
+            {
+                "title": "Media Projects",
+                "href": "/Media/Projects/",
+                "body": "Explore Media's project listings and related works."
+            }
+        ]
+    },
+    "latestUpdates": {
+        "enabled": false,
+        "title": "Latest Updates",
+        "eyebrow": "UPDATES / MEDIA",
+        "description": "Enable this section when there are verified releases or production updates to share.",
+        "areaPrefix": "UPDATE",
+        "items": []
     },
     "contact": {
         "enabled": true,
