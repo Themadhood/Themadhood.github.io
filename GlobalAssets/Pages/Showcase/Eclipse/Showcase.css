@@ -273,3 +273,41 @@ body.eclipse-showcase {
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
 }
+
+/* Shared search bar integration — Eclipse only handles layout and results. */
+.eclipse-showcase .eclipse-search-region {
+    padding: 28px 0;
+    background: var(--bg, #000);
+    border-bottom: 1px solid var(--border, #303039);
+}
+.eclipse-showcase .eclipse-search-layout {
+    display: flex;
+    gap: 22px;
+    align-items: end;
+    justify-content: space-between;
+}
+.eclipse-showcase [data-showcase-search] {
+    flex: 1;
+    min-width: 0;
+    max-width: 680px;
+}
+.eclipse-showcase .eclipse-search-count {
+    color: var(--muted, #b8b8c2);
+    font-size: 13px;
+    margin: 0 0 13px;
+    white-space: nowrap;
+}
+.eclipse-showcase .eclipse-no-results {
+    width: min(1320px, calc(100% - 12%));
+    margin: 50px auto;
+    padding: 45px 0;
+    color: var(--muted, #b8b8c2);
+    text-align: center;
+}
+@media (max-width: 640px) {
+    .eclipse-showcase .eclipse-search-layout {
+        display: grid;
+        gap: 10px;
+    }
+    .eclipse-showcase .eclipse-search-count { margin: 0; }
+}

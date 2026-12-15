@@ -5,6 +5,7 @@
  */
 import { loadHeaderFooter, HF_main } from "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.js";
 import { loadBranch } from "/GlobalAssets/JS/OpenJsons.js";
+import { CreateSearchBar, SearchRecords } from "/GlobalAssets/JS/SearchBar.js";
 
 
 
@@ -756,6 +757,91 @@ function renderShowcase(showcaseData) {
 }
 
 
+// -----------------------------------------------------------------------------
+// Search — uses the shared input and matching helpers; filters existing DOM.
+// -----------------------------------------------------------------------------
+
+/**
+ * Index every section and card without rebuilding the page on each keystroke.
+ * Matching a section heading/description shows that entire section.
+ * Otherwise, only matching items in that section remain visible.
+ *
+ * SearchRecords handles case-insensitivity, accent normalization and words.
+ * Nested dropdown text and metadata are included in searchable JSON content.
+ */
+function SetupShowcaseSearch(showcaseData) {
+    const searchHost = document.querySelector("[data-showcase-search]");
+    const sectionsHost = document.querySelector("[data-showcase-sections]");
+    const summary = document.querySelector("[data-showcase-search-count]");
+    const empty = document.querySelector("[data-showcase-no-results]");
+    if (!searchHost || !sectionsHost) return;
+
+    const sourceSections = Array.isArray(showcaseData?.sections)
+        ? showcaseData.sections : [];
+    const renderedSections = [...sectionsHost.children];
+
+    // Each section's own fields are searched separately from its items.
+    const records = sourceSections.map((section, index) => {
+        const { items, ...headerData } = (section && typeof section === "object")
+            ? section : {};
+        return {
+            element: renderedSections[index],
+            headerData,
+            items: (Array.isArray(items) ? items : []).map((item, itemIndex) => ({
+                data: item,
+                element: renderedSections[index]?.querySelector(".showcase-items")?.children[itemIndex]
+            }))
+        };
+    });
+
+    function FilterShowcase(query) {
+        const isSearching = Boolean(query.trim());
+        let visibleSections = 0;
+        let visibleItems = 0;
+
+        for (const record of records) {
+            if (!record.element) continue;
+
+            const sectionMatch = isSearching &&
+                SearchRecords([record.headerData], query).length > 0;
+
+            let itemMatches = 0;
+            for (const item of record.items) {
+                const match = !isSearching || sectionMatch ||
+                    SearchRecords([item.data], query).length > 0;
+                if (item.element) item.element.hidden = !match;
+                if (match) itemMatches++;
+            }
+
+            // An empty section can match by its own content.
+            const showSection = !isSearching || sectionMatch || itemMatches > 0;
+            record.element.hidden = !showSection;
+            if (showSection) {
+                visibleSections++;
+                visibleItems += itemMatches;
+            }
+        }
+
+        if (summary) {
+            summary.textContent = isSearching
+                ? visibleSections + " sections · " + visibleItems + " entries"
+                : visibleSections + " sections · " + visibleItems + " entries";
+        }
+        if (empty) empty.hidden = !isSearching || visibleSections > 0;
+    }
+
+    CreateSearchBar({
+        container: searchHost,
+        label: "Search this showcase",
+        placeholder: "Search sections, items, details, and descriptions…",
+        onSearch: FilterShowcase
+    });
+
+    FilterShowcase("");
+}
+
+
+
 async function main(){
 	await loadHeaderFooter();
 	const { branch, settings } = await HF_main();
@@ -766,6 +852,7 @@ async function main(){
 	const showcaseData = await loadBranch(branch, jsonFile);
 
 	renderShowcase(showcaseData);
+    SetupShowcaseSearch(showcaseData);
 	openItemFromURL();
 }
 

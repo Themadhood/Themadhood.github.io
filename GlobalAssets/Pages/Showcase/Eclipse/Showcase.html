@@ -6,6 +6,7 @@
     <meta name="description" content="Themadhood network showcases and collections">
     <link rel="icon" data-site-favicon href="">
     <link rel="stylesheet" href="/GlobalAssets/HeaderFooter/Classic/HeaderFooter.css">
+    <link rel="stylesheet" href="/GlobalAssets/JS/SearchBar.css">
     <!-- Eclipse owns its styles and JavaScript, not Classic's. -->
     <link rel="stylesheet" href="/GlobalAssets/Pages/Showcase/Eclipse/Showcase.css">
     <title>Themadhood Showcase</title>
@@ -22,8 +23,17 @@
             </div>
         </header>
 
+        <!-- Shared search input; Eclipse handles filtering its own section/item data. -->
+        <div class="eclipse-search-region">
+            <div class="eclipse-shell eclipse-search-layout">
+                <div data-showcase-search></div>
+                <p class="eclipse-search-count" data-showcase-search-count role="status" aria-live="polite"></p>
+            </div>
+        </div>
+
         <!-- The Showcase JS renders any number of sections here. -->
         <div data-showcase-sections></div>
+        <p class="eclipse-no-results" data-showcase-no-results hidden>No matching showcase entries found.</p>
     </main>
     <div id="shared-footer"></div>
 
