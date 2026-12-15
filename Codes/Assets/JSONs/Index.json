@@ -5,6 +5,29 @@
             "Themadhood's Codes is the technical development division of the Themadhood ecosystem, responsible for software systems, automation tools, and digital infrastructure. The branch focuses on building reliable, modular technologies that support both internal projects and independent software releases. Through its structure of specialized sub-branches, Themadhood's Codes provides a foundation for experimentation, development, and long-term technical growth."
         ]
     },
+    "featuredProjects": {
+        "title": "Featured Projects",
+        "eyebrow": "FEATURED / CODES",
+        "description": "A selection of software, systems, and technical work from across Themadhood's Codes.",
+        "areaPrefix": "PROJECT",
+        "items": [
+            {
+                "title": "Vittlery",
+                "href": "/Apps/Projects/Vittlery/",
+                "body": "Recipe management application developed under Themadhood's applications."
+            },
+            {
+                "title": "Game Development",
+                "href": "/Games/Projects/",
+                "body": "Game foundations, world systems, and reusable components for interactive projects."
+            },
+            {
+                "title": "Database Modules",
+                "href": "/Databases/Projects/",
+                "body": "Reusable database structures and supporting modules for technical projects."
+            }
+        ]
+    },
     "about": {
         "title": "ABOUT US",
         "body": [
@@ -39,6 +62,66 @@
                 "href": "",
                 "body": "Requests that don’t clearly fall under a specific codes subtree, including experimental or cross-branch technical work.",
                 "icon": ""
+            }
+        ]
+    },
+    "developmentAreas": {
+        "title": "Development Areas",
+        "eyebrow": "DEVELOPMENT / CODES",
+        "description": "The technical work behind Themadhood's applications, tools, and infrastructure.",
+        "areaPrefix": "AREA",
+        "items": [
+            {
+                "title": "Software & Applications",
+                "body": "Desktop software, web applications, utilities, and user-facing tools."
+            },
+            {
+                "title": "Systems & Infrastructure",
+                "body": "Shared libraries, back-end systems, databases, and modular foundations."
+            },
+            {
+                "title": "Automation & Raspberry Pi",
+                "body": "Automation workflows, device management, deployments, and Raspberry Pi solutions."
+            },
+            {
+                "title": "Experimental Development",
+                "body": "Prototypes, game systems, AI experiments, and new technical concepts."
+            }
+        ]
+    },
+    "currentDevelopment": {
+        "enabled": false,
+        "title": "Current Development",
+        "eyebrow": "IN PROGRESS / CODES",
+        "description": "Enable this section when you are ready to highlight active projects and their statuses.",
+        "areaPrefix": "STATUS",
+        "items": []
+    },
+    "exploreProjects": {
+        "title": "Explore Our Projects",
+        "eyebrow": "EXPLORE / CODES",
+        "description": "Browse project collections organized by technical branch.",
+        "areaPrefix": "EXPLORE",
+        "items": [
+            {
+                "title": "Applications",
+                "href": "/GlobalAssets/Pages/Projects/Classic/Projects.html?branch=codes&select=applications",
+                "body": "Browse applications and user-facing tools."
+            },
+            {
+                "title": "Systems",
+                "href": "/GlobalAssets/Pages/Projects/Classic/Projects.html?branch=codes&select=systems",
+                "body": "Explore shared systems and underlying infrastructure."
+            },
+            {
+                "title": "PI Solutions",
+                "href": "/GlobalAssets/Pages/Projects/Classic/Projects.html?branch=codes&select=pi-solutions",
+                "body": "Browse Raspberry Pi solutions and automation projects."
+            },
+            {
+                "title": "All Codes Projects",
+                "href": "/Codes/Projects/",
+                "body": "Open the full Codes project directory."
             }
         ]
     },
