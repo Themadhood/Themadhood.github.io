@@ -8,6 +8,10 @@
                     "href": "https://github.com/themadhood"
                 },
 				{
+                    "label": "More From Themadhood",
+                    "href": "/Pequot/Links"
+                },
+				{
                     "label": "T.Codes Store",
                     "href": ""
                 }
@@ -16,10 +20,7 @@
 		{
             "title": "Social Links",
             "links": [
-                {
-                    "label": "More From Themadhood",
-                    "href": "/Pequot/Links"
-                } 
+                
             ]
         },
         {

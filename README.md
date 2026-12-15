@@ -21,12 +21,20 @@ Put global images in `GlobalAssets/Imgs` and reference them from JSON as:
 <pre>
 Main Repository  
 ├─ GlobalAssets  
+│   ├─ HeaderFooter  
+│   │   └─ the shared header and footer files
 │   ├─ HTML  
 │   │   └─ sub htmls used in the main htmls like the header and footer  
 │   ├─ CSS  
 │   │   └─ each htmls desine .css  
 │   ├─ JS  
-│   │   └─ each htmls fnctions and behaver java scripts  
+│   │   └─ each htmls fnctions and behaver java scripts 
+│   ├─ Json  
+│   │   └─ shared Jsons and rules  
+│   ├─ Pages  
+│   │   └─ pages there styles and there code  
+│   ├─ PythonAutomationScripts  
+│   │   └─ python files used to change files in every branch 
 │   └─ Imgs  
 │      └─ imige resorses used by all branches  
 ├─ branch  
