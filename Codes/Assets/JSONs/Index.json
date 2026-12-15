@@ -1,8 +1,21 @@
 {
     "hero": {
         "headline": "Themadhood's Codes",
+        "image": "/Media/Assets/Images/Code hero image.png",
         "body": [
             "Themadhood's Codes is the technical development division of the Themadhood ecosystem, responsible for software systems, automation tools, and digital infrastructure. The branch focuses on building reliable, modular technologies that support both internal projects and independent software releases. Through its structure of specialized sub-branches, Themadhood's Codes provides a foundation for experimentation, development, and long-term technical growth."
+        ],
+        "buttons": [
+            {
+                "label": "View Projects ↗",
+                "href": "/Codes/Projects",
+                "type": "button"
+            },
+            {
+                "label": "About Us →",
+                "href": "#about",
+                "type": "link"
+            }
         ]
     },
     "featuredProjects": {
@@ -125,20 +138,17 @@
             }
         ]
     },
-    "contact": {
+	"contact": {
         "enabled": true,
+        "eyebrow": "PROJECT INQUIRIES",
+        "headline": "Better systems begin with a conversation.",
         "title": "Contact",
         "body": [
-            "For general inquiries regarding this branch and its projects, please contact us by email."
+            "For general inquiries or assistance finding the appropriate branch, contact Themadhood's Codes.",
+            "Custom projects and freelance requests are reviewed through Themadhood Pequot and routed to the appropriate branch when applicable."
         ],
-        "showEmail": true
-    },
-    "services": {
-        "enabled": true,
-        "title": "Custom Services & Freelance",
-        "body": [
-            "Custom projects and freelance requests related to this branch are reviewed upon request. Contact us to discuss your requirements."
-        ],
+        "showEmail": true,
+        "emailLabel": "Contact ↗",
         "links": [
             {
                 "label": "Request a Service",
