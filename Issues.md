@@ -13,6 +13,7 @@
 - [ ] #184: add quotes to site
 - [ ] #185: update music albums json
 - [ ] #186: Add Redirects for Projects
+- [ ] #256: Update Pages
 
 ---
 
@@ -156,5 +157,16 @@ update T.Music album .json to be a google script that pulls from a sheet and sav
 - Labels: None
 
 set up a script that makes redirects for projects
+
+---
+
+## #256: Update Pages
+
+- State: open
+- Updated: 2026-12-16T18:59:39Z
+- URL: https://github.com/Themadhood/Themadhood.github.io/issues/256
+- Labels: None
+
+move page shared functions into a .js in that page's root dir
 
 ---
