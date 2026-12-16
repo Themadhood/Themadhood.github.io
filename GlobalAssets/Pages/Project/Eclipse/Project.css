@@ -338,3 +338,197 @@ a{color:inherit}
 		width:min(96vw,1100px);
 	}
 }
+/* ---------------------------------------------------------------------------
+   Eclipse project detail layout.
+   Project.js and the existing data hooks remain unchanged.
+   Styling is scoped to Eclipse, leaving Classic independent.
+   --------------------------------------------------------------------------- */
+body.eclipse-project {
+  background: var(--bg, #000);
+  color: var(--text, #f5f5f5);
+}
+.eclipse-project .eclipse-project-page {
+  width: min(100%, 1480px);
+  max-width: none;
+  padding: 55px clamp(22px, 6vw, 96px) 110px;
+  margin: 0 auto;
+}
+.eclipse-project .eclipse-project-page > .grid {
+  margin-top: 0 !important;
+  gap: 0;
+}
+/* Editorial sections use dividers rather than nested rounded cards. */
+.eclipse-project .eclipse-project-page > .grid > .card {
+  min-width: 0;
+  padding: 65px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+}
+.eclipse-project .eclipse-project-page > .grid > .card h2 {
+  margin: 0 0 26px;
+  font-size: clamp(28px, 3vw, 44px);
+  letter-spacing: -.04em;
+  line-height: 1.15;
+  color: var(--text);
+}
+/* Large title on the left, project image on the right. */
+.eclipse-project .project-hero-inner {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(30px, 6vw, 90px);
+}
+.eclipse-project .project-hero-media {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+.eclipse-project .project-hero-content {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+.eclipse-project .eclipse-project-eyebrow {
+  margin: 0 0 20px;
+  font: 600 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: .14em;
+  color: var(--accent, var(--text));
+}
+.eclipse-project .project-hero-content h1 {
+  font-size: clamp(42px, 5.5vw, 84px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -.06em;
+  overflow-wrap: normal;
+  word-break: normal;
+  margin-bottom: 25px;
+}
+.eclipse-project .project-subtitle {
+  font-size: clamp(17px, 1.5vw, 22px);
+  line-height: 1.65;
+}
+.eclipse-project .project-hero-image {
+  width: 100%;
+  max-height: 470px;
+  object-fit: contain;
+  background: var(--card);
+  border-radius: 6px;
+}
+.eclipse-project .project-button {
+  border-radius: 5px;
+  background: var(--button-bg, var(--card));
+  color: var(--button-text, var(--text));
+  padding: 13px 20px;
+}
+.eclipse-project .project-button:hover { filter: brightness(1.15); }
+.eclipse-project .project-status-label { color: var(--muted); }
+.eclipse-project .project-links-row { margin-top: 24px; gap: 12px; }
+.eclipse-project [data-project-description],
+.eclipse-project [data-project-features],
+.eclipse-project [data-project-status-details],
+.eclipse-project [data-project-common-questions] {
+  max-width: 85ch;
+  line-height: 1.72;
+}
+.eclipse-project .card p { line-height: 1.72; }
+.eclipse-project .grid.cols-2 { gap: clamp(25px, 5vw, 70px); }
+.eclipse-project .project-list li { margin-bottom: 14px; line-height: 1.65; }
+.eclipse-project .project-gallery { gap: 20px; }
+.eclipse-project .project-shot-image { border-radius: 6px; }
+.eclipse-project .project-accordion-toggle {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 19px 0;
+}
+.eclipse-project .project-accordion-body {
+  background: var(--card);
+  border-radius: 5px;
+}
+.eclipse-project .project-link-row { padding: 23px 0; }
+@media (max-width: 900px) {
+  .eclipse-project .project-hero-inner,
+  .eclipse-project .grid.cols-2 {
+    grid-template-columns: 1fr;
+  }
+  .eclipse-project .project-hero-media,
+  .eclipse-project .project-hero-content {
+    grid-column: 1;
+  }
+  .eclipse-project .project-hero-content { grid-row: 1; }
+  .eclipse-project .project-hero-media { grid-row: 2; }
+}
+@media (max-width: 600px) {
+  .eclipse-project .eclipse-project-page { padding: 27px 20px 70px; }
+  .eclipse-project .eclipse-project-page > .grid > .card { padding: 44px 0; }
+}
+
+/* ---------------------------------------------------------------------------
+   Eclipse detail tabs
+   --------------------------------------------------------------------------- */
+.eclipse-project .eclipse-project-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+  border-bottom: 1px solid var(--border);
+}
+.eclipse-project .eclipse-project-tab {
+  appearance: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  padding: 16px 22px;
+  cursor: pointer;
+  font: 650 15px/1.4 system-ui, sans-serif;
+  transition: border-color .15s, color .15s;
+}
+.eclipse-project .eclipse-project-tab:hover,
+.eclipse-project .eclipse-project-tab[aria-selected="true"] {
+  color: var(--text);
+  border-bottom-color: var(--accent, var(--text));
+}
+.eclipse-project .eclipse-project-tab:focus-visible {
+  outline: 2px solid var(--accent, var(--text));
+  outline-offset: -2px;
+}
+.eclipse-project .eclipse-project-tab-panel[hidden] {
+  display: none !important;
+}
+.eclipse-project .eclipse-project-tab-panel > .grid {
+  margin-top: 0 !important;
+}
+.eclipse-project .eclipse-project-tab-panel > .grid > .card {
+  min-width: 0;
+  padding: 46px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+}
+.eclipse-project .eclipse-project-tab-panel > .grid > .card h2 {
+  font-size: clamp(27px, 3vw, 42px);
+  letter-spacing: -.04em;
+  margin: 0 0 24px;
+}
+.eclipse-project .eclipse-project-tab-panel .grid.cols-2 {
+  gap: clamp(25px, 5vw, 70px);
+}
+@media (max-width: 650px) {
+  .eclipse-project .eclipse-project-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .eclipse-project .eclipse-project-tab {
+    white-space: nowrap;
+    padding: 14px 16px;
+  }
+  .eclipse-project .eclipse-project-tab-panel > .grid > .card {
+    padding: 36px 0;
+  }
+}
+

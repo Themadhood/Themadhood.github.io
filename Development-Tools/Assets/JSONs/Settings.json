@@ -33,23 +33,23 @@
         }
     },
     "nav": {
-        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=development-tools",
+        "homePath": "/Development-Tools",
         "items": [
             {
                 "label": "Home",
-                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=development-tools"
+                "href": "/Development-Tools"
             },
             {
                 "label": "Projects",
-                "href": "/GlobalAssets/Pages/Showcase/Classic/Showcase.html?branch=development-tools&data-json=Projects"
+                "href": "/Development-Tools/Projects"
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=development-tools"
+                "href": "/Development-Tools/BizCard"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=development-tools"
+                "href": "/Development-Tools/Links"
             }
         ]
     },

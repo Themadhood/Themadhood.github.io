@@ -103,20 +103,11 @@
 ## #128: Search bar
 
 - State: open
-- Updated: 2026-12-11T17:10:18Z
+- Updated: 2026-12-15T21:22:52Z
 - URL: https://github.com/Themadhood/Themadhood.github.io/issues/128
 - Labels: None
 
-make a functioning Search bar
-
-Make reusable
-- make a .html importable
-- make .js
-- make .css
-
-add search bar to Showcase
-- make so its optionally displayed
-- add key to .json's "Search": Bool if it doesn't exist it should default too False
+search bar on Showcase - check its optionally displayed
 
 add global search bar
 - add option to search 

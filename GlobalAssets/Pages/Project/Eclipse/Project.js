@@ -710,6 +710,94 @@ function renderProject(projectData, settings, statusColorLookup){
 }
 
 
+// -----------------------------------------------------------------------------
+// Eclipse project information tabs
+// -----------------------------------------------------------------------------
+
+/** Move the existing sections into accessible tabs without replacing their renderers. */
+function SetupProjectTabs() {
+    const page = document.querySelector(".eclipse-project-page");
+    if (!page) return;
+
+    const sections = [...page.querySelectorAll(":scope > .grid")];
+    if (sections.length < 6) return;
+
+    const [hero, description, details, screenshots, qa, resources] = sections;
+    const tabBar = document.createElement("div");
+    tabBar.className = "eclipse-project-tabs";
+    tabBar.setAttribute("role", "tablist");
+    tabBar.setAttribute("aria-label", "Project information");
+
+    const panelsHost = document.createElement("div");
+    panelsHost.className = "eclipse-project-tab-panels";
+    const entries = [
+        { id: "overview", label: "Overview", sections: [description, details] },
+        { id: "screenshots", label: "Screenshots", sections: [screenshots] },
+        { id: "resources", label: "Resources", sections: [resources] }
+    ];
+
+    if (!qa.hidden) {
+        entries.push({ id: "questions", label: "Q&A", sections: [qa] });
+    }
+
+    const tabs = [];
+    const panels = [];
+
+    function ActivateTab(index, focus = false) {
+        tabs.forEach((tab, tabIndex) => {
+            const active = tabIndex === index;
+            tab.setAttribute("aria-selected", String(active));
+            tab.tabIndex = active ? 0 : -1;
+            panels[tabIndex].hidden = !active;
+        });
+
+        if (focus) tabs[index].focus();
+    }
+
+    entries.forEach((entry, index) => {
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.className = "eclipse-project-tab";
+        tab.id = "project-tab-" + entry.id;
+        tab.textContent = entry.label;
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-controls", "project-panel-" + entry.id);
+        tab.addEventListener("click", () => ActivateTab(index));
+
+        const panel = document.createElement("section");
+        panel.className = "eclipse-project-tab-panel";
+        panel.id = "project-panel-" + entry.id;
+        panel.setAttribute("role", "tabpanel");
+        panel.setAttribute("aria-labelledby", tab.id);
+        panel.tabIndex = 0;
+
+        entry.sections.forEach(section => panel.appendChild(section));
+        tabBar.appendChild(tab);
+        panelsHost.appendChild(panel);
+        tabs.push(tab);
+        panels.push(panel);
+    });
+
+    tabBar.addEventListener("keydown", event => {
+        const current = tabs.indexOf(document.activeElement);
+        if (current < 0) return;
+
+        let next;
+        if (event.key === "ArrowRight") next = (current + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") next = (current - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = tabs.length - 1;
+        else return;
+
+        event.preventDefault();
+        ActivateTab(next, true);
+    });
+
+    hero.after(tabBar, panelsHost);
+    ActivateTab(0);
+}
+
+
 async function main(){
 	await loadHeaderFooter();
 	const { branch, settings } = await HF_main();
@@ -731,6 +819,7 @@ async function main(){
 	renderDocumentation(projectData);
 	renderDevLogs(projectData);
 	setupAccordions();
+	SetupProjectTabs();
 }
 
 

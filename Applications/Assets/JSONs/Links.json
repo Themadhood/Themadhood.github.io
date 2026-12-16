@@ -14,7 +14,7 @@
             "links": [
                 {
                     "label": "More From Themadhood",
-                    "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=pequot"
+                    "href": "/Pequot/Links"
                 }
             ]
         },
@@ -23,19 +23,19 @@
             "links": [
                 {
                     "label": "Themadhood's Apps",
-                    "href": "/index.html?branch=apps"
+                    "href": "/Apps"
                 },
                 {
                     "label": "Themadhood's Development Tools",
-                    "href": "/index.html?branch=development-tools"
+                    "href": "/Development-Tools"
                 },
 				{
                     "label": "Themadhood's Executables",
-                    "href": "/index.html?branch=executables"
+                    "href": "/Executables"
                 },
 				{
                     "label": "Themadhood's Games",
-                    "href": "/index.html?branch=games"
+                    "href": "/Games"
                 }
             ]
         }

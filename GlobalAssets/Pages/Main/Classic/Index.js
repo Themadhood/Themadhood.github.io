@@ -35,7 +35,7 @@ function RenderHero(page,settings){
   }
 }
 // -----------------------------------------------------------------------------
-// Dynamic sections — same Index.json fields as Eclipse, with Classic styling.
+// Dynamic sections — keep JSON compatibility with Classic presentation.
 // Sections appear in JSON order; hero, contact, and services are handled elsewhere.
 // -----------------------------------------------------------------------------
 
@@ -60,13 +60,13 @@ function HasSectionContent(value) {
 }
 
 /**
- * Render section.body and section.items.
- * - Paragraph-only sections use numbered DETAIL labels.
- * - Item sections use numbered AREA labels (or a configured areaPrefix).
- * - Sections with both show paragraphs above their item cards.
+ * Render arbitrary Index.json sections using the original Classic presentation.
+ * Paragraphs flow vertically with spacing preserved from blank JSON entries.
+ * Item sections remain regular cards, without Eclipse area/detail numbering.
  */
 function RenderSectionContent(section, host) {
-  const paragraphs = SectionParagraphs(section.body);
+  const rawBody = Array.isArray(section.body) ? section.body : [];
+  const paragraphs = rawBody.filter(value => typeof value === "string");
   const items = Array.isArray(section.items)
     ? section.items.filter(item => item && typeof item === "object" && !Array.isArray(item))
     : [];
@@ -74,27 +74,28 @@ function RenderSectionContent(section, host) {
   const renderedItems = items.filter(item =>
     ["title", "name", "body", "note", "icon"].some(key => HasSectionContent(item[key]))
   );
+  if (!renderedItems.length && !paragraphs.some(value => value.trim())) return false;
 
-  if (!renderedItems.length && !paragraphs.length) return false;
-
-  if (renderedItems.length) {
-    // Paragraphs become an introduction when the section contains item cards.
-    for (const paragraph of paragraphs) {
+  // Blank JSON strings separate paragraphs, as on the Classic hero.
+  for (const paragraph of paragraphs) {
+    if (!paragraph.trim()) {
+      const spacer = document.createElement("div");
+      spacer.className = "classic-paragraph-break";
+      spacer.setAttribute("aria-hidden", "true");
+      host.appendChild(spacer);
+    } else {
       AddText(host, "p", paragraph, "classic-section-paragraph");
     }
+  }
 
+  if (renderedItems.length) {
     const grid = document.createElement("div");
     grid.className = "grid cols-3 classic-item-grid";
 
-    renderedItems.forEach((item, index) => {
+    for (const item of renderedItems) {
       const card = document.createElement("article");
       card.className = "card branch-item classic-item";
-
       const content = document.createElement("div");
-      const prefix = item.areaPrefix ?? section.areaPrefix ?? "AREA";
-      const label = item.label || prefix + " / " + String(index + 1).padStart(2, "0");
-
-      AddText(content, "div", String(label), "classic-section-kicker");
 
       if (HasSectionContent(item.icon)) {
         const icon = document.createElement("img");
@@ -102,19 +103,13 @@ function RenderSectionContent(section, host) {
         icon.alt = String(item.title || item.name || "");
         card.appendChild(icon);
       }
-
       if (item.title || item.name) {
         const heading = document.createElement("h3");
         const title = String(item.title || item.name);
-
-        if (item.href) {
-          AddLink(heading, String(item.href), title);
-        } else {
-          heading.textContent = title;
-        }
+        if (item.href) AddLink(heading, String(item.href), title);
+        else heading.textContent = title;
         content.appendChild(heading);
       }
-
       if (HasSectionContent(item.body)) AddText(content, "p", String(item.body));
       if (HasSectionContent(item.note)) {
         AddText(content, "p", String(item.note), "classic-item-note");
@@ -122,57 +117,11 @@ function RenderSectionContent(section, host) {
 
       card.appendChild(content);
       grid.appendChild(card);
-    });
-
+    }
     host.appendChild(grid);
-  } else {
-    const details = document.createElement("div");
-    details.className = "classic-detail-grid";
-
-    paragraphs.forEach((paragraph, index) => {
-      const detail = document.createElement("article");
-      detail.className = "classic-detail";
-
-      const label = String(section.detailPrefix ?? "DETAIL") +
-        " / " + String(index + 1).padStart(2, "0");
-
-      AddText(detail, "div", label, "classic-section-kicker");
-      AddText(detail, "p", paragraph);
-      details.appendChild(detail);
-    });
-
-    host.appendChild(details);
   }
 
   return true;
-}
-
-/** Apply the branch's existing gradient settings to alternating sections. */
-function ApplyClassicSectionTheme(settings) {
-  const colors = settings.brand?.colors || {};
-  const root = document.documentElement;
-
-  const directions = {
-    "LB-RT": "45deg",
-    "LT-RB": "135deg",
-    "LR": "90deg",
-    "TB": "180deg"
-  };
-  const direction = String(colors.sectionGradientDirection || "LB-RT")
-    .trim().toUpperCase();
-
-  root.style.setProperty(
-    "--classic-section-gradient-start",
-    colors.sectionGradientStart || colors.card || "#171720"
-  );
-  root.style.setProperty(
-    "--classic-section-gradient-end",
-    colors.sectionGradientEnd || colors.bg || "#000000"
-  );
-  root.style.setProperty(
-    "--classic-section-gradient-angle",
-    directions[direction] || directions["LB-RT"]
-  );
 }
 
 /** Generate all enabled sections in their original Index.json order. */
@@ -201,23 +150,16 @@ function RenderMiddleSections(page, settings) {
     if (!RenderSectionContent(section, content)) continue;
 
     const wrapper = document.createElement("div");
-    wrapper.className = "classic-dynamic-section " + (
-      visibleIndex % 2 === 0 ? "classic-section-tinted" : "classic-section-plain"
-    );
+    wrapper.className = "classic-dynamic-section";
 
     let sectionId = SectionID(key, visibleIndex);
     if (usedIDs.has(sectionId)) sectionId += "-" + String(visibleIndex + 1);
     usedIDs.add(sectionId);
-
     wrapper.id = sectionId;
     wrapper.setAttribute("aria-label", String(section.title || key));
 
     const card = document.createElement("section");
     card.className = "card classic-section-card";
-
-    const eyebrow = section.eyebrow ||
-      key + " / " + (settings.branchId || "THEMADHOOD");
-    AddText(card, "p", String(eyebrow), "classic-section-eyebrow");
     AddText(card, "h2", String(section.title || key));
 
     if (HasSectionContent(section.description)) {
@@ -257,7 +199,6 @@ async function Main(){
   const {branch,settings}=await HF_main();
   const data=await loadBranch(branch,"Index")||{};
   RenderHero(data,settings);
-  ApplyClassicSectionTheme(settings);
   RenderMiddleSections(data,settings);
   RenderContact(data,settings);
   if(location.hash&&/^#[a-zA-Z][\w-]*$/.test(location.hash)){

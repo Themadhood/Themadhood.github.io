@@ -14,7 +14,7 @@
 		},
 		{
 			"title": "Product Listing",
-			"href": "https://themadhoods-codes.lemonsqueezy.com/checkout/buy/669c16e3-da08-4e30-bcfe-0cf95e7e7405"
+			"href": "https://buy.polar.sh/polar_cl_cjPWtzbsNUgbHEHl3RSOBbGqnOh1rtkiYMrye1GkN9P"
 		},
 		{
 			"title": "Report Error",
@@ -76,7 +76,7 @@
 		{
 			"title": "Product Listing",
 			"body": "Automated Git repository sync, backup, and management tool designed for cross-device workflows, version tracking, and easy deployment.",
-			"href": "https://themadhoods-codes.lemonsqueezy.com/checkout/buy/669c16e3-da08-4e30-bcfe-0cf95e7e7405",
+			"href": "https://buy.polar.sh/polar_cl_cjPWtzbsNUgbHEHl3RSOBbGqnOh1rtkiYMrye1GkN9P",
 			"buttonText": "Purchase Page"
 		}
 	],
@@ -201,7 +201,6 @@
 				"Build Configuration & Compatibility Testing (2026-11-27)",
 				"Prepared separate graphical and terminal application entry points and build configurations",
 				"Investigated Python 3.15 package compatibility and PyInstaller build errors",
-				"Updated compatible dependencies and installed Pygame CE as a replacement for Pygame",
 				"Identified remaining native compilation requirements; final build validation pending"
 			]
 		}
