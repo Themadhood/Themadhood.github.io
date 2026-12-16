@@ -741,33 +741,32 @@ function RenderProjectShop(host, project) {
     heading.textContent = "Purchase";
     host.appendChild(heading);
 
-    const description = document.createElement("p");
-    description.textContent = "Purchase this product using Polar's embedded checkout.";
-    host.appendChild(description);
+    // Display the product checkout directly in the Purchase tab.
+    // Its URL is read only from primaryLinks > Product Listing > href.
+    const checkoutFrame = document.createElement("iframe");
+    checkoutFrame.className = "eclipse-checkout-frame";
+    checkoutFrame.title = "Polar product checkout";
+    checkoutFrame.dataset.checkoutSrc = listing.href;
+    checkoutFrame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    checkoutFrame.setAttribute("allow", "payment *");
+    checkoutFrame.setAttribute("loading", "lazy");
+    host.appendChild(checkoutFrame);
 
-    // This anchor is the Polar embed markup, with its URL taken from JSON.
-    // Do not hardcode a product URL in HTML or JavaScript.
-    const checkout = document.createElement("a");
-    checkout.className = "project-button eclipse-checkout-button";
-    checkout.href = listing.href;
-    checkout.textContent = "Purchase";
-    checkout.setAttribute("data-polar-checkout", "");
-    checkout.setAttribute("data-polar-checkout-theme", "dark");
-    host.appendChild(checkout);
+    // A hosted checkout may prohibit framing on third-party websites.
+    // Keep an accessible direct link so visitors can always reach the product.
+    const fallback = document.createElement("p");
+    fallback.className = "eclipse-checkout-fallback";
+    fallback.append("If the checkout does not appear above, ");
+
+    const link = document.createElement("a");
+    link.href = listing.href;
+    link.textContent = "open the secure checkout directly";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    fallback.append(link, ".");
+    host.appendChild(fallback);
 
     return true;
-}
-
-/**
- * Polar's data-auto-init scans the markup when the script loads.
- * Add the script only after the JSON-driven checkout anchor exists.
- */
-function LoadPolarCheckout() {
-    const script = document.createElement("script");
-    script.src = "https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.1/dist/embed.global.js";
-    script.defer = true;
-    script.setAttribute("data-auto-init", "");
-    document.body.appendChild(script);
 }
 
 /** Move the existing sections into accessible tabs without replacing their renderers. */
@@ -806,6 +805,13 @@ function SetupProjectTabs(project) {
     const panels = [];
 
     function ActivateTab(index, focus = false) {
+        // Load hosted checkout only when Purchase becomes visible.
+        // Avoid making a hidden iframe initialize its payment UI.
+        if (entries[index]?.id === "purchase") {
+            const frame = panels[index]?.querySelector(".eclipse-checkout-frame");
+            if (frame && !frame.src) frame.src = frame.dataset.checkoutSrc;
+        }
+
         tabs.forEach((tab, tabIndex) => {
             const active = tabIndex === index;
             tab.setAttribute("aria-selected", String(active));
@@ -882,7 +888,6 @@ async function main(){
 	renderDevLogs(projectData);
 	setupAccordions();
 	SetupProjectTabs(projectData || {});
-	if (GetProductListing(projectData || {})) LoadPolarCheckout();
 }
 
 
