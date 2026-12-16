@@ -6,7 +6,7 @@
 			"items": [
 				{
 				"title": "Repo Sync",
-				"href": "/GlobalAssets/HTML/Project.html?branch=development-tools&data-json=Repo-Sync",
+				"href": "/Development-Tools/Projects/RepoSync",
 				"image": "/Development-Tools/Assets/Projects/RepoSync/RepoSyncIcon.png",
 				"imageMax": 200,
 				"description": [
@@ -28,7 +28,7 @@
 			
 				{
 				"title": "Directory-Tools",
-				"href": "/GlobalAssets/HTML/Project.html?branch=development-tools&data-json=Directory-Tools",
+				"href": "/Development-Tools/Projects/Directory-Tools",
 				"image": "",
 				"imageMax": 200,
 				"description": [
@@ -54,7 +54,7 @@
 			"items": [
 				{
 					"title": "Directory Inventory",
-					"href": "/GlobalAssets/HTML/Project.html?branch=development-tools&data-json=Directory-Inventory",
+					"href": "/Development-Tools/Projects/Directory-Inventory",
 					"image": "/Codes/Assets/Branding/THEMADHOOD Codes CIR 500-500.png",
 					"imageMax": 200,
 					"description": [
