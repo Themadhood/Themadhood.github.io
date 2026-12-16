@@ -742,9 +742,11 @@ function RenderProjectShop(host, project) {
     host.appendChild(heading);
 
     const description = document.createElement("p");
-    description.textContent = "Complete your purchase securely using Polar checkout.";
+    description.textContent = "Purchase this product using Polar's embedded checkout.";
     host.appendChild(description);
 
+    // This anchor is the Polar embed markup, with its URL taken from JSON.
+    // Do not hardcode a product URL in HTML or JavaScript.
     const checkout = document.createElement("a");
     checkout.className = "project-button eclipse-checkout-button";
     checkout.href = listing.href;
@@ -753,12 +755,19 @@ function RenderProjectShop(host, project) {
     checkout.setAttribute("data-polar-checkout-theme", "dark");
     host.appendChild(checkout);
 
-    // This link is created after page load, so register it with Polar explicitly.
-    // The normal href remains a fallback if the embed script did not load.
-    window.Polar?.EmbedCheckout?.init?.();
-
-    // The link still works as a normal checkout URL if embedding is unavailable.
     return true;
+}
+
+/**
+ * Polar's data-auto-init scans the markup when the script loads.
+ * Add the script only after the JSON-driven checkout anchor exists.
+ */
+function LoadPolarCheckout() {
+    const script = document.createElement("script");
+    script.src = "https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.1/dist/embed.global.js";
+    script.defer = true;
+    script.setAttribute("data-auto-init", "");
+    document.body.appendChild(script);
 }
 
 /** Move the existing sections into accessible tabs without replacing their renderers. */
@@ -873,6 +882,7 @@ async function main(){
 	renderDevLogs(projectData);
 	setupAccordions();
 	SetupProjectTabs(projectData || {});
+	if (GetProductListing(projectData || {})) LoadPolarCheckout();
 }
 
 
