@@ -733,38 +733,61 @@ function GetProductListing(project) {
  * The Polar script in Project.html turns this ordinary anchor into
  * an embedded dark-theme checkout modal.
  */
+/**
+ * Show how an inline checkout could fit within the Purchase tab.
+ * This is a visual preview, NOT a payment form: hosted Product Listing URLs
+ * cannot be framed, and a real inline session needs a server-side Polar API call.
+ */
 function RenderProjectShop(host, project) {
     const listing = GetProductListing(project);
     if (!listing) return false;
 
-    const heading = document.createElement("h2");
-    heading.textContent = "Purchase";
-    host.appendChild(heading);
+    AddText(host, "h2", "Purchase");
 
-    // Display the product checkout directly in the Purchase tab.
-    // Its URL is read only from primaryLinks > Product Listing > href.
-    const checkoutFrame = document.createElement("iframe");
-    checkoutFrame.className = "eclipse-checkout-frame";
-    checkoutFrame.title = "Polar product checkout";
-    checkoutFrame.dataset.checkoutSrc = listing.href;
-    checkoutFrame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-    checkoutFrame.setAttribute("allow", "payment *");
-    checkoutFrame.setAttribute("loading", "lazy");
-    host.appendChild(checkoutFrame);
+    const preview = document.createElement("div");
+    preview.className = "eclipse-shop-preview";
 
-    // A hosted checkout may prohibit framing on third-party websites.
-    // Keep an accessible direct link so visitors can always reach the product.
-    const fallback = document.createElement("p");
-    fallback.className = "eclipse-checkout-fallback";
-    fallback.append("If the checkout does not appear above, ");
+    const summary = document.createElement("div");
+    summary.className = "eclipse-shop-summary";
+    AddText(summary, "span", "CHECKOUT LAYOUT PREVIEW", "eclipse-shop-eyebrow");
+    AddText(summary, "h3", String(project.title || "Project"));
+    if (project.subtitle || project.tagline) {
+        AddText(summary, "p", String(project.subtitle || project.tagline));
+    }
+    AddText(summary, "p",
+        "This is a layout preview only. Pricing, taxes, discounts, and payment fields " +
+        "will come directly from Polar when a checkout session is integrated.",
+        "eclipse-shop-disclaimer"
+    );
 
+    const illustration = document.createElement("div");
+    illustration.className = "eclipse-shop-form-preview";
+    illustration.setAttribute("aria-label", "Non-interactive checkout layout preview");
+    AddText(illustration, "span", "SECURE CHECKOUT", "eclipse-shop-eyebrow");
+    AddText(illustration, "h3", "Payment details");
+    for (const label of ["Contact information", "Billing information", "Payment method"]) {
+        const line = document.createElement("div");
+        line.className = "eclipse-shop-placeholder";
+        AddText(line, "span", label);
+        const shape = document.createElement("div");
+        shape.className = "eclipse-shop-placeholder-shape";
+        shape.setAttribute("aria-hidden", "true");
+        line.appendChild(shape);
+        illustration.appendChild(line);
+    }
+    AddText(illustration, "p", "Preview only — no information is collected.");
+
+    preview.append(summary, illustration);
+    host.appendChild(preview);
+
+    // Keep the actual checkout functional and configurable in the project JSON.
     const link = document.createElement("a");
+    link.className = "project-button eclipse-shop-live-link";
     link.href = listing.href;
-    link.textContent = "open the secure checkout directly";
+    link.textContent = "Open live Polar checkout ↗";
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    fallback.append(link, ".");
-    host.appendChild(fallback);
+    host.appendChild(link);
 
     return true;
 }
@@ -805,13 +828,6 @@ function SetupProjectTabs(project) {
     const panels = [];
 
     function ActivateTab(index, focus = false) {
-        // Load hosted checkout only when Purchase becomes visible.
-        // Avoid making a hidden iframe initialize its payment UI.
-        if (entries[index]?.id === "purchase") {
-            const frame = panels[index]?.querySelector(".eclipse-checkout-frame");
-            if (frame && !frame.src) frame.src = frame.dataset.checkoutSrc;
-        }
-
         tabs.forEach((tab, tabIndex) => {
             const active = tabIndex === index;
             tab.setAttribute("aria-selected", String(active));
