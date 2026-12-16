@@ -59,19 +59,19 @@
         "items": [
             {
                 "title": "Themadhood Systems",
-                "href": "index.html?branch=systems",
+                "href": "/Systems",
                 "body": "Core system design, infrastructure patterns, and foundational technical architecture used across Themadhood projects.",
                 "icon": "/Systems/Assets/Branding/THEMADHOOD Systems CIR 500-500.png"
             },
             {
                 "title": "Themadhood's PI Solutions",
-                "href": "index.html?branch=pi-solutions",
+                "href": "/PI-Solutions",
                 "body": "Raspberry Pi based tools, deployments, utilities, and repeatable solutions designed for reliable real-world use.",
                 "icon": "/PI-Solutions/Assets/Branding/THEMADHOOD PI Solutions CIR 500-500.png"
             },
             {
                 "title": "Themadhood's Applications",
-                "href": "index.html?branch=applications",
+                "href": "/Applications",
                 "body": "User-facing applications and tools built under the Themadhood ecosystem, including utilities and project-specific apps.",
                 "icon": "/Applications/Assets/Branding/THEMADHOOD Applications CIR 500-500.png"
             },

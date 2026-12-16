@@ -31,19 +31,23 @@
         }
     },
     "nav": {
-        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=systems",
+        "homePath": "/Systems",
         "items": [
             {
                 "label": "Home",
-                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=systems"
+                "href": "/Systems"
+            },
+            {
+                "label": "Projects",
+                "href": "/Systems/Projects"
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=systems"
+                "href": "/Systems/BizCard"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=systems"
+                "href": "/Systems/Links"
             }
         ]
     },
