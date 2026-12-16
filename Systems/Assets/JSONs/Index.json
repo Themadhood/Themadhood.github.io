@@ -1,12 +1,25 @@
 {
     "hero": {
         "headline": "Themadhood Systems",
+        "image": "/Systems/Assets/Images/Systems Hero.png",
         "body": [
             "Themadhood Systems is the architecture and infrastructure branch operating within Themadhood's Codes. It exists to establish the foundations that keep projects consistent, maintainable, and scalable across the wider ecosystem.",
             "",
             "This branch focuses on the patterns that support long-term development, including technical standards, reusable system designs, automation strategy, and data structure planning. It is built to reduce reinvention between projects while improving stability, clarity, and integration.",
             "",
             "By maintaining a dedicated systems branch, Themadhood can evolve multiple tools and applications without losing cohesion. Themadhood Systems provides the backbone that allows technical work to grow with intent instead of growing by accident."
+        ],
+        "buttons": [
+            {
+                "label": "View Projects ↗",
+                "href": "/Systems/Projects",
+                "type": "button"
+            },
+            {
+                "label": "About Us →",
+                "href": "#about",
+                "type": "link"
+            }
         ]
     },
     "about": {
@@ -19,30 +32,50 @@
             "Themadhood Systems is built for consistency and continuity. It ensures that as the ecosystem expands, the underlying technical work remains organized, intentional, and capable of supporting both internal infrastructure and public-facing releases."
         ]
     },
+    "systemArchitecture": {
+        "title": "System Architecture",
+        "eyebrow": "FOUNDATIONS / SYSTEMS",
+        "description": "How shared infrastructure connects independent projects into a consistent technical ecosystem.",
+        "areaPrefix": "FOUNDATION",
+        "items": [
+            {
+                "title": "Modular Design",
+                "body": "Build independent, reusable components with clear responsibilities so systems can be extended or replaced without rebuilding entire applications."
+            },
+            {
+                "title": "Shared Infrastructure",
+                "body": "Maintain common backend utilities, drivers, interfaces, and data foundations that multiple projects can use without duplicating core logic."
+            },
+            {
+                "title": "System Integration",
+                "body": "Establish consistent connections between tools, services, and modules so separate projects can work together reliably."
+            }
+        ]
+    },
     "branches": {
         "title": "Themadhood Systems",
         "items": [
             {
                 "title": "Themadhood's Coding Foundations",
-                "href": "index.html?branch=coding-foundations",
+                "href": "/Coding-Foundations",
                 "body": "Core coding standards, reusable patterns, shared utilities, and foundational engineering structure.",
                 "icon": "/Coding-Foundations/Assets/Branding/THEMADHOOD Coding Foundations CIR 500-500.png"
             },
             {
                 "title": "Themadhood's Automations",
-                "href": "index.html?branch=automations",
+                "href": "/Automations",
                 "body": "Automation frameworks, workflow tools, scheduling systems, and repeatable technical processes.",
                 "icon": "/Automations/Assets/Branding/THEMADHOOD Automations CIR 500-500.png"
             },
             {
                 "title": "Themadhood's Scripts",
-                "href": "index.html?branch=scripts",
+                "href": "/Scripts",
                 "body": "Scripted tooling for setup, deployment, maintenance, and streamlined workflows across devices.",
                 "icon": "/Scripts/Assets/Branding/THEMADHOOD Scripts CIR 500-500.png"
             },
             {
                 "title": "Themadhood's Databases",
-                "href": "index.html?branch=databases",
+                "href": "/Databases",
                 "body": "Database structure, migration planning, schema design, and long-term data organization strategy.",
                 "icon": "/Databases/Assets/Branding/THEMADHOOD Databases CIR 500-500.png"
             },
@@ -54,20 +87,69 @@
             }
         ]
     },
+    "designPrinciples": {
+        "title": "Design Principles",
+        "eyebrow": "STANDARDS / SYSTEMS",
+        "description": "Core principles used when developing and maintaining shared systems.",
+        "areaPrefix": "PRINCIPLE",
+        "items": [
+            {
+                "title": "Reusability",
+                "body": "Prefer reusable modules and shared interfaces over duplicating the same functionality across applications."
+            },
+            {
+                "title": "Maintainability",
+                "body": "Keep responsibilities separated, document important behaviors, and make systems easier to inspect, test, and update."
+            },
+            {
+                "title": "Reliability",
+                "body": "Plan for predictable behavior, clear error handling, safe state changes, and recovery when operations fail."
+            },
+            {
+                "title": "Scalability",
+                "body": "Design components and data structures so they can support additional projects, features, and integrations over time."
+            }
+        ]
+    },
+    "howSystemsSupportsDevelopment": {
+        "title": "How Systems Supports Development",
+        "eyebrow": "WORKFLOW / SYSTEMS",
+        "description": "A shared foundation for the tools and applications built across Themadhood.",
+        "areaPrefix": "LAYER",
+        "items": [
+            {
+                "title": "Coding Foundations",
+                "body": "Establish conventions, helper modules, and reusable patterns that new projects can build upon."
+            },
+            {
+                "title": "Databases",
+                "body": "Organize persistent information and provide consistent structures for storing, retrieving, and evolving project data."
+            },
+            {
+                "title": "Scripts",
+                "body": "Handle repeatable setup, maintenance, deployment, and operational tasks used during development."
+            },
+            {
+                "title": "Automations",
+                "body": "Combine reusable capabilities into scheduled, event-driven, or repeatable workflows that reduce manual work."
+            },
+            {
+                "title": "Connected Projects",
+                "body": "Bring these components together in applications and tools while preserving independent development and shared standards."
+            }
+        ]
+    },
     "contact": {
         "enabled": true,
+        "eyebrow": "PROJECT INQUIRIES",
+        "headline": "Better systems begin with a conversation.",
         "title": "Contact",
         "body": [
-            "For general inquiries regarding this branch and its projects, please contact us by email."
+            "For general inquiries or assistance finding the appropriate branch, contact Themadhood Systems.",
+            "Custom projects and freelance requests are reviewed through Themadhood Systems and routed to the appropriate branch when applicable."
         ],
-        "showEmail": true
-    },
-    "services": {
-        "enabled": true,
-        "title": "Custom Services & Freelance",
-        "body": [
-            "Custom projects and freelance requests related to this branch are reviewed upon request. Contact us to discuss your requirements."
-        ],
+        "showEmail": true,
+        "emailLabel": "Contact ↗",
         "links": [
             {
                 "label": "Request a Service",
