@@ -13,7 +13,6 @@
 - [ ] #184: add quotes to site
 - [ ] #185: update music albums json
 - [ ] #186: Add Redirects for Projects
-- [ ] #254: Add Checkout pages to Projects
 
 ---
 
@@ -157,21 +156,5 @@ update T.Music album .json to be a google script that pulls from a sheet and sav
 - Labels: None
 
 set up a script that makes redirects for projects
-
----
-
-## #254: Add Checkout pages to Projects
-
-- State: open
-- Updated: 2026-12-16T16:41:56Z
-- URL: https://github.com/Themadhood/Themadhood.github.io/issues/254
-- Labels: None
-
-- dir = https://buy.polar.sh/polar_cl_GjKqLXOFr6p6NbYAjm3KasWvdHfQQhy9gerre05xlKk
-- imbed dir = <a href="https://buy.polar.sh/polar_cl_GjKqLXOFr6p6NbYAjm3KasWvdHfQQhy9gerre05xlKk" data-polar-checkout data-polar-checkout-theme="dark">Purchase</a>
-<script src="https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.1/dist/embed.global.js" defer data-auto-init></script>
-- Repo = https://buy.polar.sh/polar_cl_cjPWtzbsNUgbHEHl3RSOBbGqnOh1rtkiYMrye1GkN9P
-- imbed dir = <a href="https://buy.polar.sh/polar_cl_cjPWtzbsNUgbHEHl3RSOBbGqnOh1rtkiYMrye1GkN9P" data-polar-checkout data-polar-checkout-theme="dark">Purchase</a>
-<script src="https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.1/dist/embed.global.js" defer data-auto-init></script>
 
 ---

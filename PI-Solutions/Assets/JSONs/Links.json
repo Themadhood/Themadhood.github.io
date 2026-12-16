@@ -14,7 +14,7 @@
             "links": [
                 {
                     "label": "More From Themadhood",
-                    "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=pequot"
+                    "href": "/Pequot/Links"
                 }
             ]
         },
@@ -23,15 +23,15 @@
             "links": [
                 {
                     "label": "Themadhood's PI Automations",
-                    "href": "/index.html?branch=pi-automations"
+                    "href": "/PI-Automations"
                 },
                 {
                     "label": "Themadhood's PI Relays",
-                    "href": "/index.html?branch=pi-relays"
+                    "href": "/PI-Relays"
                 },
 				{
                     "label": "Themadhood's PI Utilities",
-                    "href": "/index.html?branch=pi-utilities"
+                    "href": "/PI-Utilities"
                 }
             ]
         }

@@ -4,6 +4,10 @@
             "title": "Resources",
             "links": [
                 {
+                    "label": "More From Themadhood",
+                    "href": "/Pequot/Links"
+                },
+				{
                     "label": "More coming soon",
                     "href": ""
                 }
@@ -12,10 +16,6 @@
         {
             "title": "Social Links",
             "links": [
-                {
-                    "label": "More From Themadhood",
-                    "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=pequot"
-                }
             ]
         },
         {
@@ -23,19 +23,19 @@
             "links": [
                 {
                     "label": "Themadhood's Automations",
-                    "href": "/index.html?branch=automations"
+                    "href": "/Automations"
                 },
                 {
                     "label": "Themadhood's Coding Foundations",
-                    "href": "/index.html?branch=coding-foundations"
+                    "href": "/Coding-Foundations"
                 },
                 {
                     "label": "Themadhood's Databases",
-                    "href": "/index.html?branch=databases"
+                    "href": "/Databases"
                 },
 				{
                     "label": "Themadhood's Scripts",
-                    "href": "/index.html?branch=scripts"
+                    "href": "/Scripts"
                 }
             ]
         }
