@@ -20,30 +20,39 @@
             "accent": "#242424",
             "qrBackground": "#4fa3a3",
             "accentSoft": "rgba(177,26,37,.15)",
+			
             "topbarBg": "#242424",
             "topbarText": "#4fa3a3",
             "footerBg": "#242424",
             "footerText": "#4fa3a3",
+			
             "linkColor": "#f5f5f5",
-            "buttonBg": "#0f0f12",
-            "buttonText": "#f5f5f5",
-            "heroOverlay": "#0f0f12"
+            "buttonBg": "#242424",
+            "buttonText": "#4fa3a3",
+            "heroOverlay": "#0f0f12",
+			
+            "sectionGradientStart": "#242424",
+            "sectionGradientEnd": "#000000"
         }
     },
     "nav": {
-        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=systems",
+        "homePath": "/Systems",
         "items": [
             {
                 "label": "Home",
-                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=systems"
+                "href": "/Systems"
+            },
+            {
+                "label": "Projects",
+                "href": "/Systems/Projects"
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=systems"
+                "href": "/Systems/BizCard"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=systems"
+                "href": "/Systems/Links"
             }
         ]
     },

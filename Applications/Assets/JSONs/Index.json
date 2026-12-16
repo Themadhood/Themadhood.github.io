@@ -1,12 +1,25 @@
 {
     "hero": {
         "headline": "Themadhood's Applications",
+        "image": "/Applications/Assets/Images/Applications hero.png",
         "body": [
             "Themadhood's Applications is the user-facing software branch operating within Themadhood's Codes. It exists to build tools, programs, and interactive software releases that connect technical systems to practical real-world use.",
             "",
             "This branch focuses on applications that can be used directly, including games, development tooling, utilities, and packaged executables. The goal is to release software that is structured, maintainable, and built with long-term support in mind.",
             "",
             "By maintaining a dedicated applications division, Themadhood can publish software with clear identity and consistent organization. Applications provides the structure for releases that remain accessible and expandable over time."
+        ],
+        "buttons": [
+            {
+                "label": "View Projects ↗",
+                "href": "/Applications/Projects",
+                "type": "button"
+            },
+            {
+                "label": "About Us →",
+                "href": "#about",
+                "type": "link"
+            }
         ]
     },
     "about": {
@@ -19,30 +32,54 @@
             "Applications is built for real use. It ensures that projects ship with intent, remain organized across releases, and stay connected to the broader technical ecosystem that supports them."
         ]
     },
+    "applicationDevelopment": {
+        "title": "Application Development",
+        "eyebrow": "SOFTWARE / APPLICATIONS",
+        "description": "Building practical, user-facing software across different platforms and project needs.",
+        "areaPrefix": "FOCUS",
+        "items": [
+            {
+                "title": "Desktop Applications",
+                "body": "Tools and programs designed for direct use on desktop computers, with interfaces tailored to their purpose."
+            },
+            {
+                "title": "Web Applications",
+                "body": "Browser-based interfaces and applications that connect users with tools, services, or project information."
+            },
+            {
+                "title": "User Interfaces",
+                "body": "Clear, usable interfaces that bring application features and underlying systems together."
+            },
+            {
+                "title": "Integrated Tools",
+                "body": "Applications that combine reusable modules and backend functionality into practical software."
+            }
+        ]
+    },
     "branches": {
         "title": "Themadhood's Applications",
         "items": [
             {
                 "title": "Themadhood's Games",
-                "href": "index.html?branch=games",
+                "href": "/Games",
                 "body": "Games and interactive experiences built under Themadhood, including long-term project releases and experiments.",
                 "icon": "/Games/Assets/Branding/THEMADHOOD Games CIR 500-500.png"
             },
             {
                 "title": "Themadhood's Development Tools",
-                "href": "index.html?branch=development-tools",
+                "href": "/Development-Tools",
                 "body": "Tools created to support development workflows, project management, deployment, and automation.",
                 "icon": "/Development-Tools/Assets/Branding/THEMADHOOD Development Tools CIR 500-500.png"
             },
             {
                 "title": "Themadhood's Apps",
-                "href": "index.html?branch=apps",
+                "href": "/Apps",
                 "body": "General applications created under Themadhood, including utilities and user-facing software tools.",
                 "icon": "/Apps/Assets/Branding/THEMADHOOD Apps CIR 500-500.png"
             },
             {
                 "title": "Themadhood's Executables",
-                "href": "index.html?branch=executables",
+                "href": "/Executables",
                 "body": "Packaged builds and distributable executables created for releases, demos, and stable software distribution.",
                 "icon": "/Executables/Assets/Branding/THEMADHOOD Executables CIR 500-500.png"
             },
@@ -54,20 +91,113 @@
             }
         ]
     },
+    "developmentLifecycle": {
+        "title": "Development Lifecycle",
+        "eyebrow": "PROCESS / APPLICATIONS",
+        "description": "A structured approach to turning ideas into usable software and maintaining them over time.",
+        "areaPrefix": "STAGE",
+        "items": [
+            {
+                "title": "Concept & Planning",
+                "body": "Define an application’s purpose, requirements, and initial structure before implementation."
+            },
+            {
+                "title": "Development & Integration",
+                "body": "Build core functions, connect components, and develop the user-facing experience."
+            },
+            {
+                "title": "Testing & Refinement",
+                "body": "Identify problems, improve behavior, and refine the application based on practical testing."
+            },
+            {
+                "title": "Release & Maintenance",
+                "body": "Prepare versions for distribution and maintain a path for fixes and future development."
+            }
+        ]
+    },
+    "packagingDistribution": {
+        "title": "Packaging & Distribution",
+        "eyebrow": "RELEASES / APPLICATIONS",
+        "description": "Preparing applications so users can install, launch, and update them more easily.",
+        "areaPrefix": "AREA",
+        "items": [
+            {
+                "title": "Standalone Executables",
+                "body": "Package supported applications into distributable builds that are easier for users to run."
+            },
+            {
+                "title": "Platform Compatibility",
+                "body": "Consider differences in operating systems and target environments when preparing releases."
+            },
+            {
+                "title": "Installation & Setup",
+                "body": "Provide application setup and configuration workflows appropriate to each project."
+            },
+            {
+                "title": "Software Updates",
+                "body": "Plan versioning and update paths to support improvements, fixes, and continued use."
+            }
+        ]
+    },
+    "sharedSystemsIntegration": {
+        "title": "Shared Systems & Integration",
+        "eyebrow": "FOUNDATIONS / APPLICATIONS",
+        "description": "Applications build on shared technical foundations rather than recreating every component from scratch.",
+        "areaPrefix": "SYSTEM",
+        "items": [
+            {
+                "title": "Shared Libraries",
+                "body": "Reuse common functions and modules across applications where appropriate."
+            },
+            {
+                "title": "Data Management",
+                "body": "Organize application settings, stored information, and data access through clear structures."
+            },
+            {
+                "title": "Backend Integration",
+                "body": "Connect interfaces to underlying services and processing logic while keeping responsibilities distinct."
+            },
+            {
+                "title": "Modular Architecture",
+                "body": "Separate application components to make testing, maintenance, and future expansion more manageable."
+            }
+        ]
+    },
+    "supportContinuedDevelopment": {
+        "title": "Support & Continued Development",
+        "eyebrow": "MAINTENANCE / APPLICATIONS",
+        "description": "Software remains useful through fixes, improvements, and ongoing attention after release.",
+        "areaPrefix": "PRIORITY",
+        "items": [
+            {
+                "title": "Bug Fixes",
+                "body": "Investigate reported issues and correct defects discovered during testing or real-world use."
+            },
+            {
+                "title": "Feature Improvements",
+                "body": "Refine existing features and consider useful additions as project needs evolve."
+            },
+            {
+                "title": "Compatibility Updates",
+                "body": "Review software behavior as platforms, dependencies, and environments change."
+            },
+            {
+                "title": "Long-Term Maintenance",
+                "body": "Keep release organization, documentation, and maintenance practices consistent over time."
+            }
+        ]
+    },
     "contact": {
         "enabled": true,
+        "eyebrow": "PROJECT INQUIRIES",
+        "headline": "Better Applications begin with a conversation.",
         "title": "Contact",
         "body": [
-            "For general inquiries regarding this branch and its projects, please contact us by email."
-        ],
-        "showEmail": true
-    },
-    "services": {
-        "enabled": true,
-        "title": "Custom Services & Freelance",
-        "body": [
+            "For general inquiries or assistance finding the appropriate branch, contact Themadhood's Codes.",
             "Custom projects and freelance requests related to this branch are reviewed upon request. Contact us to discuss your requirements."
         ],
+        "showEmail": true,
+        "emailLabel": "Contact ↗",
         "links": [
             {
                 "label": "Request a Service",

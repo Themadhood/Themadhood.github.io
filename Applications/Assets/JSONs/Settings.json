@@ -24,20 +24,22 @@
             "topbarText": "#3a6fa4",
             "footerBg": "#242424",
             "footerText": "#3a6fa4",
+			
             "linkColor": "#f5f5f5",
-            "buttonBg": "#0f0f12",
-            "buttonText": "#f5f5f5",
+            "buttonBg": "#242424",
+            "buttonText": "#3a6fa4",
             "heroOverlay": "#0f0f12",
+			
             "sectionGradientStart": "#242424",
             "sectionGradientEnd": "#000000"
         }
     },
     "nav": {
-        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=applications",
+        "homePath": "/Applications",
         "items": [
             {
                 "label": "Home",
-                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=applications"
+                "href": "/Applications"
             },
             {
                 "label": "Projects",
@@ -45,11 +47,11 @@
             },
             {
                 "label": "Card",
-                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=applications"
+                "href": "/Applications/BizCard"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=applications"
+                "href": "/Applications/Links"
             }
         ]
     },

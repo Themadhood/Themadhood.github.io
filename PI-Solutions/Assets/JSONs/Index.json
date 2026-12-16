@@ -1,22 +1,75 @@
 {
     "hero": {
         "headline": "Themadhood's PI Solutions",
+        "image": "/PI-Solutions/Assets/Images/PI-Solutions hero.png",
         "body": [
-            "Themadhood's PI Solutions is the Raspberry Pi development branch operating within Themadhood's Codes. It exists to build repeatable deployments, practical utilities, and real-world automation systems designed to run reliably on Pi-based infrastructure.",
+            "Themadhood's PI Solutions is the Raspberry Pi software and deployment branch within Themadhood's Codes. It focuses on programs, SD card images, utilities, and repeatable configurations designed for dependable operation on Raspberry Pi devices.",
             "",
-            "This branch focuses on tools that bridge software and hardware, including relay control, Pi-focused automation frameworks, and utility tooling intended for long-term operation. The goal is solutions that can be deployed, maintained, and expanded without becoming fragile over time.",
+            "The branch develops Pi-focused software, automation workflows, relay-control programs, and system utilities. Its work emphasizes the software running on devices rather than the design or manufacture of physical hardware.",
             "",
-            "By maintaining a dedicated Pi division, Themadhood can build hardware-integrated systems with consistency. PI Solutions provides the structure for stable deployments while supporting ongoing experimentation and growth."
+            "Through reusable tools and consistent deployment processes, PI Solutions helps Raspberry Pi projects remain organized, maintainable, and easier to update as requirements change."
+        ],
+        "buttons": [
+            {
+                "label": "View Projects ↗",
+                "href": "/PI-Solutions/Projects",
+                "type": "button"
+            },
+            {
+                "label": "About Us →",
+                "href": "#about",
+                "type": "link"
+            }
         ]
     },
     "about": {
         "title": "ABOUT US",
         "body": [
-            "Themadhood's PI Solutions was established to support dependable Raspberry Pi systems across the Themadhood ecosystem. As part of Themadhood's Codes, it exists to create repeatable hardware-friendly solutions that are practical to deploy and maintain in real environments.",
+            "Themadhood's PI Solutions was established to organize and develop software for Raspberry Pi systems across the Themadhood ecosystem. As part of Themadhood's Codes, it focuses on practical programs, configured SD card images, and repeatable deployments.",
             "",
-            "The branch supports Pi-based automation, utilities, relay systems, and structured deployments that can serve as a foundation for monitoring, response, and device coordination. Emphasis is placed on reliability, modularity, and clean system organization to keep deployments manageable over time.",
+            "Work within this branch includes Pi automation, software-based relay control, utilities, operating-system configuration, and tools that support device management. These are solutions built to run on Raspberry Pi hardware, not custom hardware development.",
             "",
-            "PI Solutions is built for long-term operation. It helps ensure that hardware-integrated projects remain stable, consistent, and expandable while staying organized within a clear technical structure."
+            "PI Solutions is intended to make Pi-based projects easier to install, maintain, and expand. Consistent software structure, configurable deployments, and attention to long-term operation guide how its projects are developed."
+        ]
+    },
+    "softwareUtilities": {
+        "title": "Raspberry Pi Software & Utilities",
+        "eyebrow": "SOFTWARE / PI SOLUTIONS",
+        "description": "Programs and tools developed to run on Raspberry Pi devices, from dedicated applications to reusable utilities.",
+        "areaPrefix": "SOFTWARE",
+        "items": [
+            {
+                "title": "Pi-Focused Applications",
+                "body": "Developing software that runs on Raspberry Pi systems and supports specific tasks, processes, or installations."
+            },
+            {
+                "title": "Command-Line Tools & Scripts",
+                "body": "Creating scripts and utilities that simplify recurring setup, operation, and maintenance tasks."
+            },
+            {
+                "title": "Reusable Software Components",
+                "body": "Organizing common functionality into modules that can be reused across multiple Raspberry Pi projects."
+            }
+        ]
+    },
+    "sdCardDeployment": {
+        "title": "SD Card Images & System Configuration",
+        "eyebrow": "SETUP / PI SOLUTIONS",
+        "description": "Preparing Raspberry Pi operating environments with repeatable software installations and configurations.",
+        "areaPrefix": "SETUP",
+        "items": [
+            {
+                "title": "SD Card Preparation",
+                "body": "Preparing SD cards or images with the operating system, software, and configuration needed for a defined purpose."
+            },
+            {
+                "title": "Software & Service Setup",
+                "body": "Configuring application dependencies, system settings, and services for consistent operation."
+            },
+            {
+                "title": "Repeatable Deployments",
+                "body": "Documenting and organizing setup steps so compatible Raspberry Pi devices can be prepared consistently."
+            }
         ]
     },
     "branches": {
@@ -24,20 +77,20 @@
         "items": [
             {
                 "title": "Themadhood's PI Relays",
-                "href": "index.html?branch=pi-relays",
-                "body": "Relay control systems, hardware switching patterns, and dependable device control infrastructure.",
+                "href": "/PI-Relays",
+                "body": "Software for controlling relay modules from Raspberry Pi devices, including switching logic and device-control workflows.",
                 "icon": "/PI-Relays/Assets/Branding/THEMADHOOD PI Relays CIR 500-500.png"
             },
             {
                 "title": "Themadhood's PI Automations",
-                "href": "index.html?branch=pi-automations",
-                "body": "Pi-driven automation workflows, device orchestration, and repeatable operational routines.",
+                "href": "/PI-Automations",
+                "body": "Raspberry Pi automation programs, scheduled tasks, and repeatable software-driven operations.",
                 "icon": "/PI-Automations/Assets/Branding/THEMADHOOD PI Automations CIR 500-500.png"
             },
             {
                 "title": "Themadhood's PI Utilities",
-                "href": "index.html?branch=pi-utilities",
-                "body": "Practical utilities for deployment, monitoring, diagnostics, and long-term device management.",
+                "href": "/PI-Utilities",
+                "body": "Raspberry Pi software utilities for setup, updates, diagnostics, monitoring, and ongoing maintenance.",
                 "icon": "/PI-Utilities/Assets/Branding/THEMADHOOD PI Utilities CIR 500-500.png"
             },
             {
@@ -48,20 +101,77 @@
             }
         ]
     },
+    "deviceManagement": {
+        "title": "Deployment & Device Management",
+        "eyebrow": "OPERATIONS / PI SOLUTIONS",
+        "description": "Keeping software deployments manageable after installation, including configuration, updates, and ongoing observation.",
+        "areaPrefix": "MANAGEMENT",
+        "items": [
+            {
+                "title": "Deployment Configuration",
+                "body": "Managing the settings and startup behavior required by different Raspberry Pi installations."
+            },
+            {
+                "title": "Software Updates",
+                "body": "Planning dependable ways to distribute and apply software revisions to deployed devices."
+            },
+            {
+                "title": "Monitoring & Diagnostics",
+                "body": "Using software tools and logs to inspect device status and investigate operational issues."
+            }
+        ]
+    },
+    "automationServices": {
+        "title": "Automation & Background Services",
+        "eyebrow": "AUTOMATION / PI SOLUTIONS",
+        "description": "Software-driven tasks and long-running services that let Raspberry Pi systems perform useful work with minimal manual intervention.",
+        "areaPrefix": "AUTOMATION",
+        "items": [
+            {
+                "title": "Scheduled Tasks",
+                "body": "Running scripts or programs at configured times or intervals."
+            },
+            {
+                "title": "Event-Driven Workflows",
+                "body": "Responding to software events, device state changes, or external triggers through programmed actions."
+            },
+            {
+                "title": "Startup & Background Services",
+                "body": "Configuring programs to launch with the system and continue operating as managed services."
+            }
+        ]
+    },
+    "reliabilityMaintenance": {
+        "title": "Reliability & Maintenance",
+        "eyebrow": "RELIABILITY / PI SOLUTIONS",
+        "description": "Practices for making Raspberry Pi software easier to maintain, diagnose, and recover when something goes wrong.",
+        "areaPrefix": "RELIABILITY",
+        "items": [
+            {
+                "title": "Update Integrity",
+                "body": "Validating update files and handling incomplete downloads to reduce the risk of broken deployments."
+            },
+            {
+                "title": "Logging & Fault Detection",
+                "body": "Keeping useful operational records and identifying failed or unexpected processes."
+            },
+            {
+                "title": "Recovery & Continuity",
+                "body": "Planning restart, rollback, and recovery procedures that help restore normal operation after errors."
+            }
+        ]
+    },
     "contact": {
         "enabled": true,
+        "eyebrow": "PROJECT INQUIRIES",
+        "headline": "Better systems begin with a conversation.",
         "title": "Contact",
         "body": [
-            "For general inquiries regarding this branch and its projects, please contact us by email."
+            "For general inquiries or assistance finding the appropriate branch, contact Themadhood PI Solutions.",
+            "Custom projects and freelance requests are reviewed through Themadhood PI Solutions and routed to the appropriate branch when applicable."
         ],
-        "showEmail": true
-    },
-    "services": {
-        "enabled": true,
-        "title": "Custom Services & Freelance",
-        "body": [
-            "Custom projects and freelance requests related to this branch are reviewed upon request. Contact us to discuss your requirements."
-        ],
+        "showEmail": true,
+        "emailLabel": "Contact ↗",
         "links": [
             {
                 "label": "Request a Service",
