@@ -131,6 +131,15 @@
 
 	</div>
 
+	<!--
+	  The checkout trigger exists before Polar's auto-init script runs.
+	  Project.js moves it into the Purchase tab and replaces its href from
+	  primaryLinks > Product Listing > href. It stays hidden for other projects.
+	-->
+	<div data-project-checkout-holder hidden>
+		<a href="#" data-project-checkout data-polar-checkout data-polar-checkout-theme="dark">Purchase</a>
+	</div>
+
 	<div id="shared-footer"></div>
 
 	<div class="project-lightbox" data-project-lightbox hidden>
