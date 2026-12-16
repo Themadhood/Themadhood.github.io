@@ -131,15 +131,6 @@
 
 	</div>
 
-	<!--
-	  The checkout trigger exists before Polar's auto-init script runs.
-	  Project.js moves it into the Purchase tab and replaces its href from
-	  primaryLinks > Product Listing > href. It stays hidden for other projects.
-	-->
-	<div data-project-checkout-holder hidden>
-		<a href="#" data-project-checkout data-polar-checkout data-polar-checkout-theme="dark">Purchase</a>
-	</div>
-
 	<div id="shared-footer"></div>
 
 	<div class="project-lightbox" data-project-lightbox hidden>
@@ -157,9 +148,6 @@
 			<div class="project-lightbox-caption" data-project-lightbox-caption></div>
 		</div>
 	</div>
-
-	<!-- Polar checkout: handles Product Listing links added by the project renderer. -->
-	<script src="https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.1/dist/embed.global.js" defer data-auto-init></script>
 
 	<script src="/GlobalAssets/JS/ErrorHandler.js" onerror="location.replace('/GlobalAssets/Pages/Error/Fatal.html')"></script>
   <script type="module" src="/GlobalAssets/Pages/Project/Eclipse/Project.js" onerror="window.SiteErrors.Fatal('MODULE_LOAD_FAILED')"></script>
