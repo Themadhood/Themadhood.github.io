@@ -711,98 +711,11 @@ function renderProject(projectData, settings, statusColorLookup){
 
 
 // -----------------------------------------------------------------------------
-// Eclipse tabs and embedded Polar checkout
+// Eclipse project information tabs
 // -----------------------------------------------------------------------------
 
-/** Reuse the Product Listing URL from the project's own JSON. */
-function GetProductListing(project) {
-    const links = [
-        ...(Array.isArray(project.primaryLinks) ? project.primaryLinks : []),
-        ...(Array.isArray(project.downloadLinks) ? project.downloadLinks : [])
-    ];
-
-    return links.find(link =>
-        String(link?.title || link?.label || "").trim().toLowerCase() === "product listing" &&
-        typeof link.href === "string" &&
-        /^https:\/\/buy\.polar\.sh\//i.test(link.href)
-    ) || null;
-}
-
-/**
- * Build the shop tab using the URL from Product Listing.
- * The Polar script in Project.html turns this ordinary anchor into
- * an embedded dark-theme checkout modal.
- */
-/**
- * Show how an inline checkout could fit within the Purchase tab.
- * This is a visual preview, NOT a payment form: hosted Product Listing URLs
- * cannot be framed, and a real inline session needs a server-side Polar API call.
- */
-/** Create a text element without interpreting project data as HTML. */
-function AddText(parent, tag, value, className = "") {
-    const element = document.createElement(tag);
-    if (className) element.className = className;
-    element.textContent = String(value);
-    parent.appendChild(element);
-    return element;
-}
-
-function RenderProjectShop(host, project) {
-    const listing = GetProductListing(project);
-    if (!listing) return false;
-
-    AddText(host, "h2", "Purchase");
-
-    const preview = document.createElement("div");
-    preview.className = "eclipse-shop-preview";
-
-    const summary = document.createElement("div");
-    summary.className = "eclipse-shop-summary";
-    AddText(summary, "span", "CHECKOUT LAYOUT PREVIEW", "eclipse-shop-eyebrow");
-    AddText(summary, "h3", String(project.title || "Project"));
-    if (project.subtitle || project.tagline) {
-        AddText(summary, "p", String(project.subtitle || project.tagline));
-    }
-    AddText(summary, "p",
-        "This is a layout preview only. Pricing, taxes, discounts, and payment fields " +
-        "will come directly from Polar when a checkout session is integrated.",
-        "eclipse-shop-disclaimer"
-    );
-
-    const illustration = document.createElement("div");
-    illustration.className = "eclipse-shop-form-preview";
-    illustration.setAttribute("aria-label", "Non-interactive checkout layout preview");
-    AddText(illustration, "span", "SECURE CHECKOUT", "eclipse-shop-eyebrow");
-    AddText(illustration, "h3", "Payment details");
-    for (const label of ["Contact information", "Billing information", "Payment method"]) {
-        const line = document.createElement("div");
-        line.className = "eclipse-shop-placeholder";
-        AddText(line, "span", label);
-        const shape = document.createElement("div");
-        shape.className = "eclipse-shop-placeholder-shape";
-        shape.setAttribute("aria-hidden", "true");
-        line.appendChild(shape);
-        illustration.appendChild(line);
-    }
-    AddText(illustration, "p", "Preview only — no information is collected.");
-
-    preview.append(summary, illustration);
-    host.appendChild(preview);
-
-    // Keep the actual checkout functional and configurable in the project JSON.
-    const link = document.createElement("a");
-    link.className = "project-button eclipse-shop-live-link";
-    link.href = listing.href;
-    link.textContent = "Open live Polar checkout ↗";
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    host.appendChild(link);
-
-    return true;
-}
-
 /** Move the existing sections into accessible tabs without replacing their renderers. */
-function SetupProjectTabs(project) {
+function SetupProjectTabs() {
     const page = document.querySelector(".eclipse-project-page");
     if (!page) return;
 
@@ -825,12 +738,6 @@ function SetupProjectTabs(project) {
 
     if (!qa.hidden) {
         entries.push({ id: "questions", label: "Q&A", sections: [qa] });
-    }
-
-    const shopPanel = document.createElement("section");
-    shopPanel.className = "eclipse-project-shop";
-    if (RenderProjectShop(shopPanel, project)) {
-        entries.push({ id: "purchase", label: "Purchase", sections: [shopPanel] });
     }
 
     const tabs = [];
@@ -912,7 +819,7 @@ async function main(){
 	renderDocumentation(projectData);
 	renderDevLogs(projectData);
 	setupAccordions();
-	SetupProjectTabs(projectData || {});
+	SetupProjectTabs();
 }
 
 
