@@ -753,6 +753,10 @@ function RenderProjectShop(host, project) {
     checkout.setAttribute("data-polar-checkout-theme", "dark");
     host.appendChild(checkout);
 
+    // This link is created after page load, so register it with Polar explicitly.
+    // The normal href remains a fallback if the embed script did not load.
+    window.Polar?.EmbedCheckout?.init?.();
+
     // The link still works as a normal checkout URL if embedding is unavailable.
     return true;
 }
