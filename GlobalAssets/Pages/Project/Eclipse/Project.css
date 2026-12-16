@@ -542,3 +542,32 @@ body.eclipse-project {
     padding: 36px 0;
   }
 }
+
+/* Hosted checkout appears directly in the Purchase panel.
+   If Polar disallows third-party iframes, a direct purchase link remains visible. */
+.eclipse-project .eclipse-checkout-frame {
+  display: block;
+  width: 100%;
+  min-height: 760px;
+  height: min(1000px, 85vh);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+}
+
+.eclipse-project .eclipse-checkout-fallback {
+  margin: 18px 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.eclipse-project .eclipse-checkout-fallback a {
+  color: var(--link-color, var(--text));
+}
+
+@media (max-width: 650px) {
+  .eclipse-project .eclipse-checkout-frame {
+    min-height: 650px;
+    height: 85vh;
+  }
+}
