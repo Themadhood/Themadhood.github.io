@@ -464,3 +464,81 @@ body.eclipse-project {
   .eclipse-project .eclipse-project-page { padding: 27px 20px 70px; }
   .eclipse-project .eclipse-project-page > .grid > .card { padding: 44px 0; }
 }
+
+/* ---------------------------------------------------------------------------
+   Eclipse detail tabs
+   --------------------------------------------------------------------------- */
+.eclipse-project .eclipse-project-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+  border-bottom: 1px solid var(--border);
+}
+.eclipse-project .eclipse-project-tab {
+  appearance: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  padding: 16px 22px;
+  cursor: pointer;
+  font: 650 15px/1.4 system-ui, sans-serif;
+  transition: border-color .15s, color .15s;
+}
+.eclipse-project .eclipse-project-tab:hover,
+.eclipse-project .eclipse-project-tab[aria-selected="true"] {
+  color: var(--text);
+  border-bottom-color: var(--accent, var(--text));
+}
+.eclipse-project .eclipse-project-tab:focus-visible {
+  outline: 2px solid var(--accent, var(--text));
+  outline-offset: -2px;
+}
+.eclipse-project .eclipse-project-tab-panel[hidden] {
+  display: none !important;
+}
+.eclipse-project .eclipse-project-tab-panel > .grid {
+  margin-top: 0 !important;
+}
+.eclipse-project .eclipse-project-tab-panel > .grid > .card,
+.eclipse-project .eclipse-project-tab-panel > .eclipse-project-shop {
+  min-width: 0;
+  padding: 46px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+}
+.eclipse-project .eclipse-project-tab-panel > .grid > .card h2,
+.eclipse-project .eclipse-project-shop h2 {
+  font-size: clamp(27px, 3vw, 42px);
+  letter-spacing: -.04em;
+  margin: 0 0 24px;
+}
+.eclipse-project .eclipse-project-tab-panel .grid.cols-2 {
+  gap: clamp(25px, 5vw, 70px);
+}
+.eclipse-project .eclipse-project-shop p {
+  color: var(--muted);
+  margin: 0 0 24px;
+  line-height: 1.6;
+}
+.eclipse-project .eclipse-checkout-button {
+  min-width: 155px;
+}
+@media (max-width: 650px) {
+  .eclipse-project .eclipse-project-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .eclipse-project .eclipse-project-tab {
+    white-space: nowrap;
+    padding: 14px 16px;
+  }
+  .eclipse-project .eclipse-project-tab-panel > .grid > .card,
+  .eclipse-project .eclipse-project-tab-panel > .eclipse-project-shop {
+    padding: 36px 0;
+  }
+}
