@@ -571,3 +571,65 @@ body.eclipse-project {
     height: 85vh;
   }
 }
+
+/* Inline checkout layout preview.
+   Deliberately non-interactive: real payment fields require a Polar session. */
+.eclipse-project .eclipse-shop-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 70px);
+  margin: 18px 0 28px;
+  padding: clamp(22px, 4vw, 48px);
+  background: linear-gradient(135deg, var(--card), var(--bg));
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.eclipse-project .eclipse-shop-eyebrow {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--accent, var(--text));
+  font: 600 12px/1.4 ui-monospace, Consolas, monospace;
+  letter-spacing: .12em;
+}
+.eclipse-project .eclipse-shop-summary h3,
+.eclipse-project .eclipse-shop-form-preview h3 {
+  margin: 0 0 16px;
+  font-size: clamp(24px, 2.7vw, 36px);
+  letter-spacing: -.035em;
+}
+.eclipse-project .eclipse-shop-summary p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+.eclipse-project .eclipse-shop-disclaimer {
+  border-top: 1px solid var(--border);
+  margin-top: 28px;
+  padding-top: 22px;
+}
+.eclipse-project .eclipse-shop-form-preview {
+  padding: clamp(18px, 2.5vw, 30px);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.eclipse-project .eclipse-shop-placeholder { margin: 22px 0; }
+.eclipse-project .eclipse-shop-placeholder span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.eclipse-project .eclipse-shop-placeholder-shape {
+  height: 45px;
+  margin-top: 8px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+.eclipse-project .eclipse-shop-form-preview > p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 20px 0 0;
+}
+.eclipse-project .eclipse-shop-live-link { margin-bottom: 30px; }
+@media (max-width: 800px) {
+  .eclipse-project .eclipse-shop-preview { grid-template-columns: 1fr; }
+}
