@@ -738,6 +738,15 @@ function GetProductListing(project) {
  * This is a visual preview, NOT a payment form: hosted Product Listing URLs
  * cannot be framed, and a real inline session needs a server-side Polar API call.
  */
+/** Create a text element without interpreting project data as HTML. */
+function AddText(parent, tag, value, className = "") {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    element.textContent = String(value);
+    parent.appendChild(element);
+    return element;
+}
+
 function RenderProjectShop(host, project) {
     const listing = GetProductListing(project);
     if (!listing) return false;
