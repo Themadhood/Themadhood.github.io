@@ -50,6 +50,10 @@
 				{
 					"name": "EZEOEZED LDEZLO",
 					"key": "EZEOEZED-LDEZLO"
+				},
+				{
+					"name": "2027",
+					"key": "NewAlbumComming"
 				}
 			]
 		},
@@ -73,11 +77,15 @@
 			"albums": [
 				{
 					"name": "DND A",
-					"key": "DND/DND"
+					"key": "NewAlbumComming"
 				},
 				{
 					"name": "DND B",
-					"key": "DND/DND"
+					"key": "NewAlbumComming"
+				},
+				{
+					"name": "DND C",
+					"key": "NewAlbumComming"
 				}
 			]
 		},

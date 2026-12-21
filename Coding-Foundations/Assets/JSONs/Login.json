@@ -1,0 +1,58 @@
+{
+    "title": "Login",
+    "subtitle": "Reusable authentication and account access system",
+    "heroImage": "",
+    "status": "In Development",
+    "primaryLinks": [],
+    "description": [
+        "A modular authentication and account access system designed for integration across applications, web services, and server environments.",
+        "The system brings together local and online login options through a consistent, reusable interface, with support for account management and additional authentication options.",
+        "Development is focused on integration, security refinement, and release readiness."
+    ],
+    "features": [
+        "Local and online login options",
+        "Application and server authentication support",
+        "Alternate sign-in options",
+        "Multi-factor authentication support",
+        "Account protection and access management",
+        "Reusable login and account interfaces",
+        "Support for future shared account services and application entitlements"
+    ],
+    "statusDetails": [
+        "Development: Application, global, and server login integration",
+        "Development: Account management and reusable interfaces",
+        "Development: Security refinement and compatibility validation",
+        "Pending: Final testing and release approval"
+    ],
+    "screenshots": [],
+    "downloadLinks": [],
+    "documentation": {
+        "howItWorks": [
+            "The Login module provides a consistent account access experience across supported applications and services.",
+            "Available sign-in options depend on the application and its configuration."
+        ],
+        "setupInstall": [
+            "Integration and setup documentation will be made available as appropriate following release."
+        ],
+        "apiStructure": []
+    },
+    "devLogs": [],
+    "commonQuestions": [
+        {
+            "question": "Will the system support offline login?",
+            "answer": "Local login is intended to support applications that do not require an online account."
+        },
+        {
+            "question": "Will multiple applications be able to use the same account?",
+            "answer": "Shared account support is part of the system’s intended capabilities."
+        },
+        {
+            "question": "Will alternate sign-in options be available?",
+            "answer": "Additional sign-in options are intended for supported online services."
+        },
+        {
+            "question": "Is the system available yet?",
+            "answer": "The system remains in development and is not yet available for general release."
+        }
+    ]
+}

@@ -20,7 +20,24 @@
                         "status": "Paused",
                         "type": "Project"
                     }
-                }
+                },
+				{
+				"title": "Login",
+				"href": "/GlobalAssets/HTML/Project.html?branch=coding-foundations&data-json=Login",
+				"image": "",
+				"imageMax": 320,
+				"description": [
+					"A modular authentication and account access system designed for integration across applications, web services, and server environments.",
+					"Provides a unified foundation for local and online login, account management, and access control."
+				],
+				"about": [
+					"A reusable authentication system undergoing refinement and integration in preparation for release."
+				],
+				"details": {
+					"status": "In Development",
+					"type": "Module"
+				}
+			}
             ]
         }
     ]
