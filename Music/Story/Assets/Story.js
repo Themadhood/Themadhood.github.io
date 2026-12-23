@@ -1,12 +1,11 @@
-import { loadHeaderFooter, HF_main, setText } from "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.js";
-import { CreateSearchBar, SearchRecords } from "/GlobalAssets/JS/SearchBar.js";
+import { loadHeaderFooter, HF_main } from "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.js";
 
-const PRODUCTION_CONFIG_URL = new URL("./Story.json", import.meta.url);
+const STORY_CONFIG_URL = new URL("./Story.json", import.meta.url);
 
-async function LoadProduction(){
-	const response = await fetch(PRODUCTION_CONFIG_URL, {cache: "no-store"});
+async function LoadStory(){
+	const response = await fetch(STORY_CONFIG_URL, {cache: "no-store"});
 	if(!response.ok){
-		throw new Error(`Failed to load ${PRODUCTION_CONFIG_URL} (${response.status})`);
+		throw new Error(`Failed to load ${STORY_CONFIG_URL} (${response.status})`);
 	}
 	return await response.json();
 }
@@ -20,7 +19,13 @@ function getURLParam(name){
 
 function openItemFromURL(){
 	const path = getURLParam("path") || getURLParam("item");
-	if(!path) return;
+	if(!path){
+		try{
+			const id = decodeURIComponent(window.location.hash.slice(1));
+			if(id) document.getElementById(id)?.scrollIntoView({block:"start"});
+		}catch{}
+		return;
+	}
 
 	const parts = String(path)
 		.split("/")
@@ -35,7 +40,7 @@ function openItemFromURL(){
 	for(const part of parts){
 		currentPath = currentPath ? `${currentPath}/${part}` : part;
 
-		const target = document.querySelector(`[data-showcase-path="${currentPath}"]`);
+		const target = [...document.querySelectorAll("[data-showcase-path]")].find(node => node.dataset.showcasePath === currentPath);
 		if(!target) return;
 
 		lastTarget = target;
@@ -251,9 +256,11 @@ function buildTextBlock(title, value){
 	const block = document.createElement("div");
 	block.className = "showcase-block";
 
-	const heading = document.createElement("h4");
-	heading.textContent = title;
-	block.appendChild(heading);
+	if(title){
+		const heading = document.createElement("h4");
+		heading.textContent = title;
+		block.appendChild(heading);
+	}
 
 	if(Array.isArray(value)){
 		for(const line of value){
@@ -389,7 +396,7 @@ function formatBlockTitle(key){
 
 
 function isReservedEntryKey(key){
-	if(key === "title") return true;
+	if(key === "title" || key === "id") return true;
 	if(key === "href") return true;
 	if(key === "image") return true;
 	if(key === "imageMax") return true;
@@ -430,7 +437,7 @@ function getEntryTextBlocks(entry){
 
 		if(isString || isTextList){
 			blocks.push({
-				title: formatBlockTitle(key),
+				title: ["story","body"].includes(key.toLowerCase()) ? "" : formatBlockTitle(key),
 				value: value
 			});
 		}
@@ -455,7 +462,7 @@ function getEntryDetails(entry){
 }
 
 
-function buildShowcaseContent(entry, headingLevel = "h3", lightbox = null, parentPath = ""){
+function buildShowcaseContent(entry, headingLevel = "h3", lightbox = null, parentPath = "", timelineItem = false){
 	const content = document.createElement("div");
 	content.className = "showcase-content";
 
@@ -488,7 +495,10 @@ function buildShowcaseContent(entry, headingLevel = "h3", lightbox = null, paren
 		}
 	}
 
-	const meta = buildMeta(getEntryDetails(entry));
+	const details = getEntryDetails(entry);
+	const meta = buildMeta(timelineItem && details
+		? Object.fromEntries(Object.entries(details).filter(([key]) => key.toLowerCase() !== "year"))
+		: details);
 	if(meta){
 		content.appendChild(meta);
 	}
@@ -502,7 +512,7 @@ function buildShowcaseContent(entry, headingLevel = "h3", lightbox = null, paren
 }
 
 
-function buildEntryRender(entry, lightbox, headingLevel = "h3", fallbackMax = 280, parentPath = ""){
+function buildEntryRender(entry, lightbox, headingLevel = "h3", fallbackMax = 280, parentPath = "", timelineItem = false){
 	const wrap = document.createElement("div");
 	wrap.className = "showcase-item-inner";
 
@@ -515,7 +525,7 @@ function buildEntryRender(entry, lightbox, headingLevel = "h3", fallbackMax = 28
 		wrap.appendChild(media);
 	}
 
-	const content = buildShowcaseContent(entry, headingLevel, lightbox, parentPath);
+	const content = buildShowcaseContent(entry, headingLevel, lightbox, parentPath, timelineItem);
 	wrap.appendChild(content);
 
 	return wrap;
@@ -655,153 +665,163 @@ function buildDropdownBlocks(entry, lightbox, parentPath = ""){
 }
 
 
-function renderShowcase(showcaseData){
-	const page = showcaseData || {};
-
-	const sectionsHost = document.querySelector("[data-showcase-sections]");
-	if(!sectionsHost){
-		return;
-	}
-
-	sectionsHost.innerHTML = "";
-
-	const lightbox = createLightbox();
-
-    // Optional document-level heading and intro, separate from section cards.
-    const pageTitle = document.querySelector("[data-showcase-title]");
-    const pageIntro = document.querySelector("[data-showcase-intro]");
-    const title = String(page.title || "").trim();
-    const body = page.body || "";
-    if (pageTitle) pageTitle.textContent = title || "Showcase";
-    if (pageIntro) addParagraphs(pageIntro, body);
-    const header = document.querySelector("[data-showcase-header]");
-    const hasBody = Array.isArray(body)
-        ? body.some(value => String(value || "").trim())
-        : Boolean(String(body).trim());
-    if (header) header.hidden = !title && !hasBody;
-
-	for(const section of (page.sections || [])){
-		const grid = document.createElement("div");
-		grid.className = "grid";
-		grid.style.marginTop = "14px";
-
-		const card = document.createElement("div");
-		card.className = "card showcase-section";
-
-		const sectionSlug = makeSlug(section.title);
-		card.dataset.showcasePath = sectionSlug;
-
-		card.appendChild(buildEntryRender(section, lightbox, "h2", 320, sectionSlug));
-
-		const itemsWrap = document.createElement("div");
-		itemsWrap.className = "showcase-items";
-
-		for(const item of (section.items || [])){
-			const itemCard = document.createElement("div");
-			itemCard.className = "card showcase-item";
-
-			const targetId = getItemTargetId(section, item);
-			itemCard.id = targetId;
-			itemCard.dataset.itemId = targetId;
-			itemCard.dataset.showcasePath = targetId;
-
-			itemCard.appendChild(buildEntryRender(item, lightbox, "h3", 280, targetId));
-			itemsWrap.appendChild(itemCard);
-		}
-		
-		card.appendChild(itemsWrap);
-		grid.appendChild(card);
-		sectionsHost.appendChild(grid);
-	}
-}
-
-
-/**
- * Shared search input with Classic-specific filtering.
- *
- * Searchable values come from the JSON itself, including nested metadata and
- * dropdowns. A section-title/description match shows all of its items; a
- * matching item shows only that item. Clearing search restores all content.
- */
-function SetupShowcaseSearch(showcaseData) {
-    const searchContainer = document.querySelector("[data-showcase-search]");
-    const sectionsContainer = document.querySelector("[data-showcase-sections]");
-    const countLabel = document.querySelector("[data-showcase-search-count]");
-    const emptyMessage = document.querySelector("[data-showcase-no-results]");
-    if (!searchContainer || !sectionsContainer) return;
-
-    const sections = Array.isArray(showcaseData?.sections)
-        ? showcaseData.sections : [];
-
-    // Keep each rendered card aligned with its corresponding source record.
-    const sectionElements = [...sectionsContainer.children];
-    const records = sections.map((section, sectionIndex) => {
-        const sectionData = section && typeof section === "object" ? section : {};
-        const { items, ...headerFields } = sectionData;
-        const element = sectionElements[sectionIndex];
-        const itemElements = element
-            ? [...element.querySelectorAll(".showcase-items > .showcase-item")]
-            : [];
-
-        return {
-            element,
-            headerFields,
-            items: (Array.isArray(items) ? items : []).map((data, index) => ({
-                data,
-                element: itemElements[index]
-            }))
-        };
-    });
-
-    function FilterShowcase(query) {
-        const searching = Boolean(query.trim());
-        let sectionCount = 0;
-        let itemCount = 0;
-
-        for (const record of records) {
-            if (!record.element) continue;
-
-            const headerMatches = searching &&
-                SearchRecords([record.headerFields], query).length > 0;
-
-            let matchingItems = 0;
-            for (const item of record.items) {
-                const matches = !searching || headerMatches ||
-                    SearchRecords([item.data], query).length > 0;
-
-                if (item.element) item.element.hidden = !matches;
-                if (matches) matchingItems++;
-            }
-
-            const visible = !searching || headerMatches || matchingItems > 0;
-            record.element.hidden = !visible;
-            if (visible) {
-                sectionCount++;
-                itemCount += matchingItems;
-            }
-        }
-
-        if (countLabel) {
-            countLabel.textContent =
-                sectionCount + " sections · " + itemCount + " entries";
-        }
-        if (emptyMessage) emptyMessage.hidden = !searching || sectionCount > 0;
+function applyTheme(page){
+    const host = document.querySelector("[data-story-page]");
+    const theme = page.theme || {};
+    const colors = {
+        background:"--story-bg", headline:"--story-headline", body:"--story-body",
+        accent:"--story-accent", border:"--story-border", cardBackground:"--story-card",
+        cardHover:"--story-card-hover", timelineLine:"--story-line", timelineMarker:"--story-marker",
+        primaryButtonBackground:"--story-primary-bg", primaryButtonText:"--story-primary-text",
+        primaryButtonBorder:"--story-primary-border", secondaryButtonBackground:"--story-secondary-bg",
+        secondaryButtonText:"--story-secondary-text", secondaryButtonBorder:"--story-secondary-border"
+    };
+    for(const [key, variable] of Object.entries(colors)){
+        if(typeof theme[key] === "string" && CSS.supports("color", theme[key])) host.style.setProperty(variable, theme[key]);
     }
-
-    CreateSearchBar({
-        container: searchContainer,
-        label: "Search this showcase",
-        placeholder: "Search sections, items, details, and descriptions…",
-        onSearch: FilterShowcase
-    });
-
-    FilterShowcase("");
+    for(const [key, variable] of [["heroGradient","--story-hero-gradient"],["milestoneGradient","--story-milestone-gradient"]]){
+        if(typeof theme[key] === "string" && CSS.supports("background", theme[key])) host.style.setProperty(variable, theme[key]);
+    }
+    for(const [key, variable] of [["bodySize","--story-body-size"],["heroTitleSize","--story-title-size"]]){
+        if(typeof theme[key] === "string" && CSS.supports("font-size", theme[key])) host.style.setProperty(variable, theme[key]);
+    }
 }
 
+function getYear(item){
+    const details = getEntryDetails(item) || {};
+    const year = Object.entries(details).find(([key]) => key.toLowerCase() === "year")?.[1];
+    return String(year ?? "").trim();
+}
 
+function buildYear(year, className){
+    const yearText = document.createElement(/^\d{4}$/.test(year) ? "time" : "span");
+    yearText.className = className;
+    if(yearText.tagName === "TIME") yearText.dateTime = year;
+    yearText.textContent = year;
+    return yearText;
+}
+
+function configureLink(element, value){
+    try{
+        const href = String(value?.href || "").trim();
+        const label = String(value?.label || "").trim();
+        const url = new URL(href, window.location.href);
+        if(!href || !label || !["http:", "https:", "mailto:", "tel:"].includes(url.protocol)) return false;
+        element.href = href;
+        element.textContent = label;
+        return true;
+    }catch{
+        return false;
+    }
+}
+
+function renderHero(page){
+    const header = document.querySelector("[data-showcase-header]");
+    const hero = page.hero || {};
+    const title = String(page.title || "").trim();
+    const heading = document.querySelector("[data-showcase-title]");
+    const accent = String(hero.headlineAccent || "").trim();
+    heading.replaceChildren();
+    if(accent && title.endsWith(accent) && title !== accent){
+        const before = document.createElement("span");
+        before.textContent = title.slice(0, -accent.length);
+        const highlight = document.createElement("span");
+        highlight.className = "story-title-accent";
+        highlight.textContent = accent;
+        heading.append(before, highlight);
+    }else{
+        heading.textContent = title;
+    }
+    heading.hidden = !title;
+
+    const intro = document.querySelector("[data-showcase-intro]");
+    addParagraphs(intro, page.body);
+    intro.hidden = !intro.childElementCount;
+
+    const actions = document.querySelector("[data-story-actions]");
+    actions.replaceChildren();
+    for(const button of Array.isArray(hero.buttons) ? hero.buttons : []){
+        const link = document.createElement("a");
+        if(configureLink(link, button)){
+            link.className = "story-button " + (button.type === "primary" ? "primary" : "secondary");
+            actions.appendChild(link);
+        }
+    }
+    actions.hidden = !actions.childElementCount;
+
+    const navigation = document.querySelector("[data-story-milestone-nav]");
+    navigation.replaceChildren();
+    if(hero.showMilestones !== false){
+        for(const section of Array.isArray(page.sections) ? page.sections : []){
+            for(const item of Array.isArray(section.items) ? section.items : []){
+                if(!item.title) continue;
+                const link = document.createElement("a");
+                link.className = "story-milestone-link";
+                link.href = "#" + encodeURIComponent(getItemTargetId(section, item));
+                const year = getYear(item);
+                const marker = buildYear(year, "story-nav-year");
+                if(!year) marker.setAttribute("aria-hidden", "true");
+                const title = document.createElement("span");
+                title.className = "story-nav-title";
+                title.textContent = item.title;
+                const arrow = document.createElement("span");
+                arrow.className = "story-nav-arrow";
+                arrow.textContent = "↘";
+                arrow.setAttribute("aria-hidden", "true");
+                link.append(marker, title, arrow);
+                navigation.appendChild(link);
+            }
+        }
+    }
+    navigation.hidden = !navigation.childElementCount;
+    header.classList.toggle("story-hero-single", navigation.hidden);
+    header.hidden = hero.enabled === false || (!title && intro.hidden && actions.hidden && navigation.hidden);
+}
+
+function renderShowcase(page){
+    const sectionsHost = document.querySelector("[data-showcase-sections]");
+    if(!sectionsHost) return;
+    sectionsHost.replaceChildren();
+    applyTheme(page);
+    renderHero(page);
+    const lightbox = createLightbox();
+    for(const section of (Array.isArray(page.sections) ? page.sections : [])){
+        const sectionNode = document.createElement("section");
+        sectionNode.className = "story-section";
+        const sectionSlug = makeSlug(section.title || "section");
+        sectionNode.id = sectionSlug;
+        sectionNode.dataset.showcasePath = sectionSlug;
+        sectionNode.appendChild(buildEntryRender(section, lightbox, "h2", 320, sectionSlug));
+
+        const timeline = document.createElement("div");
+        timeline.className = "story-timeline";
+        for(const item of (Array.isArray(section.items) ? section.items : [])){
+            const milestone = document.createElement("article");
+            milestone.className = "story-milestone";
+            const targetId = getItemTargetId(section, item);
+            milestone.id = targetId;
+            milestone.dataset.itemId = targetId;
+            milestone.dataset.showcasePath = targetId;
+
+            const date = document.createElement("div");
+            date.className = "story-date";
+            const year = getYear(item);
+            if(year) date.appendChild(buildYear(year, "story-year"));
+            else date.setAttribute("aria-hidden", "true");
+
+            const content = document.createElement("div");
+            content.className = "story-milestone-content";
+            content.appendChild(buildEntryRender(item, lightbox, "h3", 280, targetId, true));
+            milestone.append(date, content);
+            timeline.appendChild(milestone);
+        }
+        if(timeline.childElementCount) sectionNode.appendChild(timeline);
+        sectionsHost.appendChild(sectionNode);
+    }
+}
 
 async function main(){
-	// Production belongs to Music even when opened directly without a query.
+	// Story belongs to Music even when opened directly without a query.
 	const url = new URL(window.location.href);
 	if(url.searchParams.get("branch") !== "music"){
 		url.searchParams.set("branch", "music");
@@ -811,10 +831,9 @@ async function main(){
 	await loadHeaderFooter();
 	await HF_main();
 
-	const showcaseData = await LoadProduction();
+	const storyData = await LoadStory();
 
-	renderShowcase(showcaseData);
-    SetupShowcaseSearch(showcaseData);
+	renderShowcase(storyData);
 	openItemFromURL();
 }
 

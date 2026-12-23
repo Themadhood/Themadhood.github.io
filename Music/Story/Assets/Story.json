@@ -1,4 +1,42 @@
 {
+    "theme": {
+        "background": "#0c0b0e",
+        "headline": "#f6f2fb",
+        "body": "#c3c0cb",
+        "accent": "#d2afea",
+        "border": "#39313d",
+        "cardBackground": "#18151c",
+        "cardHover": "#27202d",
+        "timelineLine": "#63466c",
+        "timelineMarker": "#a709a6",
+        "heroGradient": "radial-gradient(ellipse at 78% 25%, #301143 0%, #1c1127 32%, #0c0b0e 76%)",
+        "milestoneGradient": "linear-gradient(135deg, #211829, #17131d)",
+        "primaryButtonBackground": "#a709a6",
+        "primaryButtonText": "#ffffff",
+        "primaryButtonBorder": "#b71bb6",
+        "secondaryButtonBackground": "#1c1822",
+        "secondaryButtonText": "#f5eefb",
+        "secondaryButtonBorder": "#514457",
+        "bodySize": "1.06rem",
+        "heroTitleSize": "clamp(3rem, 6vw, 5.8rem)"
+    },
+    "hero": {
+        "enabled": true,
+        "headlineAccent": "Music",
+        "showMilestones": true,
+        "buttons": [
+            {
+                "label": "Read the story",
+                "href": "#history",
+                "type": "primary"
+            },
+            {
+                "label": "Production",
+                "href": "/Music/Production",
+                "type": "secondary"
+            }
+        ]
+    },
     "title": "Behind the Music",
     "body": [
         "A look into the history, inspiration, and creative process behind Themadhood’s Music, from my earliest handwritten songs to the methods and technology I use today."
@@ -21,13 +59,9 @@
                     "title": "Early Music Production",
                     "Story": [
                         "Before introducing AI into my workflow, I composed music by hand with the help of friends who performed and recorded individual instrumental parts. Producing a single song typically took around two months.",
-						
                         "I usually spent the first few days writing lyrics and making notes about how I wanted the song to feel. I then spent two to three weeks developing the composition on my guitar. Although I could play the instrument, writing an original arrangement was considerably more challenging.",
-						
                         "For simplicity, many of my early songs followed a repeating verse-and-chorus structure, with the same chorus and underlying tune throughout. Once I had a guitar arrangement, I sent it to a drummer friend who created a simple, repeating beat. I then combined the guitar, drums, and some vocals into a reference recording for the remaining musicians.",
-                        
-						"The rest of the production time was largely spent waiting for individual recordings. Because the musicians recorded separately and could not always hear how their parts would fit together, the resulting arrangements were not always cohesive. I would spend another couple of days editing everything into a finished song.",
-						
+                        "The rest of the production time was largely spent waiting for individual recordings. Because the musicians recorded separately and could not always hear how their parts would fit together, the resulting arrangements were not always cohesive. I would spend another couple of days editing everything into a finished song.",
                         "The recordings were often rough, with noticeable inconsistencies in pitch and performance. They were far from polished, but they gave my songs a form beyond the written page."
                     ]
                 },
@@ -38,9 +72,7 @@
                     },
                     "Story": [
                         "Following my introduction to AI-assisted composition in 2025, I was able to significantly reduce production time and explore musical styles that had previously been difficult for me to produce. As my music production grew, it reached a point where I established Themadhood’s Music as its own branch.",
-						
                         "My first officially released album, IEIIZS, began as a collection of older songs that I revisited while experimenting with AI in music production. Composition was the first part of the process I explored. With AI generating the instrumental arrangements, I could focus more of my time on writing lyrics, recording vocals, and assembling the finished songs.",
-						
                         "One song on the album, “Fortress Of My Mind,” was a deliberate experiment in AI songwriting as well as composition. I provided two thoughts and feelings and wanted to see whether AI could develop a song that captured what I was trying to express. It was the only song on that album for which I had AI write the lyrics and compose the music. I still recorded the vocals and assembled the final production myself."
                     ]
                 }

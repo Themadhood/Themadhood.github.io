@@ -3,35 +3,29 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="description" content="Themadhood’s Music production and creative process" />
+  <meta name="description" content="The history of Themadhood’s Music" />
   <link rel="icon" data-site-favicon href="">
   <link rel="stylesheet" href="/GlobalAssets/HeaderFooter/Classic/HeaderFooter.css" />
-  <link rel="stylesheet" href="/GlobalAssets/JS/SearchBar.css" />
   <link rel="stylesheet" href="/Music/Story/Assets/Story.css" />
-  <title>Themadhood's Music Production</title>
+  <title>Themadhood's Music Story</title>
 </head>
-<body data-page="showcase">
+<body data-page="story">
 
   <div id="shared-header"></div>
 
-  <div class="container" style="padding-top:22px">
-
-    <!-- Root title and body come from the local Production.json file. -->
-    <header class="card showcase-page-header" data-showcase-header hidden>
-      <h1 data-showcase-title></h1>
-      <div data-showcase-intro></div>
-    </header>
-
-    <!-- Shared search component; Classic filters its existing section/item cards. -->
-    <div class="card showcase-search-panel">
-      <div data-showcase-search></div>
-      <p data-showcase-search-count role="status" aria-live="polite"></p>
-    </div>
-
-    <div class="grid" data-showcase-sections></div>
-    <p class="card showcase-no-results" data-showcase-no-results hidden>No matching showcase entries found.</p>
-
-  </div>
+  <main class="story-page" data-story-page>
+    <section class="story-hero" data-showcase-header aria-labelledby="story-title" hidden>
+      <div class="story-shell story-hero-layout">
+        <div class="story-hero-copy">
+          <h1 id="story-title" data-showcase-title></h1>
+          <div class="story-hero-intro" data-showcase-intro></div>
+          <div class="story-hero-actions" data-story-actions hidden></div>
+        </div>
+        <nav class="story-milestone-nav" data-story-milestone-nav aria-label="Story milestones" hidden></nav>
+      </div>
+    </section>
+    <div class="story-shell story-content" data-showcase-sections></div>
+  </main>
 
   <div id="shared-footer"></div>
 
@@ -39,13 +33,13 @@
     <div class="showcase-lightbox-backdrop" data-showcase-lightbox-close></div>
 
     <div class="showcase-lightbox-panel">
-      <button class="showcase-lightbox-close" type="button" data-showcase-lightbox-close>×</button>
+      <button class="showcase-lightbox-close" type="button" aria-label="Close image" data-showcase-lightbox-close>×</button>
 
-      <button class="showcase-lightbox-nav showcase-lightbox-prev" type="button" data-showcase-prev>‹</button>
+      <button class="showcase-lightbox-nav showcase-lightbox-prev" type="button" aria-label="Previous image" data-showcase-prev>‹</button>
 
       <img class="showcase-lightbox-image" data-showcase-lightbox-image src="" alt="">
 
-      <button class="showcase-lightbox-nav showcase-lightbox-next" type="button" data-showcase-next>›</button>
+      <button class="showcase-lightbox-nav showcase-lightbox-next" type="button" aria-label="Next image" data-showcase-next>›</button>
 
       <div class="showcase-lightbox-caption" data-showcase-lightbox-caption></div>
     </div>
