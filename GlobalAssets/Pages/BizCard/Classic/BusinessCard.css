@@ -42,3 +42,10 @@ a{color:inherit}
 .business-card-qr svg{max-width:100%;height:auto;display:block;border-radius:4px}
 .business-card-qr-caption{margin:0;color:var(--muted);font-size:.92rem}
 .business-card-qr-link{font-size:.79rem;overflow-wrap:anywhere;color:var(--text)}
+
+.business-card-qr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px;padding-top:24px;border-top:1px solid var(--border)}
+.business-card-qr-grid .business-card-qr-section{margin:0;padding:0;border:0;min-width:0;justify-content:flex-start}
+.business-card-qr-grid .business-card-qr{padding:8px;border-radius:12px;width:100%}
+.business-card-qr-grid .business-card-qr svg{width:100%;max-width:100%;height:auto}
+.business-card-vcard-download{color:var(--text);font-size:.88rem;font-weight:600}
+@media(max-width:360px){.business-card-qr-grid{grid-template-columns:1fr}.business-card-qr-grid .business-card-qr{max-width:220px}}
