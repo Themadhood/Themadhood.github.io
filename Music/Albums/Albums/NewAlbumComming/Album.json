@@ -1,7 +1,7 @@
 {
-    "title": "New Album Coming soon",
-    "href": "",
-    "about": "For sneak peeks, behind-the-scenes content, and the latest updates, follow along on Patreon and social media!",
+    "title": "",
+    "href": "https://patreon.com/ThemadhoodPequot?utm_medium=unknown&utm_source=join_link&utm_campaign=creatorshare_creator&utm_content=copyLink",
+    "about": "",
     "body": [],
     "cover": "",
     "imageMax": "320",
@@ -11,6 +11,6 @@
         "Tracks": "",
         "Format": ""
     },
-    "songs": [
-    ]
+    "songs": [],
+    "linkLabel": "Get a sneak peek on Patreon ↗"
 }

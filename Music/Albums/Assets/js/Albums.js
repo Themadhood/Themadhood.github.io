@@ -20,7 +20,8 @@ let searchTimer;
 
 const get = selector => document.querySelector(selector);
 const isEmbedded = () => new URLSearchParams(window.location.search).get("embed") === "1";
-const isReleased = id => id && id !== "NEWALBUMCOMMING";
+const isComingSoon = id => normalizeAlbumId(id) === "NEWALBUMCOMMING";
+const isReleased = id => id && !isComingSoon(id);
 
 function applyTheme(){
     const host = get("[data-albums-page]");
@@ -116,6 +117,20 @@ function empty(message){
     getContentHost().appendChild(p);
 }
 
+async function buildComingSoonLink(){
+    // Use the existing shared placeholder (including its actual folder casing).
+    const placeholder = await loadJson(CONFIG.comingSoonJson);
+    const href = new URL(placeholder.href);
+    if(href.protocol !== "https:") throw new Error("Invalid coming soon link.");
+    const link = document.createElement("a");
+    link.className = "albums-btn primary";
+    link.href = href.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = placeholder.linkLabel;
+    return link;
+}
+
 async function renderView({scroll = false} = {}){
     const token = ++renderToken;
     const host = getContentHost();
@@ -125,13 +140,24 @@ async function renderView({scroll = false} = {}){
     setCount("");
     setMenuActive(albumId || null, all);
     setStatus(CONFIG.labels.loading);
+    const comingSoon = isComingSoon(albumId);
+    if(comingSoon) get("[data-albums-hero]").hidden = true;
     try{
+        if(comingSoon && !query){
+            const link = await buildComingSoonLink();
+            if(token !== renderToken) return;
+            host.appendChild(link);
+            setStatus("");
+            if(scroll) scrollCatalog();
+            return;
+        }
+
         let selected = null;
         if(isReleased(albumId) && ALBUM_INDEX.has(albumId)){
             selected = await cachedAlbum(albumId);
         }
         if(token !== renderToken) return;
-        displayHero(selected);
+        if(!comingSoon) displayHero(selected);
 
         if(query){
             const collection = await loadCollection();
@@ -183,7 +209,7 @@ async function renderView({scroll = false} = {}){
 function routeFromUrl(scroll = false){
     clearTimeout(searchTimer);
     const route = getRoute();
-    const valid = isReleased(route.albumId) && ALBUM_INDEX.has(route.albumId);
+    const valid = isComingSoon(route.albumId) || (isReleased(route.albumId) && ALBUM_INDEX.has(route.albumId));
     activeRoute = {albumId:valid ? route.albumId : "", songId:valid ? route.songId : "", all:!valid && new URLSearchParams(window.location.search).get("view") === "albums"};
     get("[data-albums-search]").value = "";
     return renderView({scroll});
@@ -197,8 +223,9 @@ function navigateToAll(){
     return routeFromUrl(true);
 }
 function navigateToAlbum(albumId, songId = null){
-    if(!ALBUM_INDEX.has(normalizeAlbumId(albumId)) || !isReleased(normalizeAlbumId(albumId))) return;
-    updateRoute({albumId, songId, push:true, view:null});
+    const key = normalizeAlbumId(albumId);
+    if(!isComingSoon(key) && (!ALBUM_INDEX.has(key) || !isReleased(key))) return;
+    updateRoute({albumId:key, songId:isComingSoon(key) ? null : songId, push:true, view:null});
     return routeFromUrl(true);
 }
 

@@ -5,7 +5,7 @@ export function setMenuActive(albumId = null, all = false){
     document.querySelectorAll("[data-album-menu-button]").forEach(button => {
         const buttonKey = normalizeAlbumId(button.dataset.albumKey);
         const featured = button.dataset.albumView === "featured";
-        const active = albumId ? buttonKey === normalizeAlbumId(albumId) : all ? button.dataset.albumView === "all" : featured;
+        const active = albumId ? buttonKey === normalizeAlbumId(albumId) && buttonKey !== "NEWALBUMCOMMING" : all ? button.dataset.albumView === "all" : featured;
         button.classList.toggle("is-active", active);
         button.setAttribute("aria-current", active ? "page" : "false");
         if(active && albumId && button.closest("details")) activeDropdowns.push(button.closest("details"));
@@ -84,7 +84,6 @@ export function buildMenu(menu, {navigateToFeatured, navigateToAlbum, navigateTo
             button.dataset.albumKey = key;
             button.textContent = album.name || key;
             if(key === "NEWALBUMCOMMING"){
-                button.disabled = true;
                 button.textContent += " · " + (labels.comingSoon || "Coming soon");
             }
             button.addEventListener("click", () => {
