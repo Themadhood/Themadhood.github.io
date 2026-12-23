@@ -14,8 +14,6 @@
 - [ ] #185: update music albums json
 - [ ] #186: Add Redirects for Projects
 - [ ] #256: Update Pages
-- [ ] #259: goods arrived
-- [ ] #260: DND album 3
 
 ---
 
@@ -170,28 +168,5 @@ set up a script that makes redirects for projects
 - Labels: None
 
 move page shared functions into a .js in that page's root dir
-
----
-
-## #259: goods arrived
-
-- State: open
-- Updated: 2026-12-20T18:18:01Z
-- URL: https://github.com/Themadhood/Themadhood.github.io/issues/259
-- Labels: None
-
-Archived branches of goods is broken
-
----
-
-## #260: DND album 3
-
-- State: open
-- Updated: 2026-12-20T18:19:14Z
-- URL: https://github.com/Themadhood/Themadhood.github.io/issues/260
-- Labels: None
-
-- Make covers
-- Make album jsons
 
 ---
