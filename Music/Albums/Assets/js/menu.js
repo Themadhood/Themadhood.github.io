@@ -1,13 +1,16 @@
 import {normalizeAlbumId} from "./helpers.js";
 
-export function setMenuActive(albumId = null){
+export function setMenuActive(albumId = null, all = false){
+    const activeDropdowns = [];
     document.querySelectorAll("[data-album-menu-button]").forEach(button => {
         const buttonKey = normalizeAlbumId(button.dataset.albumKey);
         const featured = button.dataset.albumView === "featured";
-        const active = albumId ? buttonKey === normalizeAlbumId(albumId) : featured;
+        const active = albumId ? buttonKey === normalizeAlbumId(albumId) : all ? button.dataset.albumView === "all" : featured;
         button.classList.toggle("is-active", active);
         button.setAttribute("aria-current", active ? "page" : "false");
+        if(active && albumId && button.closest("details")) activeDropdowns.push(button.closest("details"));
     });
+    if(activeDropdowns.length && !activeDropdowns.some(dropdown => dropdown.open)) activeDropdowns[0].open = true;
 }
 
 export function closeMenuDropdowns(except = null){
@@ -16,7 +19,7 @@ export function closeMenuDropdowns(except = null){
     });
 }
 
-export function buildMenu(menu, {navigateToFeatured, navigateToAlbum}){
+export function buildMenu(menu, {navigateToFeatured, navigateToAlbum, navigateToAll, labels = {}}){
     const host = document.querySelector("[data-albums-menu]");
     if(!host) throw new Error("Albums menu host was not found.");
 
@@ -37,6 +40,16 @@ export function buildMenu(menu, {navigateToFeatured, navigateToAlbum}){
                 navigateToFeatured();
             });
             host.appendChild(button);
+            if(navigateToAll){
+                const all = document.createElement("button");
+                all.type = "button";
+                all.className = "albums-menu-button";
+                all.dataset.albumMenuButton = "";
+                all.dataset.albumView = "all";
+                all.textContent = labels.allAlbums || "All albums";
+                all.addEventListener("click", () => {closeMenuDropdowns(); navigateToAll();});
+                host.appendChild(all);
+            }
             continue;
         }
 
@@ -70,8 +83,11 @@ export function buildMenu(menu, {navigateToFeatured, navigateToAlbum}){
             button.dataset.albumMenuButton = "";
             button.dataset.albumKey = key;
             button.textContent = album.name || key;
+            if(key === "NEWALBUMCOMMING"){
+                button.disabled = true;
+                button.textContent += " · " + (labels.comingSoon || "Coming soon");
+            }
             button.addEventListener("click", () => {
-                details.removeAttribute("open");
                 navigateToAlbum(key);
             });
             body.appendChild(button);

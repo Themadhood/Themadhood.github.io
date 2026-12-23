@@ -2,104 +2,112 @@ import {normalizeSongId, buildShareButton, addTextBlock, buildMeta, buildCover} 
 import {buildLyricsDropdown} from "./lyric.js";
 import {buildSoundCloudPlayer} from "./soundcloud.js";
 
-export function buildSong(song, albumId, albumRoot, lightbox){
-    const block = document.createElement("div");
-    block.className = "showcase-block showcase-dropdown";
+export function coverPath(albumRoot, cover){
+    if(!cover) return "";
+    return /^(https?:\/\/|\/)/i.test(cover) ? cover : `${albumRoot}/${cover}`;
+}
 
+export function buildSong(song, albumId, albumRoot, lightbox, {album = {}, config = {}, navigateToAlbum = null} = {}){
+    const block = document.createElement("article");
+    block.className = "library-song";
     const routeSongId = normalizeSongId(song?.id || song?._pathId || "");
     block.id = `${albumId}--${routeSongId}`;
     block.dataset.songId = routeSongId;
     block.dataset.albumId = albumId;
 
-    const header = document.createElement("div");
-    header.className = "showcase-dropdown-header";
-
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "showcase-dropdown-toggle";
+    button.className = "library-song-row";
     button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-controls", `${block.id}--details`);
 
-    const label = document.createElement("span");
-    label.textContent = song.title || "Song";
-    button.appendChild(label);
-
-    const shareButton = buildShareButton({
-        albumId,
-        songId: routeSongId,
-        title: song.title || "Song"
-    });
-
-    const iconButton = document.createElement("button");
-    iconButton.type = "button";
-    iconButton.className = "showcase-dropdown-icon";
-    iconButton.setAttribute("aria-label", `Expand ${song.title || "song"}`);
-    iconButton.textContent = "+";
+    const albumTitle = song.details?.Album || album.title || albumId;
+    const art = document.createElement("span");
+    art.className = "library-song-art";
+    const artPath = coverPath(albumRoot, song.cover || album.cover) || song.image || "";
+    if(artPath){
+        const image = document.createElement("img");
+        image.src = artPath;
+        image.alt = "";
+        image.loading = "lazy";
+        image.addEventListener("error", () => image.hidden = true);
+        art.appendChild(image);
+    }
+    const name = document.createElement("span");
+    name.className = "library-song-name";
+    name.textContent = song.title || config.labels?.song || "Song";
+    const albumCell = document.createElement("span");
+    albumCell.className = "library-song-album";
+    albumCell.textContent = albumTitle;
+    const duration = document.createElement("span");
+    duration.className = "library-song-length";
+    duration.textContent = song.details?.Length || "—";
+    const icon = document.createElement("span");
+    icon.className = "library-song-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = "+";
+    button.append(art, name, albumCell, duration, icon);
 
     const body = document.createElement("div");
-    body.className = "showcase-dropdown-body";
+    body.className = "library-song-details showcase-dropdown-body";
+    body.id = `${block.id}--details`;
     body.hidden = true;
 
-    const inner = document.createElement("div");
-    inner.className = "showcase-item-inner";
-
-    // Song artwork is optional. Without it, the existing layout is unchanged.
-    if(song.cover){
-        inner.appendChild(buildCover(
-            `${albumRoot}/${song.cover}`,
-            song.title || "Song cover",
-            lightbox,
-            song.imageMax || 280
-        ));
+    // Build details and the player only when a listener opens the track.
+    // Removing the player on collapse also stops its playback.
+    function populate(){
+        const inner = document.createElement("div");
+        inner.className = "showcase-item-inner";
+        if(artPath){
+            inner.appendChild(buildCover(artPath, song.title || "Song cover", lightbox, song.imageMax || 200));
+        }
+        const content = document.createElement("div");
+        content.className = "showcase-content";
+        const heading = document.createElement("h3");
+        heading.className = "showcase-title";
+        heading.textContent = song.title || "Song";
+        const actions = document.createElement("div");
+        actions.className = "library-song-actions";
+        if(navigateToAlbum){
+            const albumButton = document.createElement("button");
+            albumButton.type = "button";
+            albumButton.className = "library-text-button";
+            albumButton.textContent = config.labels?.viewAlbum || "View album ↗";
+            albumButton.addEventListener("click", () => navigateToAlbum(albumId, routeSongId));
+            actions.appendChild(albumButton);
+        }
+        actions.appendChild(buildShareButton({albumId, songId: routeSongId, title: song.title || "Song"}));
+        if(config.showExternalLinks && song.href){
+            const link = document.createElement("a");
+            link.className = "library-text-button";
+            link.href = song.href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = config.labels?.openExternal || "Listen on Spotify ↗";
+            actions.appendChild(link);
+        }
+        content.append(heading, actions);
+        addTextBlock(content, "About", song.about);
+        addTextBlock(content, "Description", song.description);
+        const meta = buildMeta({...song.details, Album: albumTitle});
+        if(meta) content.appendChild(meta);
+        const player = buildSoundCloudPlayer(song.soundcloud, song.title);
+        if(player) content.appendChild(player);
+        if(Array.isArray(song.lyrics) && song.lyrics.length) content.appendChild(buildLyricsDropdown(song.lyrics));
+        inner.appendChild(content);
+        body.appendChild(inner);
     }
-
-    const content = document.createElement("div");
-    content.className = "showcase-content";
-
-    const heading = document.createElement("h4");
-    heading.className = "showcase-title";
-
-    if(song.href){
-        const link = document.createElement("a");
-        link.href = song.href;
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = song.title || "";
-        heading.appendChild(link);
-    }else{
-        heading.textContent = song.title || "";
-    }
-
-    content.appendChild(heading);
-    addTextBlock(content, "About", song.about);
-    addTextBlock(content, "Description", song.description);
-
-    const meta = buildMeta(song.details);
-    if(meta) content.appendChild(meta);
-
-    // Only songs with a SoundCloud URL in their JSON display a player.
-    const player = buildSoundCloudPlayer(song.soundcloud, song.title);
-    if(player) content.appendChild(player);
-
-    content.appendChild(buildLyricsDropdown(song.lyrics || []));
-    inner.appendChild(content);
-    body.appendChild(inner);
 
     function toggleSong(forceOpen = null){
-        const currentlyOpen = button.getAttribute("aria-expanded") === "true";
-        const shouldOpen = forceOpen === null ? !currentlyOpen : Boolean(forceOpen);
-
-        button.setAttribute("aria-expanded", String(shouldOpen));
-        body.hidden = !shouldOpen;
-        iconButton.textContent = shouldOpen ? "−" : "+";
-        iconButton.setAttribute("aria-label", `${shouldOpen ? "Collapse" : "Expand"} ${song.title || "song"}`);
+        const open = forceOpen === null ? button.getAttribute("aria-expanded") !== "true" : Boolean(forceOpen);
+        if(open && body.hidden) populate();
+        if(!open) body.replaceChildren();
+        button.setAttribute("aria-expanded", String(open));
+        body.hidden = !open;
+        icon.textContent = open ? "−" : "+";
     }
-
     button.addEventListener("click", () => toggleSong());
-    iconButton.addEventListener("click", () => toggleSong());
-
     block._openSong = () => toggleSong(true);
-
-    header.append(button, shareButton, iconButton);
-    block.append(header, body);
+    block.append(button, body);
     return block;
 }

@@ -1,89 +1,212 @@
 import {loadHeaderFooter, HF_main} from "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.js";
-import {loadJson, buildAlbumIndex, getRoute, updateRoute, normalizeAlbumId, createLightbox} from "./helpers.js";
-import {buildMenu} from "./menu.js";
-import {renderFeatured} from "./featured.js";
-import {renderAlbum} from "./album.js";
-
-// URL behavior intentionally stays compatible with the current page:
-//   ?album=ALBUM_ID
-//   ?album=ALBUM_ID&song=SONG_ID
-// Invalid albums fall back to Featured without breaking the page.
-// Invalid songs still load the requested valid album.
+import {loadBranch} from "/GlobalAssets/JS/OpenJsons.js";
+import {loadJson, buildAlbumIndex, getRoute, updateRoute, normalizeAlbumId, normalizeSongId, createLightbox, getContentHost, setStatus} from "./helpers.js";
+import {buildMenu, setMenuActive} from "./menu.js";
+import {loadFeatured} from "./featured.js";
+import {loadSingleAlbum} from "./album.js";
+import {renderHero} from "./albumDetail.js";
+import {buildSongList, buildAlbumGrid, matchesQuery, setCount} from "./library.js";
 
 const CONFIG_URL = new URL("../json/Config.json", import.meta.url);
 
-let CONFIG = null;
-let MENU = null;
-let ALBUM_INDEX = new Map();
-let LIGHTBOX = null;
+let CONFIG, MENU, ALBUM_INDEX, LIGHTBOX, BRAND, featuredData;
+let albumCache = new Map();
+let collectionPromise = null;
+let headersPromise = null;
+let featuredPromise = null;
+let activeRoute = {albumId:"", songId:"", all:false};
 let renderToken = 0;
+let searchTimer;
 
-function nextRenderToken(){
-    renderToken += 1;
-    return renderToken;
-}
+const get = selector => document.querySelector(selector);
+const isEmbedded = () => new URLSearchParams(window.location.search).get("embed") === "1";
+const isReleased = id => id && id !== "NEWALBUMCOMMING";
 
-function isRenderCurrent(token){
-    return token === renderToken;
-}
-
-function isEmbedded(){
-    return new URLSearchParams(window.location.search).get("embed") === "1";
-}
-
-async function showFeatured(){
-    await renderFeatured({
-        config: CONFIG,
-        albumIndex: ALBUM_INDEX,
-        lightbox: LIGHTBOX,
-        navigateToAlbum,
-        nextRenderToken,
-        isRenderCurrent
-    });
-}
-
-async function showAlbum(albumId, songId = null){
-    await renderAlbum(albumId, songId, {
-        albumIndex: ALBUM_INDEX,
-        config: CONFIG,
-        lightbox: LIGHTBOX,
-        nextRenderToken,
-        isRenderCurrent
-    });
-}
-
-async function routeFromUrl(){
-    const {albumId, songId} = getRoute();
-
-    if(albumId && ALBUM_INDEX.has(albumId)){
-        await showAlbum(albumId, songId);
-        return;
+function applyTheme(){
+    const host = get("[data-albums-page]");
+    for(const [group, values] of [["content", CONFIG.contentTheme], ["hero", CONFIG.hero?.colors]]){
+        for(const [key, value] of Object.entries(values || {})){
+            if(typeof value !== "string") continue;
+            const cssKey = key.replace(/[A-Z]/g, char => "-" + char.toLowerCase());
+            host.style.setProperty(`--albums-${group}-${cssKey}`, value);
+        }
     }
-
-    await showFeatured();
 }
 
+async function loadHeaders(){
+    if(!headersPromise){
+        headersPromise = Promise.allSettled([...ALBUM_INDEX.keys()].filter(isReleased).map(loadAlbumHeader))
+            .then(results => {
+                const albums = results.filter(result => result.status === "fulfilled").map(result => result.value);
+                const incomplete = albums.length !== results.length;
+                if(incomplete) headersPromise = null;
+                return {albums, incomplete};
+            });
+    }
+    return headersPromise;
+}
+
+function loadAlbumHeader(albumId){
+    const albumRoot = `${CONFIG.albumsRoot}/${albumId}`;
+    return loadJson(`${albumRoot}/Album.json`).then(album => ({album, albumId, albumRoot, category: ALBUM_INDEX.get(albumId)?.category}));
+}
+
+function cachedAlbum(albumId){
+    if(!albumCache.has(albumId)){
+        const promise = loadSingleAlbum(albumId, {albumIndex:ALBUM_INDEX, config:CONFIG})
+            .then(data => {if(data.incomplete) albumCache.delete(albumId); return data;})
+            .catch(error => { albumCache.delete(albumId); throw error; });
+        albumCache.set(albumId, promise);
+    }
+    return albumCache.get(albumId);
+}
+
+// Search uses the existing menu, album manifests and track files, not a second
+// hand-maintained catalog. Only load the full catalog on the first search/browse.
+function loadCollection(){
+    if(!collectionPromise){
+        collectionPromise = (async () => {
+            const ids = [...ALBUM_INDEX.keys()].filter(isReleased);
+            const albums = [];
+            let incomplete = false;
+            for(let i = 0; i < ids.length; i += 4){
+                const results = await Promise.allSettled(ids.slice(i, i+4).map(cachedAlbum));
+                for(const result of results){
+                    if(result.status === "fulfilled"){
+                        albums.push(result.value);
+                        incomplete ||= result.value.incomplete;
+                    }else{
+                        incomplete = true;
+                        console.warn("Album omitted from search:", result.reason);
+                    }
+                }
+            }
+            return {albums, incomplete};
+        })();
+        // A failed load is retried on the next search.
+        collectionPromise.then(result => { if(result.incomplete) collectionPromise = null; }, () => {collectionPromise = null;});
+    }
+    return collectionPromise;
+}
+
+function featuredSongs(){
+    if(!featuredPromise){
+        featuredPromise = loadFeatured({config:CONFIG, albumIndex:ALBUM_INDEX}).catch(error => {featuredPromise = null; throw error;});
+    }
+    return featuredPromise;
+}
+
+function entries(data){
+    return data.songs.map(song => ({albumId:data.albumId, albumRoot:data.albumRoot, album:data.album, song}));
+}
+function rowOptions(canNavigate = true){
+    return {config:CONFIG, lightbox:LIGHTBOX, navigateToAlbum:canNavigate ? navigateToAlbum : null};
+}
+function displayHero(albumData = null){
+    renderHero({config:CONFIG, albumData, featuredData, brand:BRAND, lightbox:LIGHTBOX,
+        navigateToFeatured, navigateToAll, navigateToAlbum});
+}
+function scrollCatalog(){
+    get("[data-albums-catalog]").scrollIntoView({behavior:"smooth", block:"start"});
+}
+function empty(message){
+    const p = document.createElement("p");
+    p.className = "library-empty";
+    p.textContent = message;
+    getContentHost().appendChild(p);
+}
+
+async function renderView({scroll = false} = {}){
+    const token = ++renderToken;
+    const host = getContentHost();
+    const query = get("[data-albums-search]").value.trim();
+    const {albumId, songId, all} = activeRoute;
+    host.replaceChildren();
+    setCount("");
+    setMenuActive(albumId || null, all);
+    setStatus(CONFIG.labels.loading);
+    try{
+        let selected = null;
+        if(isReleased(albumId) && ALBUM_INDEX.has(albumId)){
+            selected = await cachedAlbum(albumId);
+        }
+        if(token !== renderToken) return;
+        displayHero(selected);
+
+        if(query){
+            const collection = await loadCollection();
+            if(token !== renderToken) return;
+            const albumResults = collection.albums.filter(data => matchesQuery(query, data.album.title, data.albumId, ALBUM_INDEX.get(data.albumId)?.categories, data.album.about, data.album.body));
+            const trackResults = collection.albums.flatMap(data => entries(data).filter(entry => matchesQuery(query, entry.song.title, entry.song.about, entry.song.description, data.album.title, ALBUM_INDEX.get(data.albumId)?.categories)));
+            if(albumResults.length) host.appendChild(buildAlbumGrid(CONFIG.labels.matchingAlbums, albumResults, navigateToAlbum));
+            if(trackResults.length) host.appendChild(buildSongList(CONFIG.labels.searchResults, trackResults, rowOptions()));
+            if(!albumResults.length && !trackResults.length) empty(CONFIG.labels.noMatches);
+            setCount(`${trackResults.length} ${trackResults.length === 1 ? "song" : "songs"} · ${albumResults.length} ${albumResults.length === 1 ? "album" : "albums"}`);
+            setStatus(collection.incomplete ? CONFIG.labels.searchLoadError : "", collection.incomplete);
+        }else if(selected){
+            host.appendChild(buildSongList(CONFIG.labels.trackList, entries(selected), rowOptions(false)));
+            setCount(`${selected.songs.length} songs`);
+            setStatus(selected.incomplete ? CONFIG.labels.searchLoadError : "", selected.incomplete);
+            if(songId){
+                const target = selected.songs.find(song => [normalizeSongId(song.id), normalizeSongId(song._pathId)].includes(songId));
+                if(target){
+                    const row = document.getElementById(`${selected.albumId}--${normalizeSongId(target.id || target._pathId)}`);
+                    row?._openSong?.();
+                    window.requestAnimationFrame(() => { if(token === renderToken) row?.scrollIntoView({behavior:"smooth", block:"center"}); });
+                }
+            }
+            // Album navigation should reveal the newly selected hero, not skip past it.
+            if(scroll && !songId) get("[data-albums-hero]").scrollIntoView({behavior:"smooth", block:"start"});
+        }else if(all){
+            const collection = await loadHeaders();
+            if(token !== renderToken) return;
+            host.appendChild(buildAlbumGrid(CONFIG.labels.allAlbums, collection.albums, navigateToAlbum));
+            setCount(`${collection.albums.length} albums`);
+            setStatus(collection.incomplete ? CONFIG.labels.searchLoadError : "", collection.incomplete);
+            if(scroll) scrollCatalog();
+        }else{
+            const songs = await featuredSongs();
+            if(token !== renderToken) return;
+            if(songs.length) host.appendChild(buildSongList(CONFIG.labels.featuredCollection, songs, rowOptions()));
+            else empty(CONFIG.labels.emptyFeatured);
+            setCount(`${songs.length} songs`);
+            setStatus("");
+            if(scroll) scrollCatalog();
+        }
+    }catch(error){
+        if(token !== renderToken) return;
+        console.error(error);
+        setStatus(albumId ? CONFIG.labels.albumLoadError : CONFIG.labels.featuredLoadError, true);
+    }
+}
+
+function routeFromUrl(scroll = false){
+    clearTimeout(searchTimer);
+    const route = getRoute();
+    const valid = isReleased(route.albumId) && ALBUM_INDEX.has(route.albumId);
+    activeRoute = {albumId:valid ? route.albumId : "", songId:valid ? route.songId : "", all:!valid && new URLSearchParams(window.location.search).get("view") === "albums"};
+    get("[data-albums-search]").value = "";
+    return renderView({scroll});
+}
 function navigateToFeatured(){
-    updateRoute({push: true});
-    showFeatured();
+    updateRoute({push:true, view:null});
+    return routeFromUrl(true);
 }
-
+function navigateToAll(){
+    updateRoute({push:true, view:"albums"});
+    return routeFromUrl(true);
+}
 function navigateToAlbum(albumId, songId = null){
-    const normalizedAlbumId = normalizeAlbumId(albumId);
-
-    if(!ALBUM_INDEX.has(normalizedAlbumId)){
-        showFeatured();
-        return;
-    }
-
-    updateRoute({albumId: normalizedAlbumId, songId, push: true});
-    showAlbum(normalizedAlbumId, songId);
+    if(!ALBUM_INDEX.has(normalizeAlbumId(albumId)) || !isReleased(normalizeAlbumId(albumId))) return;
+    updateRoute({albumId, songId, push:true, view:null});
+    return routeFromUrl(true);
 }
 
 async function main(){
     CONFIG = await loadJson(CONFIG_URL);
     MENU = await loadJson(CONFIG.menuJson);
     ALBUM_INDEX = buildAlbumIndex(MENU);
+    applyTheme();
 
     const url = new URL(window.location.href);
     if(!url.searchParams.has("branch")){
@@ -93,20 +216,32 @@ async function main(){
 
     if(isEmbedded()){
         document.body.classList.add("albums-embedded");
+        const settings = await loadBranch("music", "Settings");
+        BRAND = settings.brand;
         window.SiteErrors.Ready(null, true);
     }else{
         await loadHeaderFooter();
-        await HF_main();
+        const response = await HF_main();
+        BRAND = response.settings.brand;
     }
 
-    buildMenu(MENU, {navigateToFeatured, navigateToAlbum});
+    buildMenu(MENU, {navigateToFeatured, navigateToAlbum, navigateToAll, labels:CONFIG.labels});
     LIGHTBOX = createLightbox();
-
-    window.addEventListener("popstate", () => {
-        routeFromUrl();
+    const featuredId = normalizeAlbumId(CONFIG.hero?.featuredAlbum);
+    if(ALBUM_INDEX.has(featuredId) && isReleased(featuredId)){
+        try{ featuredData = await loadAlbumHeader(featuredId); }
+        catch(error){ console.warn("Featured cover could not be loaded.", error); }
+    }
+    const search = get("[data-albums-search]");
+    search.placeholder = CONFIG.labels.searchPlaceholder;
+    search.setAttribute("aria-label", CONFIG.labels.searchPlaceholder);
+    search.addEventListener("input", () => {
+        clearTimeout(searchTimer);
+        // Invalidate earlier async renders as soon as text changes.
+        renderToken++;
+        searchTimer = setTimeout(() => renderView(), 180);
     });
-
+    window.addEventListener("popstate", () => routeFromUrl());
     await routeFromUrl();
 }
-
 main().catch(error => window.SiteErrors.Handle(error));

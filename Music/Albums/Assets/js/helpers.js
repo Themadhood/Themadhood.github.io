@@ -33,12 +33,18 @@ export function buildAlbumIndex(menu){
 
         for(const album of albums){
             const key = normalizeAlbumId(album?.key);
-            if(!key || index.has(key)) continue;
-
+            if(!key) continue;
+            const category = String(item?.name || "").trim();
+            if(index.has(key)){
+                const existing = index.get(key);
+                if(!existing.categories.includes(category)) existing.categories.push(category);
+                continue;
+            }
             index.set(key, {
                 key,
                 name: String(album?.name || key).trim(),
-                category: String(item?.name || "").trim()
+                category,
+                categories: [category]
             });
         }
     }
@@ -54,11 +60,13 @@ export function getRoute(){
     };
 }
 
-export function updateRoute({albumId = null, songId = null, push = true} = {}){
+export function updateRoute({albumId = null, songId = null, push = true, view = null} = {}){
     const url = new URL(window.location.href);
     url.hash = "";
     url.searchParams.delete("album");
     url.searchParams.delete("song");
+    url.searchParams.delete("view");
+    if(view) url.searchParams.set("view", view);
 
     if(albumId){
         url.searchParams.set("album", normalizeAlbumId(albumId));

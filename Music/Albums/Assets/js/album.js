@@ -1,6 +1,4 @@
-import {loadJson, normalizeAlbumId, normalizeSongId, songPathId, getContentHost, setStatus} from "./helpers.js";
-import {setMenuActive} from "./menu.js";
-import {buildAlbumSection} from "./albumDetail.js";
+import {loadJson, normalizeAlbumId, normalizeSongId, songPathId} from "./helpers.js";
 
 export async function loadSingleAlbum(albumId, {albumIndex, config}){
     const normalizedAlbumId = normalizeAlbumId(albumId);
@@ -31,7 +29,7 @@ export async function loadSingleAlbum(albumId, {albumIndex, config}){
 
     songs.sort((a, b) => Number(a?.details?.Track ?? 9999) - Number(b?.details?.Track ?? 9999));
 
-    return {albumId: normalizedAlbumId, albumRoot, album, songs};
+    return {albumId: normalizedAlbumId, albumRoot, album, songs, category: albumIndex.get(normalizedAlbumId)?.category, incomplete: songs.length !== songPaths.length};
 }
 
 export function findListedSongPath(album, requestedSongId){
@@ -42,44 +40,3 @@ export function findListedSongPath(album, requestedSongId){
     return paths.find(path => songPathId(path) === requested) || null;
 }
 
-export async function renderAlbum(albumId, requestedSongId, {albumIndex, config, lightbox, nextRenderToken, isRenderCurrent}){
-    const normalizedAlbumId = normalizeAlbumId(albumId);
-    const normalizedSongId = normalizeSongId(requestedSongId);
-    const token = nextRenderToken();
-    const host = getContentHost();
-
-    host.innerHTML = "";
-    setMenuActive(normalizedAlbumId);
-    setStatus(config?.labels?.loading || "Loading...");
-
-    try{
-        const albumData = await loadSingleAlbum(normalizedAlbumId, {albumIndex, config});
-        if(!isRenderCurrent(token)) return;
-
-        setStatus("");
-        const section = buildAlbumSection(albumData.albumId, albumData.albumRoot, albumData.album, albumData.songs, lightbox, config);
-        host.appendChild(section);
-
-        if(normalizedSongId){
-            const target = albumData.songs
-                .map(song => ({song, id: normalizeSongId(song?.id || song?._pathId || "")}))
-                .find(entry => entry.id === normalizedSongId);
-
-            if(target){
-                const songElement = document.getElementById(`${normalizedAlbumId}--${target.id}`);
-                songElement?._openSong?.();
-                window.requestAnimationFrame(() => {
-                    songElement?.scrollIntoView({behavior: "smooth", block: "center"});
-                });
-            }
-        }else{
-            window.requestAnimationFrame(() => {
-                section.scrollIntoView({behavior: "smooth", block: "start"});
-            });
-        }
-    }catch(error){
-        if(!isRenderCurrent(token)) return;
-        console.error(error);
-        setStatus(config?.labels?.albumLoadError || "Album failed to load.", true);
-    }
-}

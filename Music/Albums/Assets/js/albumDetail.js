@@ -1,61 +1,87 @@
-import {buildCover, buildShareButton, addTextBlock, buildMeta} from "./helpers.js";
-import {buildSong} from "./song.js";
+import {buildShareButton, buildMeta, addTextBlock} from "./helpers.js";
+import {coverPath} from "./song.js";
 
-export function buildAlbumSection(albumId, albumRoot, album, songs, lightbox, config){
-    const grid = document.createElement("div");
-    grid.className = "grid album-view";
-    grid.id = `album-${albumId}`;
-    grid.dataset.albumId = albumId;
+function get(selector){
+    return document.querySelector(selector);
+}
 
-    const card = document.createElement("div");
-    card.className = "card showcase-section";
-
-    const inner = document.createElement("div");
-    inner.className = "showcase-item-inner";
-
-    if(album.cover){
-        inner.appendChild(buildCover(`${albumRoot}/${album.cover}`, album.title || "Album cover", lightbox, album.imageMax || config?.imageSizes?.album));
-    }
-
-    const content = document.createElement("div");
-    content.className = "showcase-content";
-
-    const heading = document.createElement("h2");
-    heading.className = "showcase-title";
-
-    if(album.href){
-        const link = document.createElement("a");
-        link.href = album.href;
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = album.title || "";
-        heading.appendChild(link);
+export function renderHero({config, albumData, featuredData, brand, lightbox, navigateToFeatured, navigateToAll, navigateToAlbum}){
+    const hero = get("[data-albums-hero]");
+    const options = config.hero || {};
+    hero.hidden = options.enabled === false;
+    const selected = Boolean(albumData);
+    const data = albumData || featuredData;
+    const {album, albumId, albumRoot, category} = data || {};
+    hero.classList.toggle("is-album-selected", selected);
+    get("[data-hero-eyebrow]").textContent = selected ? (category || config.labels.album) : options.eyebrow || "";
+    get("[data-hero-title]").textContent = selected ? (album.title || albumId) : options.headline || "";
+    const description = get("[data-hero-description]");
+    description.replaceChildren();
+    if(selected){
+        const about = album.about;
+        const body = Array.isArray(album.body) ? album.body : album.body ? [album.body] : [];
+        addTextBlock(description, "", about || body[0]);
+        const extra = about ? body : body.slice(1);
+        if(extra.length){
+            const more = document.createElement("details");
+            const summary = document.createElement("summary");
+            summary.textContent = config.labels.albumInfo || "More about this album";
+            more.appendChild(summary);
+            addTextBlock(more, "", extra);
+            description.appendChild(more);
+        }
     }else{
-        heading.textContent = album.title || "";
+        addTextBlock(description, "", options.body);
     }
 
-    const titleRow = document.createElement("div");
-    titleRow.className = "showcase-title-row";
-    titleRow.append(heading, buildShareButton({albumId, title: album.title || "Album"}));
-
-    content.appendChild(titleRow);
-    addTextBlock(content, "About", album.about);
-    addTextBlock(content, "Body", album.body);
-
-    const meta = buildMeta(album.details);
-    if(meta) content.appendChild(meta);
-
-    inner.appendChild(content);
-    card.appendChild(inner);
-
-    const items = document.createElement("div");
-    items.className = "showcase-items";
-
-    for(const song of songs){
-        items.appendChild(buildSong(song, albumId, albumRoot, lightbox));
+    const meta = get("[data-hero-meta]");
+    meta.replaceChildren();
+    if(selected){
+        const details = buildMeta(album.details);
+        if(details) meta.appendChild(details);
     }
 
-    card.appendChild(items);
-    grid.appendChild(card);
-    return grid;
+    const actions = get("[data-hero-actions]");
+    actions.replaceChildren();
+    const primary = document.createElement("button");
+    primary.type = "button";
+    primary.className = "albums-btn primary";
+    primary.textContent = selected ? options.backLabel || "Back to collection" : options.browseLabel || "Browse albums";
+    primary.addEventListener("click", selected ? navigateToFeatured : navigateToAll);
+    actions.appendChild(primary);
+    if(selected){
+        actions.appendChild(buildShareButton({albumId, title:album.title || albumId}));
+        if(config.showExternalLinks && album.href){
+            const link = document.createElement("a");
+            link.className = "albums-btn";
+            link.href = album.href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = config.labels.openExternal;
+            actions.appendChild(link);
+        }
+    }else if(options.artistHref && options.artistLabel){
+        const link = document.createElement("a");
+        link.className = "albums-btn";
+        link.href = options.artistHref;
+        link.textContent = options.artistLabel;
+        actions.appendChild(link);
+    }
+
+    const art = get("[data-hero-cover]");
+    const sleeve = get("[data-hero-sleeve]");
+    const cover = album?.cover ? coverPath(albumRoot, album.cover) : brand?.logo || "";
+    art.alt = album?.title ? `${album.title} album cover` : "";
+    if(cover) art.src = cover;
+    else art.removeAttribute("src");
+    get("[data-hero-record]").hidden = !cover;
+    sleeve.onclick = () => {
+        if(!selected && albumId){navigateToAlbum(albumId); return;}
+        if(cover) lightbox?.open([{src:cover, alt:art.alt}], 0, album?.title || "");
+    };
+    sleeve.setAttribute("aria-label", !selected && albumId ? `View ${album.title || albumId}` : art.alt || "View cover");
+    const disc = get("[data-disc-label]");
+    if(brand?.logo) disc.src = brand.logo;
+    disc.hidden = !brand?.logo;
+    get("[data-hero-caption]").textContent = album?.title ? (selected ? album.title : `${album.title} · ${options.featuredCaption || "featured album"}`) : "";
 }

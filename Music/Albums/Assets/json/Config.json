@@ -1,18 +1,69 @@
 {
-  "albumsRoot": "/Music/Albums/Albums",
-  "menuJson": "/Music/Albums/Assets/json/AlbumsMenu.json",
-  "featuredJson": "/Music/Albums/Assets/json/Featured.json",
-  "defaultView": "featured",
-  "imageSizes": {
-    "album": 320,
-    "featured": 180
-  },
-  "labels": {
-    "featured": "Featured",
-    "featuredCollection": "Featured Collection",
-    "loading": "Loading...",
-    "albumLoadError": "Album failed to load.",
-    "featuredLoadError": "Featured collection could not be loaded.",
-    "emptyFeatured": "No featured songs are currently available."
-  }
+    "albumsRoot": "/Music/Albums/Albums",
+    "menuJson": "/Music/Albums/Assets/json/AlbumsMenu.json",
+    "featuredJson": "/Music/Albums/Assets/json/Featured.json",
+    "defaultView": "featured",
+    "imageSizes": {
+        "album": 320,
+        "featured": 180
+    },
+    "labels": {
+        "featured": "Featured",
+        "featuredCollection": "Featured Collection",
+        "loading": "Loading...",
+        "albumLoadError": "Album failed to load.",
+        "featuredLoadError": "Featured collection could not be loaded.",
+        "emptyFeatured": "No featured songs are currently available.",
+        "allAlbums": "All albums",
+        "searchPlaceholder": "Search songs, albums or categories…",
+        "searchResults": "Song results",
+        "matchingAlbums": "Matching albums",
+        "trackList": "Track list",
+        "song": "Song",
+        "album": "Album",
+        "length": "Length",
+        "noMatches": "No matching songs or albums.",
+        "searchLoadError": "Some music could not be loaded. Results may be incomplete.",
+        "comingSoon": "Coming soon",
+        "viewAlbum": "View album ↗",
+        "openExternal": "Listen on Spotify ↗",
+        "albumInfo": "More about this album"
+    },
+    "hero": {
+        "enabled": true,
+        "featuredAlbum": "IEIIZS",
+        "eyebrow": "Explore the record collection",
+        "headline": "Find your\nnext song.",
+        "body": [
+            "From original compositions to themed albums, explore the music of Themadhood Pequot."
+        ],
+        "featuredCaption": "featured album",
+        "browseLabel": "Browse albums ↗",
+        "backLabel": "Back to collection",
+        "artistLabel": "Meet the artist",
+        "artistHref": "/Music/Story",
+        "colors": {
+            "background": "#0c0b0e",
+            "gradient": "radial-gradient(ellipse at 76% 40%, #3c163a 0%, #21121f 32%, #0c0b0e 75%)",
+            "headline": "#f5f2f7",
+            "body": "#b8b6c3",
+            "eyebrow": "#c3a0ee",
+            "primaryButtonBackground": "#a709a6",
+            "primaryButtonText": "#ffffff",
+            "primaryButtonBorder": "#c125bd",
+            "secondaryButtonBackground": "#1c1822",
+            "secondaryButtonText": "#f5eefb",
+            "secondaryButtonBorder": "#514457"
+        }
+    },
+    "contentTheme": {
+        "background": "#0c0b0e",
+        "headline": "#f5f2f7",
+        "body": "#b8b6c3",
+        "accent": "#c3a0ee",
+        "border": "#39313d",
+        "cardBackground": "#18151c",
+        "cardHover": "#27202d"
+    },
+    "showExternalLinks": false
 }
