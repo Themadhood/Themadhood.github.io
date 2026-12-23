@@ -292,7 +292,7 @@ a{color:inherit}
   margin:0;
   color:var(--home-content-body);
   line-height:1.7;
-  font-size:.94rem;
+  font-size:1.2rem;
 }
 .music-info-intro p{margin-top:12px}
 .music-info-content p+p{margin-top:16px}
