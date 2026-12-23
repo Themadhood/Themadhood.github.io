@@ -75,11 +75,11 @@
             ]
         },
         {
-            "title": "Social Links",
+            "title": "Resources",
             "links": [
                 {
                     "label": "More From Themadhood",
-                    "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=pequot"
+                    "href": "/Pequot/Links"
                 }
             ]
         }

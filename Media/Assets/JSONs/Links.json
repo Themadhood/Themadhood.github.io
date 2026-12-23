@@ -1,7 +1,7 @@
 {
 	"sections": [
 		{
-		"title": "Social Links",
+		"title": "Resources",
 		"links": [
 			{
 			"label": "More From Themadhood",
@@ -40,21 +40,24 @@
 			"branch": "music",
 			"sections": [
 				"Listen",
-				"Social Links"
+				"Social Links",
+				"Resources"
 			]
 		},
 		{
 			"branch": "photos",
 			"sections": [
 				"View",
-				"Social Links"
+				"Social Links",
+				"Resources"
 			]
 		},
 		{
 			"branch": "videos",
 			"sections": [
 				"Watch",
-				"Social Links"
+				"Social Links",
+				"Resources"
 			]
 		}
 		]
