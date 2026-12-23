@@ -87,14 +87,16 @@ export async function renderCardVCard(branch, settings){
     const contact = GetContact(settings, branch);
     const qrData = BuildVCard(contact);
     const accent = settings?.brand?.colors?.accent || "#ffffff";
-    // Use a white, opaque field so embedded contact QR codes remain scannable.
+    const configuredBackground = settings?.brand?.colors?.qrBackground;
+    const background = typeof configuredBackground === "string" && /^#[0-9a-f]{3}(?:[0-9a-f]{3})?$/i.test(configuredBackground) ? configuredBackground : "#ffffff";
+    // Match the website QR background and accent settings.
     wrap.style.setProperty("--qr-accent", /^#[0-9a-f]{3}(?:[0-9a-f]{3})?$/i.test(accent) ? accent : "#ffffff");
-    wrap.style.setProperty("--qr-background", "#ffffff");
+    wrap.style.setProperty("--qr-background", background);
 
     try{
         const module = await import("/GlobalAssets/JS/vendor/qrcode.min.js");
         const qr = module.default || module;
-        const svg = qr.generateSVG(qrData,{ecclevel:"M",margin:4,color:"#000000",background:"#ffffff"});
+        const svg = qr.generateSVG(qrData,{ecclevel:"M",margin:4,color:"#000000",background});
         svg.setAttribute("role","img");
         svg.setAttribute("aria-label", "QR code for saving " + contact.name + " as a contact");
         svg.setAttribute("width","220");
