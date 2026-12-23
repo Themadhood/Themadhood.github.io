@@ -26,9 +26,18 @@
       </div>
     </section>
 
-    <div class="container music-home-sections">
-      <div id="classic-sections" data-dynamic-sections></div>
-      <section class="card contact-section" id="contact" hidden></section>
+    <div class="music-home-body" data-home-content>
+      <section class="music-collection music-home-shell" data-collection hidden>
+        <section class="music-collection-column" id="collection-albums" data-album-column hidden>
+          <h2 data-album-heading></h2>
+          <div class="music-album-list" data-album-list></div>
+        </section>
+        <section class="music-collection-column" id="featured-songs" data-song-column hidden>
+          <h2 data-song-heading></h2>
+          <div class="music-song-list" data-song-list></div>
+        </section>
+      </section>
+      <div data-dynamic-sections></div>
     </div>
   </main>
 
@@ -38,3 +47,4 @@
   <script type="module" src="/Music/Assets/HomePage/Home.js" onerror="window.SiteErrors.Fatal('MODULE_LOAD_FAILED')"></script>
 </body>
 </html>
+

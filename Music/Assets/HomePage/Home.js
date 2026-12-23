@@ -1,5 +1,10 @@
 import {loadHeaderFooter, HF_main, setText} from "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.js";
 
+import {
+  loadJson, buildAlbumIndex, normalizeAlbumId, normalizeSongId, songPathId
+} from "/Music/Albums/Assets/js/helpers.js";
+
+const ALBUM_CONFIG_URL = new URL("../../Albums/Assets/json/Config.json", import.meta.url);
 const HOME_CONFIG_URL = new URL("./Home.json", import.meta.url);
 
 async function LoadHome(){
@@ -108,165 +113,247 @@ function RenderHero(page,settings){
   host.hidden = false;
 }
 // -----------------------------------------------------------------------------
-// Dynamic sections — keep JSON compatibility with Classic presentation.
-// Sections appear in JSON order; hero, contact, and services are handled elsewhere.
+// Collection — reuse the Albums page's data and routes; Home.json selects
+// the entries, their order, and any desired display overrides.
 // -----------------------------------------------------------------------------
+function ApplyContentTheme(page){
+  const host = document.querySelector("[data-home-content]");
+  const properties = {
+    background: "--home-content-bg",
+    headline: "--home-content-headline",
+    body: "--home-content-body",
+    accent: "--home-content-accent",
+    border: "--home-content-border",
+    cardBackground: "--home-content-card",
+    cardBorder: "--home-content-card-border",
+    cardHover: "--home-content-card-hover"
+  };
+  for(const [key, variable] of Object.entries(properties)){
+    const color = page.contentTheme?.[key];
+    if(typeof color === "string" && CSS.supports("color", color)){
+      host.style.setProperty(variable, color);
+    }
+  }
+}
 
-/** Turn a JSON section key into an anchor-friendly ID. */
-function SectionID(key, index) {
-  return String(key)
-    .toLowerCase()
-    .replace(/[^a-z0-9_-]+/g, "-")
+function AlbumDetailHref(albumId, songId){
+  const query = new URLSearchParams({album: albumId});
+  if(songId) query.set("song", songId);
+  return "/Music/Albums/?" + query.toString();
+}
+
+function Nonempty(value){
+  return typeof value === "string" && Boolean(value.trim());
+}
+
+function CreateCollectionRow(entry, kind, fallbackImage){
+  const row = document.createElement("a");
+  row.className = "music-" + kind + "-row";
+  row.href = AlbumDetailHref(entry.albumId, entry.songId);
+  const image = document.createElement("img");
+  image.alt = "";
+  image.loading = "lazy";
+  image.decoding = "async";
+  image.className = "music-collection-cover";
+  const sources = [...new Set([entry.cover, fallbackImage].filter(Nonempty))];
+  if(sources.length){
+    let index = 0;
+    image.addEventListener("error", () => {
+      index += 1;
+      if(index < sources.length) image.src = sources[index];
+      else image.hidden = true;
+    });
+    image.src = sources[index];
+    row.appendChild(image);
+  }
+  // Preserve the image column even if the image is unavailable.
+  else{
+    const placeholder = document.createElement("span");
+    placeholder.className = "music-collection-cover";
+    placeholder.setAttribute("aria-hidden", "true");
+    row.appendChild(placeholder);
+  }
+
+  const copy = document.createElement("div");
+  copy.className = "music-collection-copy";
+  AddText(copy, "h3", entry.title);
+  if(Nonempty(entry.subtitle)) AddText(copy, "p", entry.subtitle);
+  row.appendChild(copy);
+
+  const arrow = AddText(row, "span", "↗", "music-collection-arrow");
+  arrow.setAttribute("aria-hidden", "true");
+  return row;
+}
+
+async function RenderCollection(page, settings){
+  const host = document.querySelector("[data-collection]");
+  const config = page.collection;
+  if(!config || config.enabled === false) return;
+
+  const albumSelections = config.albums?.enabled === false || !Array.isArray(config.albums?.items)
+    ? [] : config.albums.items;
+  const songSelections = config.songs?.enabled === false || !Array.isArray(config.songs?.items)
+    ? [] : config.songs.items;
+  if(!albumSelections.length && !songSelections.length) return;
+
+  try{
+    const catalog = await loadJson(ALBUM_CONFIG_URL);
+    const menu = await loadJson(new URL(catalog.menuJson, ALBUM_CONFIG_URL));
+    const albumIndex = buildAlbumIndex(menu);
+    const albumBase = new URL(String(catalog.albumsRoot).replace(/\/+$/, "") + "/", ALBUM_CONFIG_URL);
+    const albumCache = new Map();
+
+    function GetAlbum(albumId){
+      if(!albumIndex.has(albumId)) throw new Error("Unknown album: " + albumId);
+      if(!albumCache.has(albumId)){
+        const root = new URL(albumId.split("/").map(encodeURIComponent).join("/") + "/", albumBase);
+        albumCache.set(albumId, loadJson(new URL("Album.json", root)).then(album => ({album, root})));
+      }
+      return albumCache.get(albumId);
+    }
+
+    const localImage = (value, root) => Nonempty(value) ? new URL(value, root).href : "";
+    const fallbackImage = settings.brand?.logo || "";
+    const AlbumSubtitle = (album, albumId) => {
+      const category = albumIndex.get(albumId)?.category;
+      return category && category !== "Other" ? category : (album.details?.Type || "");
+    };
+
+    async function LoadAlbumSelection(selection){
+      const entry = typeof selection === "string" ? {album:selection} : selection;
+      const albumId = normalizeAlbumId(entry?.album);
+      try{
+        const {album, root} = await GetAlbum(albumId);
+        return {
+          albumId,
+          title: entry.title ?? album.title ?? albumIndex.get(albumId).name,
+          subtitle: entry.subtitle ?? AlbumSubtitle(album, albumId),
+          cover: entry.image ? localImage(entry.image, HOME_CONFIG_URL) : localImage(album.cover, root)
+        };
+      }catch(error){
+        console.warn("Homepage album selection could not be loaded:", albumId, error);
+        return null;
+      }
+    }
+
+    async function LoadSongSelection(entry){
+      const albumId = normalizeAlbumId(entry?.album);
+      const requested = normalizeSongId(entry?.song).replace(/\.json$/i,"");
+      try{
+        const {album, root} = await GetAlbum(albumId);
+        const paths = Array.isArray(album.songs) ? album.songs : [];
+        const slug = value => value.replace(/_/g, "-");
+        const path = paths.find(path => songPathId(path) === requested)
+          || paths.find(path => slug(songPathId(path)) === slug(requested));
+        if(!path) throw new Error("Song not listed in Album.json: " + requested);
+        const song = await loadJson(new URL(path, root));
+        return {
+          albumId,
+          songId: normalizeSongId(song.id || songPathId(path)),
+          title: entry.title ?? song.title ?? requested,
+          subtitle: entry.subtitle ?? album.title ?? albumIndex.get(albumId).name,
+          cover: entry.image ? localImage(entry.image, HOME_CONFIG_URL) : localImage(song.cover || album.cover, root)
+        };
+      }catch(error){
+        console.warn("Homepage song selection could not be loaded:", albumId, requested, error);
+        return null;
+      }
+    }
+
+    const [albums, songs] = await Promise.all([
+      Promise.all(albumSelections.map(LoadAlbumSelection)),
+      Promise.all(songSelections.map(LoadSongSelection))
+    ]);
+
+    function RenderColumn(kind, selections, columnConfig){
+      const column = host.querySelector("[data-" + kind + "-column]");
+      const heading = column.querySelector("[data-" + kind + "-heading]");
+      const list = column.querySelector("[data-" + kind + "-list]");
+      list.replaceChildren();
+      for(const entry of selections.filter(Boolean)){
+        list.appendChild(CreateCollectionRow(entry, kind, fallbackImage));
+      }
+      const title = Nonempty(columnConfig?.title) ? columnConfig.title : "";
+      setText(heading, title);
+      heading.hidden = !title;
+      column.hidden = !list.childElementCount;
+      return !column.hidden;
+    }
+    const hasAlbums = RenderColumn("album", albums, config.albums);
+    const hasSongs = RenderColumn("song", songs, config.songs);
+    host.classList.toggle("music-collection-single", hasAlbums !== hasSongs);
+    host.hidden = !hasAlbums && !hasSongs;
+  }catch(error){
+    // A missing catalog should not take down the rest of the homepage.
+    console.warn("Homepage collection could not be loaded:", error);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Editorial sections — keep page-specific content in Home.json, not markup.
+// The service and contact section types are intentionally not used by T.Music.
+// -----------------------------------------------------------------------------
+function SectionID(key, index){
+  return String(key).toLowerCase().replace(/[^a-z0-9_-]+/g, "-")
     .replace(/^-+|-+$/g, "") || "section-" + String(index + 1);
 }
 
-/** Keep only nonempty paragraph strings. */
-function SectionParagraphs(value) {
-  return (Array.isArray(value) ? value : []).filter(
-    paragraph => typeof paragraph === "string" && paragraph.trim()
-  );
-}
-
-/** Check whether a card has something that can be displayed. */
-function HasSectionContent(value) {
-  return typeof value === "string" ? Boolean(value.trim()) : Boolean(value);
-}
-
-/**
- * Render arbitrary Index.json sections using the original Classic presentation.
- * Paragraphs flow vertically with spacing preserved from blank JSON entries.
- * Item sections remain regular cards, without Eclipse area/detail numbering.
- */
-function RenderSectionContent(section, host) {
-  const rawBody = Array.isArray(section.body) ? section.body : [];
-  const paragraphs = rawBody.filter(value => typeof value === "string");
-  const items = Array.isArray(section.items)
-    ? section.items.filter(item => item && typeof item === "object" && !Array.isArray(item))
-    : [];
-
-  const renderedItems = items.filter(item =>
-    ["title", "name", "body", "note", "icon"].some(key => HasSectionContent(item[key]))
-  );
-  if (!renderedItems.length && !paragraphs.some(value => value.trim())) return false;
-
-  // Blank JSON strings separate paragraphs, as on the Classic hero.
-  for (const paragraph of paragraphs) {
-    if (!paragraph.trim()) {
-      const spacer = document.createElement("div");
-      spacer.className = "classic-paragraph-break";
-      spacer.setAttribute("aria-hidden", "true");
-      host.appendChild(spacer);
-    } else {
-      AddText(host, "p", paragraph, "classic-section-paragraph");
-    }
-  }
-
-  if (renderedItems.length) {
-    const grid = document.createElement("div");
-    grid.className = "grid cols-3 classic-item-grid";
-
-    for (const item of renderedItems) {
-      const card = document.createElement("article");
-      card.className = "card branch-item classic-item";
-      const content = document.createElement("div");
-
-      if (HasSectionContent(item.icon)) {
-        const icon = document.createElement("img");
-        icon.src = String(item.icon);
-        icon.alt = String(item.title || item.name || "");
-        card.appendChild(icon);
-      }
-      if (item.title || item.name) {
-        const heading = document.createElement("h3");
-        const title = String(item.title || item.name);
-        if (item.href) AddLink(heading, String(item.href), title);
-        else heading.textContent = title;
-        content.appendChild(heading);
-      }
-      if (HasSectionContent(item.body)) AddText(content, "p", String(item.body));
-      if (HasSectionContent(item.note)) {
-        AddText(content, "p", String(item.note), "classic-item-note");
-      }
-
-      card.appendChild(content);
-      grid.appendChild(card);
-    }
-    host.appendChild(grid);
-  }
-
-  return true;
-}
-
-/** Generate all enabled sections in their original Index.json order. */
-function RenderMiddleSections(page, settings) {
+function RenderMiddleSections(page){
   const target = document.querySelector("[data-dynamic-sections]");
   target.replaceChildren();
+  const reserved = new Set(["hero", "contentTheme", "collection", "contact", "services", "branches"]);
+  let index = 0;
+  for(const [key, section] of Object.entries(page)){
+    if(reserved.has(key) || !section || typeof section !== "object"
+      || Array.isArray(section) || section.enabled === false) continue;
 
-  const reserved = new Set(["hero", "contact", "services"]);
-  const usedIDs = new Set(["contact", "work"]);
-  let visibleIndex = 0;
+    const paragraphs = Array.isArray(section.body) ? section.body.filter(Nonempty) : [];
+    const links = Array.isArray(section.links) ? section.links.filter(link => Nonempty(link?.label) && Nonempty(link?.href)) : [];
+    const items = Array.isArray(section.items) ? section.items.filter(item => item && (item.title || item.body)) : [];
+    if(!paragraphs.length && !links.length && !items.length) continue;
 
-  for (const [key, section] of Object.entries(page)) {
-    if (
-      reserved.has(key.toLowerCase()) ||
-      !section ||
-      typeof section !== "object" ||
-      Array.isArray(section) ||
-      section.enabled === false ||
-      (!Array.isArray(section.body) && !Array.isArray(section.items))
-    ) {
-      continue;
+    const wrapper = document.createElement("section");
+    wrapper.className = "music-info-section music-home-shell";
+    wrapper.id = SectionID(key, index++);
+    const intro = document.createElement("div");
+    intro.className = "music-info-intro";
+    if(Nonempty(section.title)) AddText(intro, "h2", section.title);
+    if(Nonempty(section.description)) AddText(intro, "p", section.description);
+    const actions = document.createElement("div");
+    actions.className = "music-info-actions";
+    for(const link of links){
+      AddLink(actions, link.href, link.label, "music-info-link");
     }
+    if(actions.childElementCount) intro.appendChild(actions);
+    wrapper.appendChild(intro);
 
     const content = document.createElement("div");
-    content.className = "classic-section-content";
-    if (!RenderSectionContent(section, content)) continue;
+    content.className = "music-info-content";
+    for(const paragraph of paragraphs) AddText(content, "p", paragraph);
 
-    const wrapper = document.createElement("div");
-    wrapper.className = "classic-dynamic-section";
-
-    let sectionId = SectionID(key, visibleIndex);
-    if (usedIDs.has(sectionId)) sectionId += "-" + String(visibleIndex + 1);
-    usedIDs.add(sectionId);
-    wrapper.id = sectionId;
-    wrapper.setAttribute("aria-label", String(section.title || key));
-
-    const card = document.createElement("section");
-    card.className = "card classic-section-card";
-    AddText(card, "h2", String(section.title || key));
-
-    if (HasSectionContent(section.description)) {
-      AddText(card, "p", String(section.description), "section-description");
+    if(items.length){
+      const grid = document.createElement("div");
+      grid.className = "music-info-items";
+      for(const item of items){
+        const card = document.createElement("article");
+        card.className = "music-info-item";
+        if(Nonempty(item.title)){
+          const heading = document.createElement("h3");
+          if(Nonempty(item.href)) AddLink(heading, item.href, item.title);
+          else setText(heading, item.title);
+          card.appendChild(heading);
+        }
+        if(Nonempty(item.body)) AddText(card, "p", item.body);
+        if(Nonempty(item.note)) AddText(card, "p", item.note);
+        grid.appendChild(card);
+      }
+      content.appendChild(grid);
     }
-
-    card.appendChild(content);
-    wrapper.appendChild(card);
+    wrapper.appendChild(content);
     target.appendChild(wrapper);
-    visibleIndex++;
   }
 }
-function RenderContact(page,settings){
-  const host=document.querySelector("#contact");
-  host.replaceChildren();
-  const email=String(settings.brand?.email||"").trim();
-  for(const [key,config] of [["contact",page.contact],["services",page.services]]){
-    if(config?.enabled!==true)continue;
-    const section=document.createElement("div");
-    const paragraphs=Array.isArray(config.body)?config.body.filter(p=>typeof p==="string"&&p.trim()):[];
-    const links=(Array.isArray(config.links)?config.links:[]).filter(l=>typeof l?.href==="string"&&l.href.trim()&&l.label);
-    const showEmail=key==="contact"&&config.showEmail===true&&email;
-    if(!paragraphs.length&&!links.length&&!showEmail)continue;
-    if(config.title)AddText(section,"h2",String(config.title));
-    for(const p of paragraphs)AddText(section,"p",p);
-    const actions=document.createElement("div");
-    actions.className="contact-actions";
-    if(showEmail)AddLink(actions,"mailto:"+email,email);
-    for(const link of links)AddLink(actions,link.href.trim(),link.label,"contact-button");
-    if(actions.childElementCount)section.appendChild(actions);
-    host.appendChild(section);
-  }
-  host.hidden=!host.childElementCount;
-}
+
 async function Main(){
   // This index belongs to Music, even when opened without a branch query.
   const url = new URL(window.location.href);
@@ -279,11 +366,13 @@ async function Main(){
   const {settings}=await HF_main();
   const data=await LoadHome();
   RenderHero(data,settings);
-  RenderMiddleSections(data,settings);
-  RenderContact(data,settings);
+  ApplyContentTheme(data);
+  RenderMiddleSections(data);
+  await RenderCollection(data,settings);
   if(location.hash&&/^#[a-zA-Z][\w-]*$/.test(location.hash)){
     document.querySelector(location.hash)?.scrollIntoView({behavior:"smooth",block:"start"});
   }
 }
 Main().catch(error=>window.SiteErrors.Handle(error));
+
 
