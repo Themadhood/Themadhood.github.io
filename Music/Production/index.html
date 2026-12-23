@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="" />
+  <link rel="icon" data-site-favicon href="">
+  <link rel="stylesheet" href="/GlobalAssets/HeaderFooter/Classic/HeaderFooter.css" />
+  <link rel="stylesheet" href="/Music/Production/Assets/Production.css" />
+  <title></title>
+</head>
+<body data-page="production">
+
+  <div id="shared-header"></div>
+
+  <main class="production-page" data-production>
+    <section class="production-hero" data-production-hero hidden>
+      <div class="production-shell production-hero-layout" data-hero-layout>
+        <div class="production-hero-copy">
+          <p class="production-eyebrow" data-hero-eyebrow hidden></p>
+          <h1>
+            <span data-hero-headline></span>
+            <span class="production-headline-second" data-hero-second hidden><span data-hero-headline-second></span> <span class="production-headline-accent" data-hero-headline-accent></span></span>
+          </h1>
+          <div class="production-hero-body" data-hero-body></div>
+          <div class="production-actions" data-hero-actions></div>
+        </div>
+
+        <article class="production-console" data-featured-song hidden>
+          <div class="production-console-top" data-console-top>
+            <img class="production-console-art" data-featured-art alt="" hidden />
+            <div class="production-console-info">
+              <p class="production-eyebrow" data-featured-label hidden></p>
+              <h2 data-featured-title></h2>
+              <p class="production-console-subtitle" data-featured-subtitle></p>
+            </div>
+          </div>
+          <!-- Decorative waveform artwork, not an audio player. -->
+          <div class="production-waveform" data-featured-waveform aria-hidden="true" hidden></div>
+          <div class="production-console-footer" data-featured-footer hidden>
+            <span data-featured-caption></span>
+            <a class="production-text-link" data-featured-link hidden></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="production-shell production-content">
+      <section class="production-overview" data-production-overview hidden>
+        <div class="production-section-head">
+          <h2 data-overview-title></h2>
+          <a class="production-text-link" data-overview-link hidden></a>
+        </div>
+        <div class="production-step-grid" data-overview-items></div>
+      </section>
+      <div data-production-details></div>
+    </div>
+  </main>
+
+  <div id="shared-footer"></div>
+
+  <script src="/GlobalAssets/JS/ErrorHandler.js" onerror="location.replace('/GlobalAssets/Pages/Error/Fatal.html')"></script>
+  <script type="module" src="/Music/Production/Assets/Production.js" onerror="window.SiteErrors.Fatal('MODULE_LOAD_FAILED')"></script>
+</body>
+</html>

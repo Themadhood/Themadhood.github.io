@@ -67,21 +67,24 @@
 			"sections": [
 				"Resources",
 				"Social Links",
-				"Other Business Links"
+				"Other Business Links",
+				"Resources"
 			]
 		},
 		{
 			"branch": "apps",
 			"sections": [
 				"Resources",
-				"Social Links"
+				"Social Links",
+				"Resources"
 			]
 		},
 		{
 			"branch": "art",
 			"sections": [
 				"Shop Links",
-				"Other Business Links"
+				"Other Business Links",
+				"Resources"
 			]
 		},
 		{
@@ -96,77 +99,88 @@
 			"branch": "creations",
 			"sections": [
 				"Shop Links",
-				"Other Business Links"
+				"Other Business Links",
+				"Resources"
 			]
 		},
 		{
 			"branch": "development-tools",
 			"sections": [
 				"Resources",
-				"Social Links"
+				"Social Links",
+				"Resources"
 			]
 		},
 		{
 			"branch": "executables",
 			"sections": [
 				"Resources",
-				"Social Links"
+				"Social Links",
+				"Resources"
 			]
 		},
 		{
 			"branch": "games",
 			"sections": [
 				"Resources",
-				"Social Links"
+				"Social Links",
+				"Resources"
 			]
 		},
 		{
 			"branch": "goods",
 			"sections": [
 				"Shop Links",
-				"Other Business Links"
+				"Other Business Links",
+				"Resources"
 			]
 		},
 		{
 			"branch": "jewelry",
 			"sections": [
 				"Shop Links",
-				"Other Business Links"
+				"Other Business Links",
+				"Resources"
 			]
 		},
 		{
 			"branch": "leather-goods",
 			"sections": [
 				"Shop Links",
-				"Other Business Links"
+				"Other Business Links",
+				"Resources"
 			]
 		},
 		{
 			"branch": "media",
 			"sections": [
 				"Social Links",
-				"Other Business Links"
+				"Other Business Links",
+				"Resources"
 			]
 		},
 		{
 			"branch": "music",
 			"sections": [
 				"Listen",
-				"Social Links"
+				"Social Links",
+				"Resources"
 			]
 		},
 		{
 			"branch": "pequot",
 			"sections": [
 				"Social Links",
-				"Other Business Links"
+				"Other Business Links",
+				"Resources"
 			]
 		},
 		{
 			"branch": "photos",
 			"sections": [
 				"View",
-				"Social Links"
+				"Social Links",
+				"Resources"
 			]
 		},
 		{
@@ -202,7 +216,8 @@
 			"branch": "stained-glass",
 			"sections": [
 				"Shop Links",
-				"Other Business Links"
+				"Other Business Links",
+				"Resources"
 			]
 		},
 		{
@@ -217,14 +232,16 @@
 			"branch": "trinkets",
 			"sections": [
 				"Shop Links",
-				"Other Business Links"
+				"Other Business Links",
+				"Resources"
 			]
 		},
 		{
 			"branch": "videos",
 			"sections": [
 				"Watch",
-				"Social Links"
+				"Social Links",
+				"Resources"
 			]
 		}
 		]

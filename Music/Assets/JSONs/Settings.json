@@ -48,6 +48,10 @@
                 "href": "/Music/Story"
             },
             {
+                "label": "Production",
+                "href": "/Music/Production"
+            },
+            {
                 "label": "Card",
                 "href": "/Music/BizCard"
             },

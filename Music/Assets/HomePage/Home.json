@@ -1,0 +1,111 @@
+{
+    "hero": {
+        "enabled": true,
+        "eyebrow": "Themadhood Pequot",
+        "headline": "Themadhood's",
+        "headlineAccent": "Music",
+        "body": [
+            "Original compositions, themed albums, and experimental audio projects. From the first idea to the finished song."
+        ],
+        "image": "/Music/Albums/Albums/ZOLLZIS-P-ZIE/ZOLLZIS P ZIE Cover.jpg",
+        "imagePosition": "center 46%",
+        "mobileImagePosition": "center",
+        "imageZoom": "140%",
+        "mobileImageZoom": "cover",
+        "overlay": "linear-gradient(90deg, #080709f5 0%, #08070ad9 29%, #08070a47 74%), linear-gradient(0deg, #080609a8, transparent 65%)",
+        "mobileOverlay": "linear-gradient(90deg, #09070bcc, #09070b43), linear-gradient(0deg, #09070bcf, transparent)",
+        "colors": {
+            "background": "#171018",
+            "headline": "#f6f2fb",
+            "headlineAccent": "#d2afea",
+            "eyebrow": "#c3a0ee",
+            "body": "#b8b6c3",
+            "primaryButtonBackground": "#a709a6",
+            "primaryButtonText": "#ffffff",
+            "primaryButtonBorder": "#b71bb6",
+            "secondaryButtonBackground": "#1c1822",
+            "secondaryButtonText": "#f5eefb",
+            "secondaryButtonBorder": "#514457"
+        },
+        "buttons": [
+            {
+                "label": "Explore albums ↗",
+                "href": "/Music/Albums/",
+                "type": "primary"
+            },
+            {
+                "label": "Featured songs",
+                "href": "/Music/Albums/",
+                "type": "secondary"
+            }
+        ]
+    },
+    "contentTheme": {
+        "background": "#0c0b0e",
+        "headline": "#f6f2fb",
+        "body": "#b8b6c3",
+        "accent": "#c3a0ee",
+        "border": "#38313b",
+        "cardBackground": "#18151c",
+        "cardBorder": "#423b46",
+        "cardHover": "#221b28"
+    },
+    "collection": {
+        "enabled": true,
+        "albums": {
+            "title": "In the collection",
+            "items": [
+                "IEIIZS",
+                "ZOLLZIS-P-ZIE",
+                "ZIDBZLIZEZDD"
+            ]
+        },
+        "songs": {
+            "title": "Worth a listen",
+            "items": [
+                {
+                    "album": "IEIIZS",
+                    "song": "the-parts-you-dont-see"
+                },
+                {
+                    "album": "ZOLLZIS-P-ZIE",
+                    "song": "through-me-first"
+                },
+                {
+                    "album": "SAI/CFCFBFBEE-CAIF-BJBGBFCABCJHICA",
+                    "song": "Table_Games",
+                    "subtitle": "4-H State Arts-In"
+                },
+                {
+                    "album": "SAI/BJBJ-GJBIBJCA-GBJBI",
+                    "song": "State_Arts_In_Family",
+                    "subtitle": "4-H State Arts-In"
+                }
+            ]
+        }
+    },
+    "about": {
+        "title": "About the music",
+        "body": [
+            "Themadhood's Music was established as the dedicated home for music created by Themadhood Pequot. As part of Themadhood Media, Themadhood's Music brings together original compositions, themed albums, experimental audio projects, soundtrack-style work, and music connected to other projects across the wider Themadhood ecosystem.",
+            "",
+            "Themadhood's Music was created in 2025 as music production began to grow significantly. This growth followed the discovery of composition AI, which made it possible to produce music faster and explore a much wider variety of musical styles. Before this, music was composed by hand with the help of friends who performed and recorded their parts independently, often at different times and without hearing the other parts. This made production slow and could result in compositions that did not always flow together smoothly. Today, composition AI assists with creating the instrumental music, while Themadhood Pequot records the vocals and personally brings the music and vocals together into the finished production.",
+            "",
+            "Themadhood's Music organizes, publishes, and maintains Themadhood Pequot's growing music catalog. This provides a consistent home for releases while allowing the style, format, and purpose of the music to continue evolving over time.",
+            "",
+            "One characteristic listeners may notice across the catalog is a missing octave in Themadhood Pequot's vocal range. Its effect varies depending on the song, making it considerably more noticeable in some recordings than in others. Rather than hiding this difference, it remains part of the vocals heard throughout the music.",
+            "",
+            "Themadhood's Music also uses a unique album-naming process designed around how people discover and listen to music. Album names are intentionally created in a distinctive and searchable format, making individual releases easier to find across music platforms. This approach does come at the cost of some readability and can make album names more difficult to remember. Since listeners often remember or search for individual songs more than album titles, this tradeoff allows the naming system to prioritize discoverability and catalog organization while still giving each album its own identity."
+        ],
+        "links": [
+            {
+                "label": "Story",
+                "href": "/Music/Story"
+            },
+            {
+                "label": "Process",
+                "href": "/Music/Process"
+            }
+        ]
+    }
+}

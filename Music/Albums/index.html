@@ -9,40 +9,43 @@
   <link rel="stylesheet" href="./Assets/css/Albums.css" />
   <title>Themadhood albums</title>
 
-  <style>
-    body.albums-embedded{
-      padding-top:0 !important;
-      min-height:100vh;
-    }
-
-    body.albums-embedded #shared-header,
-    body.albums-embedded #shared-footer{
-      display:none !important;
-    }
-
-    body.albums-embedded .albums-sidebar{
-      top:16px;
-      max-height:calc(100vh - 32px);
-    }
-
-    body.albums-embedded .albums-page{
-      min-height:100vh;
-      padding-top:22px !important;
-      padding-bottom:22px;
-    }
-  </style>
 </head>
 <body data-page="albums">
 
   <div id="shared-header"></div>
 
-  <nav class="albums-menu card albums-sidebar"
-       data-albums-menu
-       aria-label="Album navigation"></nav>
+  <main class="albums-page" data-albums-page>
+    <section class="albums-hero" data-albums-hero aria-labelledby="albums-hero-title" hidden>
+      <div class="albums-hero-inner">
+        <div class="albums-hero-copy">
+          <p class="albums-eyebrow" data-hero-eyebrow></p>
+          <h1 id="albums-hero-title" data-hero-title></h1>
+          <div class="albums-hero-description" data-hero-description></div>
+          <div data-hero-meta></div>
+          <div class="albums-hero-actions" data-hero-actions></div>
+        </div>
+        <div class="albums-record" data-hero-record>
+          <div class="albums-disc" aria-hidden="true"><img data-disc-label alt="" hidden></div>
+          <button type="button" class="albums-sleeve" data-hero-sleeve><img data-hero-cover alt=""></button>
+          <p class="albums-record-caption" data-hero-caption></p>
+        </div>
+      </div>
+    </section>
 
-  <main class="container albums-page" style="padding-top:22px">
-    <div class="albums-status" data-albums-status aria-live="polite"></div>
-    <div class="grid" data-showcase-sections></div>
+    <section class="albums-catalog" data-albums-catalog>
+      <nav class="albums-menu albums-sidebar" data-albums-menu aria-label="Album navigation"></nav>
+      <div class="albums-library">
+        <div class="albums-toolbar">
+          <label class="albums-search-box">
+            <span class="albums-search-icon" aria-hidden="true"></span>
+            <input type="search" data-albums-search aria-label="Search songs or albums" autocomplete="off">
+          </label>
+          <span class="albums-result-count" data-albums-count aria-live="polite"></span>
+        </div>
+        <div class="albums-status" data-albums-status aria-live="polite" hidden></div>
+        <div data-showcase-sections></div>
+      </div>
+    </section>
   </main>
 
   <div id="shared-footer"></div>

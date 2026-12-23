@@ -1,10 +1,51 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <meta http-equiv="refresh" content="0; url=/GlobalAssets/Pages/Showcase/Classic/Showcase.html?branch=music&data-json=BehindTheMusic">
-  <script>
-    window.location.replace("/GlobalAssets/Pages/Showcase/Classic/Showcase.html?branch=music&data-json=BehindTheMusic");
-  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="The history of Themadhood’s Music" />
+  <link rel="icon" data-site-favicon href="">
+  <link rel="stylesheet" href="/GlobalAssets/HeaderFooter/Classic/HeaderFooter.css" />
+  <link rel="stylesheet" href="/Music/Story/Assets/Story.css" />
+  <title>Themadhood's Music Story</title>
 </head>
-<body></body>
+<body data-page="story">
+
+  <div id="shared-header"></div>
+
+  <main class="story-page" data-story-page>
+    <section class="story-hero" data-showcase-header aria-labelledby="story-title" hidden>
+      <div class="story-shell story-hero-layout">
+        <div class="story-hero-copy">
+          <h1 id="story-title" data-showcase-title></h1>
+          <div class="story-hero-intro" data-showcase-intro></div>
+          <div class="story-hero-actions" data-story-actions hidden></div>
+        </div>
+        <nav class="story-milestone-nav" data-story-milestone-nav aria-label="Story milestones" hidden></nav>
+      </div>
+    </section>
+    <div class="story-shell story-content" data-showcase-sections></div>
+  </main>
+
+  <div id="shared-footer"></div>
+
+  <div class="showcase-lightbox" data-showcase-lightbox hidden>
+    <div class="showcase-lightbox-backdrop" data-showcase-lightbox-close></div>
+
+    <div class="showcase-lightbox-panel">
+      <button class="showcase-lightbox-close" type="button" aria-label="Close image" data-showcase-lightbox-close>×</button>
+
+      <button class="showcase-lightbox-nav showcase-lightbox-prev" type="button" aria-label="Previous image" data-showcase-prev>‹</button>
+
+      <img class="showcase-lightbox-image" data-showcase-lightbox-image src="" alt="">
+
+      <button class="showcase-lightbox-nav showcase-lightbox-next" type="button" aria-label="Next image" data-showcase-next>›</button>
+
+      <div class="showcase-lightbox-caption" data-showcase-lightbox-caption></div>
+    </div>
+  </div>
+
+  <script src="/GlobalAssets/JS/ErrorHandler.js" onerror="location.replace('/GlobalAssets/Pages/Error/Fatal.html')"></script>
+  <script type="module" src="/Music/Story/Assets/Story.js" onerror="window.SiteErrors.Fatal('MODULE_LOAD_FAILED')"></script>
+</body>
 </html>

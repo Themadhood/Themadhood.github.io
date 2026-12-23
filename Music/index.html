@@ -1,10 +1,50 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <meta http-equiv="refresh" content="0; url=/GlobalAssets/Pages/Main/Classic/index.html?branch=music">
-  <script>
-    window.location.replace("/GlobalAssets/Pages/Main/Classic/index.html?branch=music");
-  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="" />
+  <link rel="icon" data-site-favicon href="">
+  <link rel="stylesheet" href="/GlobalAssets/HeaderFooter/Classic/HeaderFooter.css" />
+  <link rel="stylesheet" href="/Music/Assets/HomePage/Home.css" />
+  <title></title>
 </head>
-<body></body>
+<body data-page="home">
+
+  <div id="shared-header"></div>
+
+  <main class="music-home">
+    <section class="music-hero" data-hero aria-labelledby="home-hero-title" hidden>
+      <div class="music-hero-inner">
+        <p class="music-hero-eyebrow" data-hero-eyebrow hidden></p>
+        <h1 id="home-hero-title">
+          <span data-hero-headline></span>
+          <span class="music-hero-accent" data-hero-headline-accent hidden></span>
+        </h1>
+        <div class="music-hero-body" data-hero-body hidden></div>
+        <div class="music-hero-actions" data-hero-actions hidden></div>
+      </div>
+    </section>
+
+    <div class="music-home-body" data-home-content>
+      <section class="music-collection music-home-shell" data-collection hidden>
+        <section class="music-collection-column" id="collection-albums" data-album-column hidden>
+          <h2 data-album-heading></h2>
+          <div class="music-album-list" data-album-list></div>
+        </section>
+        <section class="music-collection-column" id="featured-songs" data-song-column hidden>
+          <h2 data-song-heading></h2>
+          <div class="music-song-list" data-song-list></div>
+        </section>
+      </section>
+      <div data-dynamic-sections></div>
+    </div>
+  </main>
+
+  <div id="shared-footer"></div>
+
+  <script src="/GlobalAssets/JS/ErrorHandler.js" onerror="location.replace('/GlobalAssets/Pages/Error/Fatal.html')"></script>
+  <script type="module" src="/Music/Assets/HomePage/Home.js" onerror="window.SiteErrors.Fatal('MODULE_LOAD_FAILED')"></script>
+</body>
 </html>
+
