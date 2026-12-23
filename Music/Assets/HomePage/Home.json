@@ -10,7 +10,7 @@
         "image": "/Music/Albums/Albums/ZOLLZIS-P-ZIE/ZOLLZIS P ZIE Cover.jpg",
         "imagePosition": "center 46%",
         "mobileImagePosition": "center",
-        "imageZoom": "cover",
+        "imageZoom": "140%",
         "mobileImageZoom": "cover",
         "overlay": "linear-gradient(90deg, #080709f5 0%, #08070ad9 29%, #08070a47 74%), linear-gradient(0deg, #080609a8, transparent 65%)",
         "mobileOverlay": "linear-gradient(90deg, #09070bcc, #09070b43), linear-gradient(0deg, #09070bcf, transparent)",
