@@ -70,6 +70,21 @@ function RenderHero(page,settings){
       host.style.setProperty(variable, hero[key]);
     }
   }
+  // A number is treated as a percentage; CSS background-size strings
+  // such as "cover", "120%", and "auto 120%" are also supported.
+  const zoomProperties = {
+    imageZoom: "--home-hero-zoom",
+    mobileImageZoom: "--home-hero-mobile-zoom"
+  };
+  for(const [key, variable] of Object.entries(zoomProperties)){
+    const value = hero[key];
+    const size = typeof value === "number" && Number.isFinite(value) && value > 0
+      ? value + "%"
+      : typeof value === "string" ? value.trim() : "";
+    if(size && !size.includes(",") && CSS.supports("background-size", size)){
+      host.style.setProperty(variable, size);
+    }
+  }
   const colorProperties = {
     background: "--home-hero-background",
     headline: "--home-hero-headline",

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Themadhood’s Music production and creative process" />
+  <link rel="icon" data-site-favicon href="">
+  <link rel="stylesheet" href="/GlobalAssets/HeaderFooter/Classic/HeaderFooter.css" />
+  <link rel="stylesheet" href="/GlobalAssets/JS/SearchBar.css" />
+  <link rel="stylesheet" href="/Music/Production/Assets/Production.css" />
+  <title>Themadhood's Music Production</title>
+</head>
+<body data-page="showcase">
+
+  <div id="shared-header"></div>
+
+  <div class="container" style="padding-top:22px">
+
+    <!-- Root title and body come from the local Production.json file. -->
+    <header class="card showcase-page-header" data-showcase-header hidden>
+      <h1 data-showcase-title></h1>
+      <div data-showcase-intro></div>
+    </header>
+
+    <!-- Shared search component; Classic filters its existing section/item cards. -->
+    <div class="card showcase-search-panel">
+      <div data-showcase-search></div>
+      <p data-showcase-search-count role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="grid" data-showcase-sections></div>
+    <p class="card showcase-no-results" data-showcase-no-results hidden>No matching showcase entries found.</p>
+
+  </div>
+
+  <div id="shared-footer"></div>
+
+  <div class="showcase-lightbox" data-showcase-lightbox hidden>
+    <div class="showcase-lightbox-backdrop" data-showcase-lightbox-close></div>
+
+    <div class="showcase-lightbox-panel">
+      <button class="showcase-lightbox-close" type="button" data-showcase-lightbox-close>×</button>
+
+      <button class="showcase-lightbox-nav showcase-lightbox-prev" type="button" data-showcase-prev>‹</button>
+
+      <img class="showcase-lightbox-image" data-showcase-lightbox-image src="" alt="">
+
+      <button class="showcase-lightbox-nav showcase-lightbox-next" type="button" data-showcase-next>›</button>
+
+      <div class="showcase-lightbox-caption" data-showcase-lightbox-caption></div>
+    </div>
+  </div>
+
+  <script src="/GlobalAssets/JS/ErrorHandler.js" onerror="location.replace('/GlobalAssets/Pages/Error/Fatal.html')"></script>
+  <script type="module" src="/Music/Production/Assets/Production.js" onerror="window.SiteErrors.Fatal('MODULE_LOAD_FAILED')"></script>
+</body>
+</html>

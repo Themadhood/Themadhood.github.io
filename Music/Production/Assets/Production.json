@@ -1,0 +1,129 @@
+{
+    "title": "Behind the Music",
+    "body": [
+        "A look into the history, inspiration, and creative process behind Themadhood’s Music, from my earliest handwritten songs to the methods and technology I use today."
+    ],
+    "sections": [
+        {
+            "title": "History",
+            "items": [
+                {
+                    "title": "The Beginning",
+                    "details": {
+                        "Year": "2012"
+                    },
+                    "Story": [
+                        "I began writing music in 2012, long before Themadhood’s Music became its own branch. Around the same time, I began learning to play the guitar. My earliest songs were relatively simple, built around a handful of chords and scales that I could comfortably play.",
+                        "Writing gave me a way to express ideas and feelings through music while developing my abilities as a musician."
+                    ]
+                },
+                {
+                    "title": "Early Music Production",
+                    "Story": [
+                        "Before introducing AI into my workflow, I composed music by hand with the help of friends who performed and recorded individual instrumental parts. Producing a single song typically took around two months.",
+						
+                        "I usually spent the first few days writing lyrics and making notes about how I wanted the song to feel. I then spent two to three weeks developing the composition on my guitar. Although I could play the instrument, writing an original arrangement was considerably more challenging.",
+						
+                        "For simplicity, many of my early songs followed a repeating verse-and-chorus structure, with the same chorus and underlying tune throughout. Once I had a guitar arrangement, I sent it to a drummer friend who created a simple, repeating beat. I then combined the guitar, drums, and some vocals into a reference recording for the remaining musicians.",
+                        
+						"The rest of the production time was largely spent waiting for individual recordings. Because the musicians recorded separately and could not always hear how their parts would fit together, the resulting arrangements were not always cohesive. I would spend another couple of days editing everything into a finished song.",
+						
+                        "The recordings were often rough, with noticeable inconsistencies in pitch and performance. They were far from polished, but they gave my songs a form beyond the written page."
+                    ]
+                },
+                {
+                    "title": "Establishing Themadhood's Music",
+                    "details": {
+                        "Year": "2025"
+                    },
+                    "Story": [
+                        "Following my introduction to AI-assisted composition in 2025, I was able to significantly reduce production time and explore musical styles that had previously been difficult for me to produce. As my music production grew, it reached a point where I established Themadhood’s Music as its own branch.",
+						
+                        "My first officially released album, IEIIZS, began as a collection of older songs that I revisited while experimenting with AI in music production. Composition was the first part of the process I explored. With AI generating the instrumental arrangements, I could focus more of my time on writing lyrics, recording vocals, and assembling the finished songs.",
+						
+                        "One song on the album, “Fortress Of My Mind,” was a deliberate experiment in AI songwriting as well as composition. I provided two thoughts and feelings and wanted to see whether AI could develop a song that captured what I was trying to express. It was the only song on that album for which I had AI write the lyrics and compose the music. I still recorded the vocals and assembled the final production myself."
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Inspiration",
+            "items": [
+                {
+                    "title": "Where the Music Begins",
+                    "Story": [
+                        "My music draws inspiration from personal experiences, feelings, memories, fictional stories, and ideas. Each song begins with something I want to express or bring to life.",
+                        "I particularly enjoy creating cohesive albums in which the songs connect to one another. Some follow events chronologically, while others are arranged to develop a narrative or emotional journey.",
+                        "IEIIZS is an example of how an album can develop from songs that were not originally connected. It began as a collection of previously finished songs that I wanted to experiment with. By rearranging them, revising some lyrics, and writing additional songs to connect them, I turned the collection into an album that tells a long and tragic love story."
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Creative Process",
+            "items": [
+                {
+                    "title": "A Working Example — Decade Search",
+                    "Process": [
+                        "To illustrate how my creative process works, I will use “Decade Search” as an example throughout this section. The song was developed from journal entries, making it a useful example of how written experiences become lyrics, music, and ultimately a finished recording."
+                    ]
+                },
+                {
+                    "title": "Songwriting",
+                    "Process": [
+                        "My songwriting process begins with a feeling, idea, story, or experience that I want to express. I start by gathering the information and ideas I want to include, usually in the form of a list. For “Decade Search,” that material came from a collection of journal entries.",
+                        "When there is more material than a single song can reasonably contain, I either divide it into multiple songs or remove details that do not contribute to the central idea. In this case, splitting the story into multiple songs did not make sense. I omitted entries that did not advance the story, including years in which there were no meaningful new discoveries, thoughts, or feelings.",
+                        "Once I have organized the material, I begin turning it into lyrical lines. This involves condensing longer passages while preserving the details and emotions that matter to the song.",
+                        "For example, one journal entry reads:",
+                        "“After you moved away I exchanged emails with you. I don’t know if it was actually you or my mother but after a while the emails stopped. I never used or saw that particular email user interface again. From what I remember it had a black background and a purplish accent.”",
+                        "That entry became two lines in the song:",
+                        "“Back in two-thousand-eight, you moved away",
+                        "And the purple letters on a dark screen faded away”",
+                        "During writing, I sometimes look up synonyms or alternative phrases to find wording that better suits the rhythm, meaning, or flow of the song.",
+                        "Once the verses are written, I generally use them as the foundation for the chorus. If there is a particular thought or feeling I want to repeat or remind the listener of, I make note of it earlier in the process. This approach led to “Decade Search” having two different choruses.",
+                        "After completing my initial lyrics, I use AI to review them and suggest improvements to wording and flow. I then review and refine the lyrics myself. This continues before, during, and after vocal recording, as some lines may read well on paper but need adjustment when sung."
+                    ]
+                },
+                {
+                    "title": "Composition",
+                    "Process": [
+                        "I use AI-assisted composition to generate instrumental arrangements. This allows me to work with a wider variety of instruments, tempos, and musical styles than I could previously produce.",
+                        "I generally approach composition in one of two ways. The first is to provide the composition AI with a musical style, selected instruments, and other characteristics, then generate arrangements until I find one that fits the song. The second is to describe the feeling I want to convey and use AI to help develop a suitable composition prompt.",
+                        "For “Decade Search,” I used the following prompt:",
+                        "“mystic, romance, longing, 12 string guitar, 60-120 BPM, upbeat”",
+                        "The combination was intended to convey the romantic and longing qualities of the story while giving the instrumental an upbeat character. I select the arrangement based on how well it complements the lyrics and the feeling I want the song to carry."
+                    ]
+                },
+                {
+                    "title": "Vocals",
+                    "Process": [
+                        "I record my own vocals. Rather than recording an entire song in one continuous performance, I usually record individual verses, choruses, or other sections that can later be aligned or layered. I generally record three takes of each section and select the best performances during final production.",
+                        "My current recording process uses an AI-assisted soundboard during recording, followed by AI-assisted ADR for vocal cleanup afterward. These tools have helped me improve the sound of my recordings and work with a broader range of singing styles.",
+                        "“Decade Search” was recorded using a conventional soundboard without ADR. In this song and many of my earlier recordings, the gap in my vocal range is more noticeable. In newer productions, that gap is much less apparent, and I have been able to explore styles that were previously difficult for me to record satisfactorily."
+                    ]
+                },
+                {
+                    "title": "Final Production",
+                    "Process": [
+                        "I personally assemble the instrumental arrangement and recorded vocals into the finished song. For many songs, this primarily involves aligning and layering the vocal recordings with the instrumental. Other songs require additional audio effects or adjustments to the vocals.",
+                        "For “Decade Search,” I recorded the verses and choruses separately and positioned each recording where it belonged within the instrumental arrangement.",
+                        "Once the production is complete, I export the finished song as an MP3. For publication, I convert the finished audio to WAV to meet my publisher’s format requirements."
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Creative Philosophy",
+            "items": [
+                {
+                    "title": "Creativity and Technology",
+                    "Story": [
+                        "Music has been an important part of my life for as long as I can remember. It is something I would find difficult to live without, both as a listener and as someone who writes and produces it.",
+                        "Much of the music I encounter focuses on themes such as sex, drugs, and depression. While those subjects have their place, they are not always what I want to listen to. Writing my own music gives me the freedom to explore the stories, feelings, and experiences I want to hear expressed.",
+                        "Technology has expanded the ways in which I can bring those ideas to life. My tools and production methods have changed considerably since 2012, but the reason I make music remains the same: to give my ideas, experiences, feelings, and stories a form that others can hear."
+                    ]
+                }
+            ]
+        }
+    ]
+}

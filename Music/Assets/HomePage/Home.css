@@ -31,6 +31,8 @@ a{color:inherit}
   --home-hero-background:var(--bg);
   --home-hero-position:center 46%;
   --home-hero-mobile-position:center;
+  --home-hero-zoom:cover;
+  --home-hero-mobile-zoom:var(--home-hero-zoom);
   --home-hero-overlay:linear-gradient(90deg,#080709f5 0%,#08070ad9 29%,#08070a47 74%),linear-gradient(0deg,#080609a8,transparent 65%);
   --home-hero-mobile-overlay:linear-gradient(90deg,#09070bcc,#09070b43),linear-gradient(0deg,#09070bcf,transparent);
   --home-hero-headline:#f6f2fb;
@@ -52,15 +54,23 @@ a{color:inherit}
   background:var(--home-hero-background);
 }
 .music-hero[hidden],.music-hero [hidden]{display:none !important}
-.music-hero::before{
+.music-hero::before,.music-hero::after{
   content:"";
   position:absolute;
   inset:0;
   z-index:-1;
-  background-image:var(--home-hero-overlay),var(--home-hero-image);
-  background-position:var(--home-hero-position);
-  background-size:cover;
+  pointer-events:none;
   background-repeat:no-repeat;
+}
+/* Separate image and overlay layers so zoom never changes the gradients. */
+.music-hero::before{
+  background-image:var(--home-hero-image);
+  background-position:var(--home-hero-position);
+  background-size:var(--home-hero-zoom);
+}
+.music-hero::after{
+  background-image:var(--home-hero-overlay);
+  background-size:cover;
 }
 .music-hero-inner{
   width:100%;
@@ -141,8 +151,11 @@ a{color:inherit}
 @media(max-width:600px){
   .music-hero{min-height:410px}
   .music-hero::before{
-    background-image:var(--home-hero-mobile-overlay),var(--home-hero-image);
     background-position:var(--home-hero-mobile-position);
+    background-size:var(--home-hero-mobile-zoom);
+  }
+  .music-hero::after{
+    background-image:var(--home-hero-mobile-overlay);
   }
   .music-hero-inner{padding:80px 19px 38px}
   .music-hero h1{font-size:clamp(2.2rem,9.5vw,3.1rem);letter-spacing:-.045em}
