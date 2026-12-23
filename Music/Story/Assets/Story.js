@@ -1,7 +1,7 @@
 import { loadHeaderFooter, HF_main, setText } from "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.js";
 import { CreateSearchBar, SearchRecords } from "/GlobalAssets/JS/SearchBar.js";
 
-const PRODUCTION_CONFIG_URL = new URL("./Production.json", import.meta.url);
+const PRODUCTION_CONFIG_URL = new URL("./Story.json", import.meta.url);
 
 async function LoadProduction(){
 	const response = await fetch(PRODUCTION_CONFIG_URL, {cache: "no-store"});
