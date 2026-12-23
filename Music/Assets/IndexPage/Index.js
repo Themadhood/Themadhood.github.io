@@ -195,6 +195,13 @@ function RenderContact(page,settings){
   host.hidden=!host.childElementCount;
 }
 async function Main(){
+  // This index belongs to Music, even when opened without a branch query.
+  const url = new URL(window.location.href);
+  if(url.searchParams.get("branch") !== "music"){
+    url.searchParams.set("branch", "music");
+    window.history.replaceState(window.history.state, "", url);
+  }
+
   await loadHeaderFooter();
   const {branch,settings}=await HF_main();
   const data=await loadBranch(branch,"Index")||{};
