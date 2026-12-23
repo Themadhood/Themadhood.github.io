@@ -1,6 +1,7 @@
 import { loadHeaderFooter, HF_main } from "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.js";
 import { loadBranch } from "/GlobalAssets/JS/OpenJsons.js";
 import { renderCardQR } from "./BusinessCardQR.js";
+import { renderCardVCard } from "./BusinessCardVCard.js";
 
 function renderHeadshot(settings){
     const headshot = document.querySelector("[data-card-headshot]");
@@ -90,7 +91,7 @@ async function main(){
     const { branch, settings } = await HF_main();
     const cardData = await loadBranch(branch, "BusinessCard");
     renderBusinessCard(cardData, settings);
-    await renderCardQR(branch, settings);
+    await Promise.all([renderCardQR(branch, settings), renderCardVCard(branch, settings)]);
 }
 
 main().catch(error => window.SiteErrors.Handle(error));

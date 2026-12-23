@@ -33,23 +33,27 @@
         }
     },
     "nav": {
-        "homePath": "/GlobalAssets/Pages/Main/Classic/index.html?branch=music",
+        "homePath": "/Music",
         "items": [
             {
                 "label": "Home",
-                "href": "/GlobalAssets/Pages/Main/Classic/index.html?branch=music"
+                "href": "/Music"
             },
             {
                 "label": "Albums",
                 "href": "/Music/Albums/"
             },
             {
+                "label": "Story",
+                "href": "/Music/Story"
+            },
+            {
                 "label": "Card",
-                "href": "/GlobalAssets/Pages/BizCard/Classic/BizCard.html?branch=music"
+                "href": "/Music/BizCard"
             },
             {
                 "label": "Links",
-                "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=music"
+                "href": "/Music/Links"
             }
         ]
     },
