@@ -1,10 +1,51 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <meta http-equiv="refresh" content="0; url=/GlobalAssets/Pages/Links/Classic/Links.html?branch=music">
-  <script>
-    window.location.replace("/GlobalAssets/Pages/Links/Classic/Links.html?branch=music");
-  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="" />
+  <link rel="icon" data-site-favicon href="">
+  <link rel="stylesheet" href="/GlobalAssets/HeaderFooter/Classic/HeaderFooter.css" />
+  <link rel="stylesheet" href="/Music/Links/Assets/Links.css" />
+  <title></title>
 </head>
-<body></body>
+<body data-page="links">
+
+  <div id="shared-header"></div>
+
+  <main class="links-page" data-music-links>
+    <div class="links-shell">
+      <section class="links-hero" data-links-hero hidden>
+        <div class="links-hero-copy">
+          <h1><span data-hero-headline></span><span class="links-headline-accent" data-hero-accent hidden></span></h1>
+          <div class="links-hero-body" data-hero-body></div>
+          <div class="links-actions" data-hero-actions></div>
+        </div>
+        <div class="links-lead-platforms" data-featured-platforms hidden></div>
+      </section>
+
+      <section class="links-listen" id="listen" data-listen hidden>
+        <h2 data-listen-title></h2>
+        <div class="links-directory links-listen-grid" data-listen-platforms></div>
+        <p class="links-service-note" data-other-heading hidden></p>
+        <div class="links-other-platforms" data-other-platforms hidden></div>
+        <div class="links-notices" data-listen-notices hidden></div>
+      </section>
+
+      <section class="links-support" id="support" data-support hidden>
+        <p class="links-eyebrow" data-support-label hidden></p>
+        <h2 data-support-title></h2>
+        <div data-support-body></div>
+        <div class="links-actions" data-support-actions></div>
+      </section>
+
+      <div class="links-utility" id="connect" data-directory hidden></div>
+    </div>
+  </main>
+
+  <div id="shared-footer"></div>
+
+  <script src="/GlobalAssets/JS/ErrorHandler.js" onerror="location.replace('/GlobalAssets/Pages/Error/Fatal.html')"></script>
+  <script type="module" src="/Music/Links/Assets/Links.js" onerror="window.SiteErrors.Fatal('MODULE_LOAD_FAILED')"></script>
+</body>
 </html>

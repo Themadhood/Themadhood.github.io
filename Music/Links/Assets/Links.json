@@ -1,0 +1,77 @@
+{
+    "title": "Themadhood's Music | Links",
+    "hero": {
+        "enabled": true,
+        "headline": "Listen",
+        "headlineAccent": "anywhere.",
+        "body": [
+            "Find Themadhood’s Music on your favorite streaming service, or explore the complete music catalog right here."
+        ],
+        "buttons": [
+            {
+                "label": "Browse albums ↗",
+                "href": "/Music/Albums/",
+                "type": "primary"
+            },
+            {
+                "label": "Get sneak peeks",
+                "link": {"section": "Social Links", "label": "Patreon"},
+                "type": "secondary"
+            }
+        ]
+    },
+    "listen": {
+        "section": "Listen",
+        "title": "More listening platforms",
+        "featuredPlatforms": [
+            "SoundCloud",
+            "Spotify",
+            "YouTube Music",
+            "Apple Music"
+        ],
+        "otherHeading": "Also available without a direct link:",
+        "noLinkSuffix": " (no Link)",
+        "noticeContains": "coming soon",
+        "emailLabel": "Email me"
+    },
+    "support": {
+        "enabled": true,
+        "label": "Patreon",
+        "title": "Get a sneak peek.",
+        "body": [
+            "Discover upcoming music and behind-the-scenes content on Patreon."
+        ],
+        "link": {"section": "Social Links", "label": "Patreon"},
+        "buttonLabel": "Visit Patreon ↗",
+        "moveFromDirectory": true
+    },
+    "directory": {
+        "primarySection": "Social Links",
+        "sectionTitles": {
+            "Social Links": "Social links",
+            "Media & Publications Links": "Media & publications",
+            "Resources": "Resources"
+        }
+    },
+    "theme": {
+        "background": "#0c0b0e",
+        "headline": "#f5f2f7",
+        "muted": "#c1bdca",
+        "highlight": "#d3adee",
+        "border": "#39343f",
+        "panel": "#1b1721",
+        "featuredPanel": "#2e1b36",
+        "panelAccent": "#8a509b",
+        "featuredAccent": "#bc54bc",
+        "primaryButtonBackground": "#a709a6",
+        "primaryButtonText": "#ffffff",
+        "primaryButtonBorder": "#b91cb8",
+        "secondaryButtonBackground": "#231c29",
+        "secondaryButtonText": "#f7effb",
+        "secondaryButtonBorder": "#514457",
+        "heroGradient": "radial-gradient(ellipse 90% 420px at 78% 0%, #271533 0%, #161019 50%, #0c0b0e 100%)",
+        "supportGradient": "linear-gradient(115deg, #201523 0%, #2e1a34 65%, #401a43 100%)",
+        "headlineSize": "clamp(3.2rem, 7vw, 6rem)",
+        "bodySize": "1.05rem"
+    }
+}
