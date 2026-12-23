@@ -1,10 +1,35 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <meta http-equiv="refresh" content="0; url=/GlobalAssets/Pages/Main/Classic/index.html?branch=music">
-  <script>
-    window.location.replace("/GlobalAssets/Pages/Main/Classic/index.html?branch=music");
-  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Themadhood sites main page" />
+  <link rel="icon" data-site-favicon href="">
+  <link rel="stylesheet" href="/GlobalAssets/HeaderFooter/Classic/HeaderFooter.css" />
+  <link rel="stylesheet" href="/Music/Assets/IndexPage/Index.css" />
+  <title>Themadhood</title>
 </head>
-<body></body>
+<body data-page="home">
+
+  <div id="shared-header"></div>
+
+  <div class="container" style="padding-top:22px">
+    <div class="hero">
+      <div class="hero-bg" data-hero-bg></div>
+	  <img class="hero-headshot" data-hero-headshot alt="Headshot">
+      <div class="hero-content">
+        <h1 data-hero-headline></h1>
+        <div data-hero-body></div>
+      </div>
+    </div>
+
+    <div id="classic-sections" data-dynamic-sections></div>
+    <section class="card contact-section" id="contact" hidden></section>
+  </div>
+
+  <div id="shared-footer"></div>
+
+  <script src="/GlobalAssets/JS/ErrorHandler.js" onerror="location.replace('/GlobalAssets/Pages/Error/Fatal.html')"></script>
+  <script type="module" src="/Music/Assets/IndexPage/Index.js" onerror="window.SiteErrors.Fatal('MODULE_LOAD_FAILED')"></script>
+</body>
 </html>
