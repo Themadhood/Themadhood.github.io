@@ -1,5 +1,12 @@
 import {loadHeaderFooter, HF_main, setText} from "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.js";
-import {loadBranch} from "/GlobalAssets/JS/OpenJsons.js";
+
+const HOME_CONFIG_URL = new URL("./Home.json", import.meta.url);
+
+async function LoadHome(){
+  const response = await fetch(HOME_CONFIG_URL, {cache: "no-store"});
+  if(!response.ok) throw new Error(`Failed to load ${HOME_CONFIG_URL} (${response.status})`);
+  return await response.json();
+}
 
 function AddText(parent,tag,text,className){
   const el=document.createElement(tag);
@@ -17,22 +24,88 @@ function AddLink(parent,href,label,className){
   parent.appendChild(a);
   return a;
 }
+// Hero content and appearance are configured in Home.json. The shared
+// settings are used only as optional fallbacks for brand-specific values.
 function RenderHero(page,settings){
-  const bg=document.querySelector("[data-hero-bg]");
-  if(bg&&settings.brand?.background)bg.style.backgroundImage=`url("${settings.brand.background}")`;
-  const img=document.querySelector("[data-hero-headshot]");
-  if(img){
-    img.hidden=!settings.brand?.logo;
-    if(settings.brand?.logo){img.src=settings.brand.logo;img.alt=(settings.brand.title||"Brand")+" logo";}
+  const host = document.querySelector("[data-hero]");
+  const hero = page.hero;
+  if(!hero || hero.enabled === false){
+    host.hidden = true;
+    return;
   }
-  setText(document.querySelector("[data-hero-headline]"),page.hero?.headline||"");
-  const body=document.querySelector("[data-hero-body]");
+
+  const SetOptionalText = (selector, value) => {
+    const element = host.querySelector(selector);
+    const text = typeof value === "string" ? value.trim() : "";
+    setText(element, text);
+    element.hidden = !text;
+  };
+
+  SetOptionalText("[data-hero-eyebrow]", hero.eyebrow);
+  setText(host.querySelector("[data-hero-headline]"), hero.headline ?? settings.brand?.title ?? "");
+  SetOptionalText("[data-hero-headline-accent]", hero.headlineAccent);
+
+  // The home hero's image is independent of the BizCard/brand background.
+  // Resolve paths from the JSON file, accepting absolute site or HTTPS URLs.
+  if(typeof hero.image === "string" && hero.image.trim()){
+    const imageURL = new URL(hero.image.trim(), HOME_CONFIG_URL);
+    if(["http:", "https:"].includes(imageURL.protocol)){
+      host.style.setProperty("--home-hero-image", `url(${JSON.stringify(imageURL.href)})`);
+    }
+  }
+
+  const heroProperties = {
+    imagePosition: "--home-hero-position",
+    mobileImagePosition: "--home-hero-mobile-position",
+    overlay: "--home-hero-overlay",
+    mobileOverlay: "--home-hero-mobile-overlay"
+  };
+  for(const [key, variable] of Object.entries(heroProperties)){
+    if(typeof hero[key] === "string" && hero[key].trim()){
+      host.style.setProperty(variable, hero[key]);
+    }
+  }
+  const colorProperties = {
+    background: "--home-hero-background",
+    headline: "--home-hero-headline",
+    headlineAccent: "--home-hero-accent",
+    eyebrow: "--home-hero-eyebrow",
+    body: "--home-hero-body",
+    primaryButtonBackground: "--home-primary-bg",
+    primaryButtonText: "--home-primary-text",
+    primaryButtonBorder: "--home-primary-border",
+    secondaryButtonBackground: "--home-secondary-bg",
+    secondaryButtonText: "--home-secondary-text",
+    secondaryButtonBorder: "--home-secondary-border"
+  };
+  for(const [key, variable] of Object.entries(colorProperties)){
+    const color = hero.colors?.[key];
+    if(typeof color === "string" && CSS.supports("color", color)){
+      host.style.setProperty(variable, color);
+    }
+  }
+
+  const body = host.querySelector("[data-hero-body]");
   body.replaceChildren();
-  for(const p of (Array.isArray(page.hero?.body)?page.hero.body:[])){
-    if(typeof p!=="string")continue;
-    if(!p.trim()){const space=document.createElement("div");space.style.height="12px";body.appendChild(space);}
-    else AddText(body,"p",p);
+  for(const paragraph of (Array.isArray(hero.body) ? hero.body : [])){
+    if(typeof paragraph === "string" && paragraph.trim()){
+      AddText(body, "p", paragraph);
+    }
   }
+  body.hidden = !body.childElementCount;
+
+  const actions = host.querySelector("[data-hero-actions]");
+  actions.replaceChildren();
+  for(const button of (Array.isArray(hero.buttons) ? hero.buttons : [])){
+    if(typeof button?.label !== "string" || !button.label.trim() ||
+       typeof button.href !== "string" || !button.href.trim()) continue;
+    const url = new URL(button.href, window.location.href);
+    if(!["http:", "https:", "mailto:", "tel:"].includes(url.protocol)) continue;
+    const style = button.type === "primary" ? "primary" : "secondary";
+    AddLink(actions, button.href, button.label, "music-hero-button " + style);
+  }
+  actions.hidden = !actions.childElementCount;
+  host.hidden = false;
 }
 // -----------------------------------------------------------------------------
 // Dynamic sections — keep JSON compatibility with Classic presentation.
@@ -203,8 +276,8 @@ async function Main(){
   }
 
   await loadHeaderFooter();
-  const {branch,settings}=await HF_main();
-  const data=await loadBranch(branch,"Index")||{};
+  const {settings}=await HF_main();
+  const data=await LoadHome();
   RenderHero(data,settings);
   RenderMiddleSections(data,settings);
   RenderContact(data,settings);
@@ -213,3 +286,4 @@ async function Main(){
   }
 }
 Main().catch(error=>window.SiteErrors.Handle(error));
+

@@ -1,0 +1,243 @@
+:root{
+  --bg:#000000;
+  --card:#171720;
+  --text:#f1f1f3;
+  --muted:#b8b8c7;
+  --border:#2a2a38;
+  --accent:#b11a25;
+  --topbar-bg:#0f0f12;
+  --footer-bg:#0f0f12;
+  --link-color:#0f0f12;
+  --button-bg:#0f0f12;
+  --button-text:#0f0f12;
+  --hero-overlay:#0f0f12;
+}
+
+
+*{box-sizing:border-box}
+body{
+	margin:0;
+	font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+	background:var(--bg);
+	color:var(--text);
+	padding-top: var(--header-height, 0px);
+	}
+a{color:inherit}
+
+/* Music homepage hero. The defaults are overridden by Home.json.
+   All selectors are scoped to the homepage body, not the Classic shell. */
+.music-hero{
+  --home-hero-image:none;
+  --home-hero-background:var(--bg);
+  --home-hero-position:center 46%;
+  --home-hero-mobile-position:center;
+  --home-hero-overlay:linear-gradient(90deg,#080709f5 0%,#08070ad9 29%,#08070a47 74%),linear-gradient(0deg,#080609a8,transparent 65%);
+  --home-hero-mobile-overlay:linear-gradient(90deg,#09070bcc,#09070b43),linear-gradient(0deg,#09070bcf,transparent);
+  --home-hero-headline:#f6f2fb;
+  --home-hero-accent:#d2afea;
+  --home-hero-eyebrow:#c3a0ee;
+  --home-hero-body:var(--muted);
+  --home-primary-bg:var(--accent);
+  --home-primary-text:#fff;
+  --home-primary-border:var(--accent);
+  --home-secondary-bg:var(--card);
+  --home-secondary-text:#f5eefb;
+  --home-secondary-border:var(--border);
+  position:relative;
+  isolation:isolate;
+  min-height:480px;
+  display:grid;
+  align-items:end;
+  overflow:hidden;
+  background:var(--home-hero-background);
+}
+.music-hero[hidden],.music-hero [hidden]{display:none !important}
+.music-hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background-image:var(--home-hero-overlay),var(--home-hero-image);
+  background-position:var(--home-hero-position);
+  background-size:cover;
+  background-repeat:no-repeat;
+}
+.music-hero-inner{
+  width:100%;
+  max-width:1180px;
+  margin:0 auto;
+  padding:88px 40px 65px;
+}
+.music-hero .music-hero-eyebrow{
+  margin:0 0 12px;
+  color:var(--home-hero-eyebrow);
+  font-size:.72rem;
+  line-height:1.4;
+  font-weight:750;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+.music-hero h1{
+  max-width:850px;
+  margin:0;
+  color:var(--home-hero-headline);
+  font-size:clamp(3.1rem,7.4vw,7.3rem);
+  line-height:.98;
+  font-weight:800;
+  letter-spacing:-.065em;
+  overflow-wrap:anywhere;
+}
+.music-hero h1 .music-hero-accent{
+  display:block;
+  color:var(--home-hero-accent);
+}
+.music-hero-body{
+  margin-top:22px;
+  max-width:46ch;
+  color:var(--home-hero-body);
+  font-size:1rem;
+  line-height:1.5;
+}
+.music-hero-body p{margin:0}
+.music-hero-body p+p{margin-top:12px}
+.music-hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:26px;
+}
+.music-hero-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 20px;
+  border:1px solid;
+  border-radius:6px;
+  font:inherit;
+  font-size:.9rem;
+  font-weight:650;
+  line-height:1.5;
+  text-decoration:none;
+  transition:filter .15s ease;
+}
+.music-hero-button.primary{
+  background:var(--home-primary-bg);
+  border-color:var(--home-primary-border);
+  color:var(--home-primary-text);
+}
+.music-hero-button.secondary{
+  background:var(--home-secondary-bg);
+  border-color:var(--home-secondary-border);
+  color:var(--home-secondary-text);
+}
+.music-hero-button:hover{filter:brightness(1.15)}
+.music-hero-button:focus-visible{
+  outline:2px solid var(--home-hero-headline);
+  outline-offset:3px;
+}
+.music-home .music-home-sections{
+  width:100%;
+  padding-top:22px;
+}
+.grid{display:grid;gap:14px}
+.grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+@media(max-width:850px){
+  .music-hero-inner{padding-left:24px;padding-right:24px}
+}
+@media(max-width:600px){
+  .music-hero{min-height:410px}
+  .music-hero::before{
+    background-image:var(--home-hero-mobile-overlay),var(--home-hero-image);
+    background-position:var(--home-hero-mobile-position);
+  }
+  .music-hero-inner{padding:80px 19px 38px}
+  .music-hero h1{font-size:clamp(2.2rem,9.5vw,3.1rem);letter-spacing:-.045em}
+  .music-hero-actions{margin-top:20px}
+  .music-hero-button{padding:10px 14px;font-size:.84rem}
+}
+
+/*-------------- About --------------*/
+[data-about-body] p{
+  margin-bottom:12px;
+}
+@media (max-width:900px){.grid.cols-3{grid-template-columns:1fr}}
+.card{border:1px solid var(--border);border-radius:18px;padding:16px;background:var(--card)}
+.card h1,.card h2,.card h3{margin:0 0 10px 0}
+.card p{margin:0;color:var(--muted)}
+
+
+/*-------------- Braches / serveces --------------*/
+.branch-item{display:flex;gap:12px;align-items:flex-start}
+.branch-item img{
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  object-fit:contain;
+  border:none;
+  background:none;
+}
+.branch.clickable{
+  cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+
+.branch.clickable:hover{
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(0,0,0,.25);
+}
+
+/* Contact and services */
+.contact-section{margin-top:14px;scroll-margin-top:calc(var(--header-height, 0px) + 14px);}
+.contact-section[hidden]{display:none;}
+.contact-section > div + div{margin-top:20px;padding-top:20px;border-top:1px solid var(--border);}
+.contact-section p + p{margin-top:10px;}
+.contact-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px;overflow-wrap:anywhere;}
+.contact-actions a{color:var(--link-color);}
+.contact-actions .contact-button{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--button-bg);color:var(--button-text);text-decoration:none;border:1px solid var(--border);}
+
+/* Dynamic homepage sections: follow top-level Index.json order. */
+.classic-dynamic-section{margin-top:14px}
+.classic-dynamic-section>.card{min-width:0}
+.classic-dynamic-section .section-description{margin:0 0 16px;color:var(--muted)}
+.classic-section-content>p{margin:0 0 12px;color:var(--muted)}
+.classic-section-content>.grid{margin-top:14px}
+.classic-section-content .branch-item>div{min-width:0}
+.classic-section-content .branch-item a{color:var(--link-color,var(--text));text-decoration:none}
+.classic-section-content .branch-item a:hover{text-decoration:underline}
+.classic-dynamic-section .card .badge{margin-top:8px}
+
+
+/* Classic sections share the same flat background as the Services cards. */
+.classic-dynamic-section {
+  margin-top: 14px;
+  min-width: 0;
+  scroll-margin-top: calc(var(--header-height, 0px) + 14px);
+}
+.classic-section-card {
+  background: var(--card);
+}
+.classic-section-content {
+  min-width: 0;
+}
+.classic-section-content .classic-section-paragraph {
+  max-width: 75ch;
+  margin: 0;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.classic-section-content .classic-section-paragraph + .classic-section-paragraph {
+  margin-top: 12px;
+}
+.classic-paragraph-break {
+  height: 16px;
+}
+.classic-item-grid { margin-top: 14px; }
+.classic-item { min-width: 0; }
+.classic-item h3 { overflow-wrap: anywhere; }
+.classic-section-content .classic-item-note {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: .9em;
+}
+

@@ -3,33 +3,38 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="description" content="Themadhood sites main page" />
+  <meta name="description" content="" />
   <link rel="icon" data-site-favicon href="">
   <link rel="stylesheet" href="/GlobalAssets/HeaderFooter/Classic/HeaderFooter.css" />
-  <link rel="stylesheet" href="/Music/Assets/IndexPage/Index.css" />
-  <title>Themadhood</title>
+  <link rel="stylesheet" href="/Music/Assets/HomePage/Home.css" />
+  <title></title>
 </head>
 <body data-page="home">
 
   <div id="shared-header"></div>
 
-  <div class="container" style="padding-top:22px">
-    <div class="hero">
-      <div class="hero-bg" data-hero-bg></div>
-	  <img class="hero-headshot" data-hero-headshot alt="Headshot">
-      <div class="hero-content">
-        <h1 data-hero-headline></h1>
-        <div data-hero-body></div>
+  <main class="music-home">
+    <section class="music-hero" data-hero aria-labelledby="home-hero-title" hidden>
+      <div class="music-hero-inner">
+        <p class="music-hero-eyebrow" data-hero-eyebrow hidden></p>
+        <h1 id="home-hero-title">
+          <span data-hero-headline></span>
+          <span class="music-hero-accent" data-hero-headline-accent hidden></span>
+        </h1>
+        <div class="music-hero-body" data-hero-body hidden></div>
+        <div class="music-hero-actions" data-hero-actions hidden></div>
       </div>
-    </div>
+    </section>
 
-    <div id="classic-sections" data-dynamic-sections></div>
-    <section class="card contact-section" id="contact" hidden></section>
-  </div>
+    <div class="container music-home-sections">
+      <div id="classic-sections" data-dynamic-sections></div>
+      <section class="card contact-section" id="contact" hidden></section>
+    </div>
+  </main>
 
   <div id="shared-footer"></div>
 
   <script src="/GlobalAssets/JS/ErrorHandler.js" onerror="location.replace('/GlobalAssets/Pages/Error/Fatal.html')"></script>
-  <script type="module" src="/Music/Assets/IndexPage/Index.js" onerror="window.SiteErrors.Fatal('MODULE_LOAD_FAILED')"></script>
+  <script type="module" src="/Music/Assets/HomePage/Home.js" onerror="window.SiteErrors.Fatal('MODULE_LOAD_FAILED')"></script>
 </body>
 </html>
