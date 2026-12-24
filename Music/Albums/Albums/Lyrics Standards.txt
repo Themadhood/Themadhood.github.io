@@ -1,0 +1,41 @@
+Lyrics Standards
+================
+
+These standards apply to the "lyrics" array in every song JSON file.
+
+1. Store each lyric line as its own JSON string. Do not combine two or more
+   intended lines into one string, even if the text is short enough to fit.
+   Split clearly joined lines at their intended boundaries; do not arbitrarily
+   wrap a single naturally long lyric line.
+2. Store each section heading on its own line, at the start of its section.
+   A heading must never be attached to the end of a lyric line.
+3. Use one empty string ("") between sections. Do not add an empty string
+   before the first line or at the end of the lyrics array.
+4. Do not put an empty string between a section heading and its first lyric.
+5. Use consistent plain section names and capitalization, for example:
+   Intro, Verse 1, Verse 2, Pre-Chorus, Chorus, Bridge, Final Chorus, Outro.
+   Remove brackets or parentheses which only surround an entire heading.
+   Retain meaningful section qualifiers, performance notes and stage directions.
+6. Each entry should have consistent indentation and no unintended leading
+   or trailing whitespace within the string. Blank separators are represented
+   by the empty string "", not a string containing whitespace.
+7. Preserve the existing lyric words, punctuation, repetitions, spelling,
+   capitalization within the lyrics, order and meaningful performance notes.
+   This is a formatting pass, not a songwriting or content-revision pass.
+8. If a section boundary or missing title is unclear, leave it as supplied
+   and flag it for review rather than guessing. If lyrics are empty, keep
+   the array empty. Do not invent missing lyrics.
+9. Preserve all other song JSON fields and keep the JSON valid.
+
+Format example (placeholder text):
+    "lyrics": [
+        "Verse 1",
+        "[First lyric line]",
+        "[Second lyric line]",
+        "",
+        "Pre-Chorus",
+        "[First pre-chorus line]",
+        "",
+        "Chorus",
+        "[First chorus line]"
+    ]
