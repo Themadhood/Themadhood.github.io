@@ -114,7 +114,7 @@ function FindLink(sections, reference){
 function ApplyTheme(host, theme){
     const colors = {
         background:"--links-bg", headline:"--links-ink", muted:"--links-muted",
-        highlight:"--links-highlight", border:"--links-line", panel:"--links-panel",
+        accent:"--links-accent", border:"--links-line", panel:"--links-panel",
         featuredPanel:"--links-featured-panel", panelAccent:"--links-panel-accent",
         featuredAccent:"--links-featured-accent", primaryButtonBackground:"--links-primary-bg",
         primaryButtonText:"--links-primary-text", primaryButtonBorder:"--links-primary-border",

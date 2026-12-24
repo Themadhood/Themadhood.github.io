@@ -57,7 +57,7 @@
         "background": "#0c0b0e",
         "headline": "#f5f2f7",
         "muted": "#c1bdca",
-        "highlight": "#0a2df8",
+        "accent": "#0a2df8",
         "border": "#39343f",
         "panel": "#1b1721",
         "featuredPanel": "#2e1b36",
