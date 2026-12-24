@@ -67,7 +67,7 @@
         "primaryButtonText": "#ffffff",
         "primaryButtonBorder": "#b91cb8",
         "secondaryButtonBackground": "#231c29",
-        "secondaryButtonText": "#f7effb",
+        "secondaryButtonText": "#0a2df8",
         "secondaryButtonBorder": "#514457",
         "heroGradient": "radial-gradient(ellipse 90% 420px at 78% 0%, #271533 0%, #161019 50%, #0c0b0e 100%)",
         "supportGradient": "linear-gradient(115deg, #201523 0%, #2e1a34 65%, #401a43 100%)",
