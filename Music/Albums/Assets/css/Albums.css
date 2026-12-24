@@ -557,14 +557,64 @@ body.albums-embedded #shared-header,body.albums-embedded #shared-footer{display:
 .library-song-name{font-weight:650;overflow-wrap:anywhere;line-height:1.35}
 .library-song-album,.library-song-length{font-size:.81rem;color:var(--muted);overflow-wrap:anywhere;line-height:1.35}
 .library-song-icon{color:var(--accent);text-align:center;font-size:1.15rem}
-.library-song-details{margin:6px 0 12px;padding:20px!important;background:var(--card)!important}
-.library-song-details .showcase-title{margin-bottom:10px}
+/* Keep the existing expandable track layout, using the same visual theme as the library. */
+.library-song-row[aria-expanded=true]{box-shadow:inset 2px 0 var(--accent)}
+.library-song-details{
+  margin:0 0 12px;
+  padding:20px;
+  border:0;
+  border-bottom:1px solid var(--border);
+  border-radius:0;
+  background:var(--card);
+  box-shadow:inset 2px 0 var(--accent);
+  overflow-wrap:anywhere;
+}
+.library-song-details .showcase-image{border-radius:4px;background:var(--albums-content-background,#0c0b0e)}
+.library-song-details .showcase-title{margin-bottom:10px;font-size:clamp(1.25rem,2.4vw,1.65rem);line-height:1.2;letter-spacing:-.035em;font-weight:800}
 .library-song-details .showcase-block{margin:15px 0}
-.library-song-details .showcase-block h4{margin:0 0 6px}
-.library-song-details .showcase-block p{font-size:.94rem;line-height:1.6;margin-bottom:8px}
+.library-song-details .showcase-block h4{margin:0 0 6px;font-size:.94rem;font-weight:750;color:var(--text)}
+.library-song-details .showcase-block p{font-size:.94rem;line-height:1.6;margin-bottom:8px;color:var(--muted)}
 .library-song-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
 .library-text-button{padding:0;border:0;background:none;color:var(--accent)!important;font-size:.85rem!important;font-weight:650!important;text-decoration:none}
 .library-text-button:hover{text-decoration:underline}
+.library-song-actions .library-text-button,.library-song-actions .showcase-share-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:8px 12px;border:1px solid var(--border);border-radius:6px;
+  background:var(--albums-content-background,#0c0b0e);color:var(--text)!important;
+  font-size:.85rem!important;font-weight:650!important;line-height:1.25;text-decoration:none;
+}
+.library-song-actions .library-text-button:hover,.library-song-actions .showcase-share-button:hover{
+  background:var(--card-hover);text-decoration:none;border-color:var(--accent);
+}
+.library-song-actions .showcase-share-icon{color:var(--text)}
+.library-song-details .showcase-meta{gap:0;margin-top:14px;border-top:1px solid var(--border)}
+.library-song-details .showcase-meta-row{
+  padding:8px 0;
+  border-bottom:1px solid var(--border);
+  border-bottom-color:color-mix(in srgb,var(--border) 35%,transparent);
+  font-size:.88rem;
+}
+.library-song-details .showcase-meta-key{font-weight:650;color:var(--muted)}
+.library-song-details .showcase-meta-value{min-width:0;color:var(--text)}
+.library-song-details .showcase-soundcloud-player{
+  border:1px solid var(--border);border-radius:6px;
+  background:var(--albums-content-background,#0c0b0e);overflow:hidden;
+}
+.library-song-details .showcase-dropdown{
+  border:1px solid var(--border);
+  border-radius:6px;background:var(--albums-content-background,#0c0b0e);
+}
+.library-song-details .showcase-dropdown-toggle{
+  padding:12px 14px;background:var(--card-hover);color:var(--text);
+  font-size:.95rem;font-weight:650;
+}
+.library-song-details .showcase-dropdown-toggle:hover{filter:brightness(1.12);opacity:1}
+.library-song-details .showcase-dropdown-toggle:focus-visible{outline-offset:-3px}
+.library-song-details .showcase-dropdown-icon{color:var(--accent)}
+.library-song-details .showcase-dropdown > .showcase-dropdown-body{
+  margin:0;padding:14px;border:0;border-top:1px solid var(--border);
+  border-radius:0;background:transparent;
+}
 .library-album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:18px}
 .library-album-card{display:block;padding:0;border:0;background:none;text-align:left;min-width:0}
 .library-album-card:hover .library-album-art{filter:brightness(1.15)}
@@ -592,7 +642,7 @@ body.albums-embedded #shared-header,body.albums-embedded #shared-footer{display:
   .albums-menu-button,.albums-menu-dropdown>summary{border:1px solid var(--border);font-size:.8rem!important}
   .albums-toolbar{flex-wrap:wrap;gap:8px;margin-bottom:18px}
   .albums-search-box{min-width:100%}
-  .library-song-details{padding:14px!important}
+  .library-song-details{padding:14px}
   .library-album-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 body.albums-embedded .albums-hero-inner{padding-top:24px}

@@ -47,12 +47,12 @@
             "gradient": "radial-gradient(ellipse at 76% 40%, #3c163a 0%, #21121f 32%, #0c0b0e 75%)",
             "headline": "#f5f2f7",
             "body": "#b8b6c3",
-            "eyebrow": "#c3a0ee",
+            "eyebrow": "#0a2df8",
             "primaryButtonBackground": "#a709a6",
             "primaryButtonText": "#ffffff",
             "primaryButtonBorder": "#c125bd",
             "secondaryButtonBackground": "#1c1822",
-            "secondaryButtonText": "#f5eefb",
+            "secondaryButtonText": "#0a2df8",
             "secondaryButtonBorder": "#514457"
         }
     },
@@ -60,8 +60,8 @@
         "background": "#0c0b0e",
         "headline": "#f5f2f7",
         "body": "#b8b6c3",
-        "accent": "#c3a0ee",
-        "border": "#39313d",
+        "accent": "#0a2df8",
+        "border": "#a709a6",
         "cardBackground": "#18151c",
         "cardHover": "#27202d"
     },

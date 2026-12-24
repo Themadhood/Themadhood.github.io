@@ -3,8 +3,8 @@
         "background": "#09090d",
         "headline": "#f6f2fb",
         "muted": "#b8b6c3",
-        "accent": "#cf9dff",
-        "eyebrow": "#c3a0ee",
+        "accent": "#0a2df8",
+        "eyebrow": "#0a2df8",
         "border": "#282530",
         "card": "#15121b",
         "cardBorder": "#50375f",
@@ -16,7 +16,7 @@
         "primaryButtonText": "#ffffff",
         "primaryButtonBorder": "#b71bb6",
         "secondaryButtonBackground": "#1c1822",
-        "secondaryButtonText": "#f5eefb",
+        "secondaryButtonText": "#0a2df8",
         "secondaryButtonBorder": "#514457"
     },
     "hero": {
