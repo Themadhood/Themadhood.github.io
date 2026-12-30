@@ -14,6 +14,8 @@
 - [ ] #185: update music albums json
 - [ ] #186: Add Redirects for Projects
 - [ ] #256: Update Pages
+- [ ] #267: Add Funding Page to all branches
+- [ ] #268: Add AI-Usage to all branches
 
 ---
 
@@ -104,11 +106,9 @@
 ## #128: Search bar
 
 - State: open
-- Updated: 2026-12-15T21:22:52Z
+- Updated: 2026-12-30T18:44:28Z
 - URL: https://github.com/Themadhood/Themadhood.github.io/issues/128
 - Labels: None
-
-search bar on Showcase - check its optionally displayed
 
 add global search bar
 - add option to search 
@@ -168,5 +168,67 @@ set up a script that makes redirects for projects
 - Labels: None
 
 move page shared functions into a .js in that page's root dir
+
+---
+
+## #267: Add Funding Page to all branches
+
+- State: open
+- Updated: 2026-12-30T18:37:44Z
+- URL: https://github.com/Themadhood/Themadhood.github.io/issues/267
+- Labels: None
+
+- [x] - Applications
+- [ ] - Apps
+- [ ] - Automations
+- [x] - Codes
+- [ ] - Coding-Foundations
+- [ ] - Databases
+- [ ] - Development-Tools
+- [ ] - Executables
+- [ ] - Games
+- [ ] - Goods
+- [x] - Media
+- [x] - Music
+- [x] - Pequot
+- [ ] - Photos
+- [ ] - PI-Automations
+- [ ] - PI-Relays
+- [x] - PI-Solutions
+- [ ] - PI-Utilities
+- [ ] - Scripts
+- [x] - Systems
+- [ ] - Videos
+
+---
+
+## #268: Add AI-Usage to all branches
+
+- State: open
+- Updated: 2026-12-30T18:36:46Z
+- URL: https://github.com/Themadhood/Themadhood.github.io/issues/268
+- Labels: None
+
+- [ ] - Applications
+- [ ] - Apps
+- [ ] - Automations
+- [ ] - Codes
+- [ ] - Coding-Foundations
+- [ ] - Databases
+- [ ] - Development-Tools
+- [ ] - Executables
+- [ ] - Games
+- [ ] - Goods
+- [ ] - Media
+- [ ] - Music
+- [ ] - Pequot
+- [ ] - Photos
+- [ ] - PI-Automations
+- [ ] - PI-Relays
+- [ ] - PI-Solutions
+- [ ] - PI-Utilities
+- [ ] - Scripts
+- [ ] - Systems
+- [ ] - Videos
 
 ---
