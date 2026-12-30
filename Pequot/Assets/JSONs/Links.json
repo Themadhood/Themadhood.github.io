@@ -44,6 +44,21 @@
 		
 		
 		{
+		"title": "Help Fund the Projects You Love",
+		"links": [
+			{
+			"label": "Ko-Fi",
+			"href": "https://ko-fi.com/themadhood_pequot"
+			},
+			{
+			"label": "Buy Me A Coffee",
+			"href": "https://buymeacoffee.com/themadhood_pequot"
+			}
+		]
+		},
+		
+		
+		{
 		"title": "Other Business Links",
 		"links": [
 			{
@@ -164,7 +179,8 @@
 			"sections": [
 				"Listen",
 				"Social Links",
-				"Resources"
+				"Resources",
+				"Help Support the Music You Love"
 			]
 		},
 		{

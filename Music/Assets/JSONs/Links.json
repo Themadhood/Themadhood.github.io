@@ -65,6 +65,15 @@
                 }
             ]
         },
+		{
+		"title": "Help Support the Music You Love",
+		"links": [
+			{
+			"label": "Bandcamp",
+			"href": "https://themadhood-pequot.bandcamp.com/"
+			}
+		]
+		},
         {
             "title": "Media & Publications Links",
             "links": [
