@@ -37,6 +37,7 @@ page background). Header and footer remain controlled by Settings.json.
 | heroBg | Hero background |
 | text | Main text, headings and goal amounts |
 | muted | Body paragraphs, captions and secondary text |
+| eyebrowColor | Hero eyebrow label (defaults to muted) |
 | linkColor | Inline links, text links and focus outlines |
 | card | Goal card background |
 | border | Section dividers, card, image and button borders |

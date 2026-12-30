@@ -274,6 +274,7 @@ function ApplyTheme(settings, data) {
         "--fund-hero-bg": page.heroBg || colors.bg || "#000",
         "--fund-ink": page.text || branch.linkColor || "#f5f5f5",
         "--fund-copy": colors.muted || "#b8b8c2",
+        "--fund-eyebrow": colors.eyebrowColor || colors.muted || "#b8b8c2",
         "--fund-link": colors.linkColor || "#f5f5f5",
         "--fund-line": colors.border || "#2a2a34",
         "--fund-card": colors.card || "#171720",

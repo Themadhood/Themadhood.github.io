@@ -4,6 +4,7 @@
     --fund-hero-bg: var(--fund-bg);
     --fund-ink: var(--link-color, #f5f5f5);
     --fund-copy: var(--muted, #b8b8c2);
+    --fund-eyebrow: var(--fund-copy);
     --fund-link: var(--link-color, #f5f5f5);
     --fund-card: var(--card, #171720);
     --fund-accent: var(--accent, #74131c);
@@ -46,7 +47,7 @@ body.eclipse-fund {
     font: 600 12px/1.5 ui-monospace, Consolas, monospace;
     text-transform: uppercase;
     letter-spacing: .13em;
-    color: var(--fund-copy);
+    color: var(--fund-eyebrow);
 }
 .eclipse-fund h1, .eclipse-fund h2, .eclipse-fund h3, .eclipse-fund h4 {
     color: var(--fund-ink);
