@@ -51,6 +51,10 @@
                 "href": "/Media/BizCard"
             },
             {
+                "label": "Help Fund",
+                "href": "/Media/Fund"
+            },
+            {
                 "label": "Links",
                 "href": "/Media/Links"
             }

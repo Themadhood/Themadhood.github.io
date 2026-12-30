@@ -56,6 +56,10 @@
                 "href": "/Music/BizCard"
             },
             {
+                "label": "Help Fund",
+                "href": "/Music/Fund"
+            },
+            {
                 "label": "Links",
                 "href": "/Music/Links"
             }

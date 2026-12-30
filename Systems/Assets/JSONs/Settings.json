@@ -51,6 +51,10 @@
                 "href": "/Systems/BizCard"
             },
             {
+                "label": "Help Fund",
+                "href": "/Systems/Fund"
+            },
+            {
                 "label": "Links",
                 "href": "/Systems/Links"
             }

@@ -50,6 +50,10 @@
                 "href": "/Applications/BizCard"
             },
             {
+                "label": "Help Fund",
+                "href": "/Applications/Fund"
+            },
+            {
                 "label": "Links",
                 "href": "/Applications/Links"
             }
