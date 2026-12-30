@@ -1,15 +1,19 @@
-# Eclipse Stats
+# Music Stats (Eclipse)
 
-A shared, JSON-driven annual statistics page. The branch redirect selects the
-Eclipse renderer with a branch ID and optional year. Each year is loaded
-independently; no other years' data or images are fetched by the renderer.
+Music's JSON-driven annual statistics page is implemented locally, like its
+Albums, Story and Production pages. Each year is loaded independently; no other
+years' data or images are fetched by the renderer.
 
 ## Directory layout
 
-    <Branch>/Stats/
+    Music/Stats/
         index.html
         index_.html
         Stats.json
+        README.md
+        Assets/
+            Stats.css
+            Stats.js
         2026/
             Stats.json
             images...
@@ -17,11 +21,11 @@ independently; no other years' data or images are fetched by the renderer.
             Stats.json
             images...
 
-For Music, use /Music/Stats/?year=2026 or the shared template URL:
- /GlobalAssets/Pages/Stats/Eclipse/Stats.html?branch=music&year=2026.
-Both redirect files preserve a four-digit year and the optional fragment.
+Use /Music/Stats/?year=2026 to link to a particular year. The page ensures
+branch=music for the shared header and footer. index_.html redirects back to
+the Stats page while preserving the requested four-digit year and fragment.
 
-## Shared Stats.json
+## Page Stats.json
 
 - title: browser tab title (the selected year's title is prepended).
 - description: metadata description.

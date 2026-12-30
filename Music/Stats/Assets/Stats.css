@@ -1,4 +1,4 @@
-/* Eclipse Stats page. The branch Stats.json owns the page palette. */
+/* Music / Eclipse Stats. Music/Stats/Stats.json owns the page palette. */
 :root {
     --stats-bg: var(--bg, #000);
     --stats-hero-bg: var(--stats-bg);

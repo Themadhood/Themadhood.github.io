@@ -1,10 +1,10 @@
 /**
- * Stats / Eclipse
- * Stats/Stats.json owns the shared page settings and available years.
+ * Music Stats / Eclipse
+ * Music/Stats/Stats.json owns the page settings and available years.
  * Stats/<year>/Stats.json owns that year's content and relative assets.
  */
 import { loadHeaderFooter, HF_main } from "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.js";
-import { loadPath, resolveBranchFolder } from "/GlobalAssets/JS/OpenJsons.js";
+import { loadPath } from "/GlobalAssets/JS/OpenJsons.js";
 
 const Text = value => typeof value === "string" ? value.trim() : "";
 const Display = value => typeof value === "number" && Number.isFinite(value) ? String(value) : Text(value);
@@ -452,9 +452,15 @@ function ApplyTheme(settings, data) {
 }
 
 async function Main() {
+    // This page belongs exclusively to Music, like Albums, Story and Production.
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("branch") !== "music") {
+        url.searchParams.set("branch", "music");
+        window.history.replaceState(window.history.state, "", url.href);
+    }
     await loadHeaderFooter();
-    const { branch, settings } = await HF_main();
-    const folder = "/" + await resolveBranchFolder(branch) + "/Stats/";
+    const { settings } = await HF_main();
+    const folder = "/Music/Stats/";
     const data = await loadPath(folder, "Stats");
     const base = new URL(folder, location.origin);
     const labels = Labels(data);
@@ -463,7 +469,6 @@ async function Main() {
     const openImage = CreateViewer(labels);
     RenderHero(data, base, openImage, labels);
     const years = AvailableYears(data);
-    const url = new URL(location.href);
     const year = ChooseYear(data, years, url.searchParams.get("year"));
     document.title = Text(data.title) || Text(data.hero.headline);
     if (Text(data.description)) document.querySelector('meta[name="description"]').content = data.description;
