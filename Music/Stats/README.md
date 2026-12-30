@@ -9,11 +9,11 @@ years' data or images are fetched by the renderer.
     Music/Stats/
         index.html
         index_.html
-        Stats.json
         README.md
         Assets/
             Stats.css
             Stats.js
+            Stats.json
         2026/
             Stats.json
             images...
@@ -52,7 +52,7 @@ the explicit list after making the new folder and its Stats.json.
   the section), and blocks. Empty sections are omitted.
 
 Images and relative links in the annual JSON are resolved from that year's
-folder. Hero assets resolve from the parent Stats folder. Root-relative URLs
+folder. Hero assets resolve from the Stats/Assets folder. Root-relative URLs
 work across the site, and URLs beginning with # link to a section on that page.
 
 Rich text supports [linked words](/Music/Albums/), **bold**, and *italic*.
@@ -131,5 +131,5 @@ the branch Settings.json.
 | lightboxBackdrop | Image viewer backdrop |
 | lightboxImageBg | Viewer image area |
 
-Only Stats.json and the corresponding yearly data JSON files need editing for
+Only Assets/Stats.json and the corresponding yearly data JSON files need editing for
 future annual updates.

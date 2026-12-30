@@ -1,6 +1,6 @@
 /**
  * Music Stats / Eclipse
- * Music/Stats/Stats.json owns the page settings and available years.
+ * Music/Stats/Assets/Stats.json owns the page settings and available years.
  * Stats/<year>/Stats.json owns that year's content and relative assets.
  */
 import { loadHeaderFooter, HF_main } from "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.js";
@@ -461,8 +461,9 @@ async function Main() {
     await loadHeaderFooter();
     const { settings } = await HF_main();
     const folder = "/Music/Stats/";
-    const data = await loadPath(folder, "Stats");
-    const base = new URL(folder, location.origin);
+    const assetsFolder = folder + "Assets/";
+    const data = await loadPath(assetsFolder, "Stats");
+    const base = new URL(assetsFolder, location.origin);
     const labels = Labels(data);
     if (!Text(data.hero?.headline) && !Text(data.title)) throw new Error("Stats.json requires hero.headline or title");
     ApplyTheme(settings, data);
