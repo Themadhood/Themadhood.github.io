@@ -1,7 +1,7 @@
 {
     "year": 2026,
     "title": "2026",
-    "period": "Amuse Insights · snapshots captured December 30, 2026",
+    "period": "Insights · snapshots captured for 2026",
     "intro": [
         "Thank you to everyone who listened to my music this year. Here is a look at where it reached, how it was streamed, and the platforms listeners used."
     ],
@@ -17,7 +17,7 @@
                         {
                             "label": "Reported streams",
                             "value": "2.57K",
-                            "note": "All Stores, as shown in the Amuse platform snapshot."
+                            "note": "All Stores, as shown in the snapshot. not all music platforms are recorded"
                         },
                         {
                             "label": "Countries reached",
@@ -74,16 +74,16 @@
                 },
                 {
                     "type": "paragraph",
-                    "text": "Counts marked K are rounded as displayed by Amuse. The Deezer panel reports no data."
+                    "text": "Counts marked K are rounded. not all platforms are recorded"
                 },
                 {
                     "type": "image",
                     "src": "Screenshot 2026-12-30 144247.png",
-                    "alt": "Amuse Insights stores breakdown showing the reported All Stores total and percentages by platform.",
+                    "alt": "Insights stores breakdown showing the reported All Stores total and percentages by platform.",
                     "title": "2026 streaming platform breakdown",
                     "label": "View original platform breakdown",
                     "display": "link",
-                    "caption": "Source: Amuse Insights stores breakdown, captured December 30, 2026."
+                    "caption": ""
                 }
             ]
         },
@@ -99,10 +99,10 @@
                 {
                     "type": "image",
                     "src": "Screenshot 2026-12-30 144216.png",
-                    "alt": "Amuse streaming history graph with daily platform trends and a reported total of 2,442 streams.",
+                    "alt": "streaming history graph with daily platform trends and a reported total of 2,442 streams.",
                     "title": "2026 streaming history",
                     "align": "full",
-                    "caption": "Source: Amuse Insights streaming graph. The displayed date axis extends through December 28. Streaming data is reported by the stores and is not a royalty calculation."
+                    "caption": "Streaming data is reported by the stores."
                 }
             ]
         },
@@ -121,12 +121,12 @@
                     "alt": "Amuse Insights world map showing the relative distribution of listeners across countries.",
                     "title": "2026 listener map",
                     "align": "full",
-                    "caption": "Source: Amuse Insights geographical streaming distribution."
+                    "caption": "geographical streaming distribution."
                 },
                 {
                     "type": "image",
                     "src": "Insights_111_Countries.png",
-                    "alt": "Detailed Amuse Insights list of 111 countries and their reported streaming statistics.",
+                    "alt": "Detailed Insights list of 111 countries and their reported streaming statistics.",
                     "title": "2026 country-by-country statistics",
                     "label": "View all 111 countries",
                     "display": "link",
