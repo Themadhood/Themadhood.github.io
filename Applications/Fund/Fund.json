@@ -1,6 +1,21 @@
 {
     "title": "Support Themadhood's Applications",
     "description": "Support practical apps, development tools, games, packaged releases, and long-term software maintenance.",
+    "colors": {
+        "bg": "#000000",
+        "heroBg": "#000000",
+        "text": "#f5f5f5",
+        "muted": "#b8b8c2",
+        "linkColor": "#f5f5f5",
+        "card": "#17171c",
+        "border": "#2a2a34",
+        "accent": "#242424",
+        "buttonBg": "#242424",
+        "buttonText": "#3a6fa4",
+        "sectionGradientStart": "#242424",
+        "sectionGradientEnd": "#000000",
+        "sectionGradientDirection": "LB-RT"
+    },
     "hero": {
         "eyebrow": "Support / Themadhood's Applications",
         "headline": "Help Fund the Applications You Love.",

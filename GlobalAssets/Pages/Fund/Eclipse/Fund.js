@@ -263,13 +263,30 @@ function RenderSections(sections, base) {
     }
 }
 
-function ApplyTheme(settings) {
-    const colors = settings.brand?.colors || {};
+function ApplyTheme(settings, data) {
+    const branch = settings.brand?.colors || {};
+    const page = data.colors || {};
+    const colors = { ...branch, ...page };
     const root = document.documentElement;
     const angles = { "LB-RT": "45deg", "LT-RB": "135deg", "LR": "90deg", "TB": "180deg" };
-    root.style.setProperty("--fund-gradient-start", colors.sectionGradientStart || colors.card || "#171720");
-    root.style.setProperty("--fund-gradient-end", colors.sectionGradientEnd || colors.bg || "#000");
-    root.style.setProperty("--fund-gradient-angle", angles[Text(colors.sectionGradientDirection).toUpperCase()] || "45deg");
+    const variables = {
+        "--fund-bg": colors.bg || "#000",
+        "--fund-hero-bg": page.heroBg || colors.bg || "#000",
+        "--fund-ink": page.text || branch.linkColor || "#f5f5f5",
+        "--fund-copy": colors.muted || "#b8b8c2",
+        "--fund-link": colors.linkColor || "#f5f5f5",
+        "--fund-line": colors.border || "#2a2a34",
+        "--fund-card": colors.card || "#171720",
+        "--fund-accent": colors.accent || "#74131c",
+        "--fund-button-bg": colors.buttonBg || "#171720",
+        "--fund-button-text": colors.buttonText || "#fff",
+        "--fund-gradient-start": colors.sectionGradientStart || colors.card || "#171720",
+        "--fund-gradient-end": colors.sectionGradientEnd || colors.bg || "#000",
+        "--fund-gradient-angle": angles[Text(colors.sectionGradientDirection).toUpperCase()] || "45deg"
+    };
+    for (const [name, value] of Object.entries(variables)) {
+        root.style.setProperty(name, value);
+    }
 }
 
 async function Main() {
@@ -279,7 +296,7 @@ async function Main() {
     const data = await loadPath(folder, "Fund");
     const base = new URL(folder, location.origin);
     if (!Text(data?.hero?.headline)) throw new Error("Fund.json requires hero.headline");
-    ApplyTheme(settings);
+    ApplyTheme(settings, data);
 
     document.title = Text(data.title) || data.hero.headline;
     if (Text(data.description)) {

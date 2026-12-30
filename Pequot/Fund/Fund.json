@@ -1,6 +1,21 @@
 {
     "title": "Support Themadhood Pequot",
     "description": "Help support the software, music, creative projects, and shared development behind the Themadhood network.",
+    "colors": {
+        "bg": "#000000",
+        "heroBg": "#000000",
+        "text": "#f5f5f5",
+        "muted": "#b8b8c2",
+        "linkColor": "#f5f5f5",
+        "card": "#17171c",
+        "border": "#2a2a34",
+        "accent": "#74131c",
+        "buttonBg": "#74131c",
+        "buttonText": "#f5f5f5",
+        "sectionGradientStart": "#74131c",
+        "sectionGradientEnd": "#000000",
+        "sectionGradientDirection": "LB-RT"
+    },
     "hero": {
         "eyebrow": "Support / Themadhood Pequot",
         "headline": "Help Fund the Projects You Love.",
