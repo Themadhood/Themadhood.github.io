@@ -64,7 +64,7 @@ function applyBranchFolderRules(branchId, rulesData){
 }
 
 
-async function resolveBranchFolder(branchId){
+export async function resolveBranchFolder(branchId){
 	const rulesData = await loadBranchRules();
 	return applyBranchFolderRules(branchId, rulesData);
 }

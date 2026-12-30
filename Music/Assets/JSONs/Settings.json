@@ -44,6 +44,10 @@
                 "href": "/Music/Albums/"
             },
             {
+                "label": "Stats",
+                "href": "/Music/Stats"
+            },
+            {
                 "label": "Story",
                 "href": "/Music/Story"
             },
@@ -54,6 +58,10 @@
             {
                 "label": "Card",
                 "href": "/Music/BizCard"
+            },
+            {
+                "label": "Help Fund",
+                "href": "/Music/Fund"
             },
             {
                 "label": "Links",

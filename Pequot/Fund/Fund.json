@@ -1,0 +1,164 @@
+{
+    "title": "Support Themadhood Pequot",
+    "description": "Help support the software, music, creative projects, and shared development behind the Themadhood network.",
+    "colors": {
+        "bg": "#000000",
+        "heroBg": "#000000",
+        "text": "#f5f5f5",
+        "muted": "#b8b8c2",
+        "eyebrowColor": "#b8b8c2",
+        "linkColor": "#f5f5f5",
+        "card": "#17171c",
+        "border": "#2a2a34",
+        "accent": "#74131c",
+        "buttonBg": "#74131c",
+        "buttonText": "#f5f5f5",
+        "sectionGradientStart": "#74131c",
+        "sectionGradientEnd": "#000000",
+        "sectionGradientDirection": "LB-RT"
+    },
+    "hero": {
+        "eyebrow": "Support / Themadhood Pequot",
+        "headline": "Help Fund the Projects You Love.",
+        "body": [
+            "Themadhood brings together software development, music, games, creative work, and the systems that connect them. Your support helps me keep building, maintaining, and sharing the projects you enjoy.",
+            "Choose how you would like to support my work, or learn more about what goes into creating it."
+        ],
+        "buttons": [
+            {
+                "label": "Ways to Support",
+                "href": "#ways-to-support",
+                "type": "button"
+            },
+            {
+                "label": "What You're Funding",
+                "href": "#what-youre-funding",
+                "type": "link"
+            }
+        ]
+    },
+    "sections": [
+        {
+            "id": "what-youre-funding",
+            "title": "What You're Funding",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "Themadhood Pequot is the central hub for the projects I develop across the network. Support can help cover the costs of development tools, testing, infrastructure, creative production, and the ongoing maintenance required to keep projects available."
+                },
+                {
+                    "type": "heading",
+                    "text": "Software & Development"
+                },
+                {
+                    "type": "image",
+                    "src": "/Development-Tools/Assets/Projects/RepoSync/Main.png",
+                    "align": "right",
+                    "width": 42,
+                    "alt": "RepoSync application interface",
+                    "caption": "RepoSync — one of the tools developed under Themadhood's Codes."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Projects like [RepoSync](/GlobalAssets/HTML/Project.html?branch=development-tools&data-json=Repo-Sync) and [DirectorySync](/GlobalAssets/HTML/Project.html?branch=automations&data-json=Directory-Sync) are built to solve practical problems and make everyday technical work easier."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Building software is more than writing code. Testing, updates, bug fixes, documentation, development infrastructure, and new features all take time and resources. Support helps make room for that ongoing work across [Themadhood's Codes](/Codes/)."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "It also helps make progress on the shared systems and foundations that other projects rely on, rather than focusing only on the finished applications people see."
+                },
+                {
+                    "type": "heading",
+                    "text": "Music & Creative Production"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Creating and releasing [music](/Music/) involves production, artwork, publishing, and distribution. Support helps cover these costs and makes it possible to continue developing new releases."
+                },
+                {
+                    "type": "heading",
+                    "text": "Games & Other Projects"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Support also helps with experimental systems, [game development](/Games/), and other creative projects that are still growing within the Themadhood network."
+                }
+            ]
+        },
+        {
+            "id": "ways-to-support",
+            "title": "Ways to Support",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "Choose the platform that best suits how you want to help. Whether through ongoing support, an individual contribution, or a music purchase, you can be part of keeping the projects moving forward."
+                },
+                {
+                    "type": "platforms",
+                    "items": [
+                        {
+                            "title": "Patreon",
+                            "body": [
+                                "Support my work through memberships and explore the available supporter benefits."
+                            ],
+                            "href": "https://patreon.com/ThemadhoodPequot?utm_medium=unknown&utm_source=join_link&utm_campaign=creatorshare_creator&utm_content=copyLink",
+                            "buttonText": "Visit Patreon"
+                        },
+                        {
+                            "title": "Ko-fi",
+                            "body": [
+                                "Make a direct contribution toward the work and projects across Themadhood."
+                            ],
+                            "href": "https://ko-fi.com/themadhood_pequot",
+                            "buttonText": "Support on Ko-fi"
+                        },
+                        {
+                            "title": "Buy Me a Coffee",
+                            "body": [
+                                "Another way to make an individual contribution and help support ongoing development."
+                            ],
+                            "href": "https://buymeacoffee.com/themadhood_pequot",
+                            "buttonText": "Buy Me a Coffee"
+                        },
+                        {
+                            "title": "Bandcamp",
+                            "body": [
+                                "Support my music by purchasing the releases you enjoy."
+                            ],
+                            "href": "https://themadhood-pequot.bandcamp.com/",
+                            "buttonText": "Explore Music on Bandcamp"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "other-ways",
+            "title": "Other Ways to Help",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "Financial support is always optional. Sharing projects, providing feedback, reporting issues, and telling others about the work you enjoy are valuable ways to help too."
+                },
+                {
+                    "type": "buttons",
+                    "items": [
+                        {
+                            "label": "Explore Projects",
+                            "href": "/Pequot/Projects/",
+                            "type": "button"
+                        },
+                        {
+                            "label": "Find My Other Links",
+                            "href": "/Pequot/Links/",
+                            "type": "link"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

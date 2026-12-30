@@ -1,0 +1,153 @@
+{
+    "title": "Support Themadhood's PI Solutions",
+    "description": "Support Raspberry Pi software, deployment, automation, monitoring, and maintenance tools.",
+    "colors": {
+        "bg": "#000000",
+        "heroBg": "#000000",
+        "text": "#f5f5f5",
+        "muted": "#b8b8c2",
+        "eyebrowColor": "#10cb0a",
+        "linkColor": "#10cb0a",
+        "card": "#17171c",
+        "border": "#2a2a34",
+        "accent": "#242424",
+        "buttonBg": "#242424",
+        "buttonText": "#f5f5f5",
+        "sectionGradientStart": "#242424",
+        "sectionGradientEnd": "#000000",
+        "sectionGradientDirection": "LB-RT"
+    },
+    "hero": {
+        "eyebrow": "Support / Themadhood's PI Solutions",
+        "headline": "Help Fund Raspberry Pi Solutions.",
+        "body": [
+            "Themadhood's PI Solutions focuses on software and repeatable deployments for Raspberry Pi devices. I develop programs and tools for monitoring devices, automating tasks, configuring installations, and keeping systems working over time.",
+            "Your support helps with the resources involved in developing and testing software on Raspberry Pi devices."
+        ],
+        "buttons": [
+            {
+                "label": "Ways to Support",
+                "href": "#ways-to-support",
+                "type": "button"
+            },
+            {
+                "label": "What You're Funding",
+                "href": "#what-youre-funding",
+                "type": "link"
+            }
+        ]
+    },
+    "sections": [
+        {
+            "id": "what-youre-funding",
+            "title": "What You're Funding",
+            "blocks": [
+                {
+                    "type": "heading",
+                    "text": "Pi Software & Device Management"
+                },
+                {
+                    "type": "image",
+                    "src": "/PI-Solutions/Assets/Images/PI-Solutions Hero.png",
+                    "align": "right",
+                    "width": 42,
+                    "alt": "Themadhood PI Solutions concept artwork",
+                    "caption": "Software-focused solutions for Raspberry Pi devices."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "The [PI Utilities branch](/PI-Utilities/) includes projects such as [PI Panic](/GlobalAssets/HTML/Project.html?branch=PI-Utilities&data-json=PI-Panic), a distributed alert and monitoring system, and [PI-Updater](/GlobalAssets/HTML/Project.html?branch=PI-Utilities&data-json=PI-Updater), a system for managing software updates across remote devices."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Support can help with software development, real-device testing, diagnostic tools, and refining the installation and update processes used by these projects."
+                },
+                {
+                    "type": "heading",
+                    "text": "Automation & Relay-Control Software"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "The [PI Automations](/PI-Automations/) and [PI Relays](/PI-Relays/) branches develop programs for scheduled tasks, repeatable workflows, and software-controlled relay modules. The focus is on the software running on Raspberry Pi hardware, rather than manufacturing physical devices."
+                },
+                {
+                    "type": "heading",
+                    "text": "Deployment & Reliability"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Preparing reliable SD card images and consistent software configurations requires testing on compatible devices, checking updates, and improving recovery and maintenance procedures. Contributions can help cover test devices, storage media, and development resources used in that work."
+                }
+            ]
+        },
+        {
+            "id": "ways-to-support",
+            "title": "Ways to Support",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "These platforms are shared across the Themadhood network. They offer general support rather than a separate branch-exclusive funding account."
+                },
+                {
+                    "type": "platforms",
+                    "items": [
+                        {
+                            "title": "Patreon",
+                            "body": [
+                                "Support ongoing technical development through Themadhood memberships, including the broader work behind PI Solutions."
+                            ],
+                            "href": "https://patreon.com/ThemadhoodPequot?utm_medium=unknown&utm_source=join_link&utm_campaign=creatorshare_creator&utm_content=copyLink",
+                            "buttonText": "Visit Patreon"
+                        },
+                        {
+                            "title": "Ko-fi",
+                            "body": [
+                                "Contribute toward Raspberry Pi software development, deployment testing, and maintenance resources."
+                            ],
+                            "href": "https://ko-fi.com/themadhood_pequot",
+                            "buttonText": "Support on Ko-fi"
+                        },
+                        {
+                            "title": "Buy Me a Coffee",
+                            "body": [
+                                "Make an individual contribution toward the tools and time required to continue developing Pi software."
+                            ],
+                            "href": "https://buymeacoffee.com/themadhood_pequot",
+                            "buttonText": "Buy Me a Coffee"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "other-ways",
+            "title": "Other Ways to Help",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "Testing available software on compatible devices, sharing useful feedback, and reporting installation or deployment issues can help improve these projects."
+                },
+                {
+                    "type": "buttons",
+                    "items": [
+                        {
+                            "label": "Explore PI Solutions Projects",
+                            "href": "/PI-Solutions/Projects/",
+                            "type": "button"
+                        },
+                        {
+                            "label": "PI Solutions Links",
+                            "href": "/PI-Solutions/Links/",
+                            "type": "link"
+                        },
+                        {
+                            "label": "Codes Funding",
+                            "href": "/Codes/Fund/",
+                            "type": "link"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

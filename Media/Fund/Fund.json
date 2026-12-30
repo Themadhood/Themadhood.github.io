@@ -1,0 +1,165 @@
+{
+    "title": "Support Themadhood Media",
+    "description": "Support music, video, photography, and creative production across Themadhood Media.",
+    "colors": {
+        "bg": "#000000",
+        "heroBg": "#000000",
+        "text": "#f5f5f5",
+        "muted": "#b8b8c2",
+        "eyebrowColor": "#b8b8c2",
+        "linkColor": "#f5f5f5",
+        "card": "#17171c",
+        "border": "#2a2a34",
+        "accent": "#a709a6",
+        "buttonBg": "#a709a6",
+        "buttonText": "#f5f5f5",
+        "sectionGradientStart": "#a709a6",
+        "sectionGradientEnd": "#000000",
+        "sectionGradientDirection": "LB-RT"
+    },
+    "hero": {
+        "eyebrow": "Support / Themadhood Media",
+        "headline": "Help Fund the Media You Love.",
+        "body": [
+            "Themadhood Media is where my music, videos, photography, and other visual and audio work come together. Your support helps turn creative ideas into finished releases and keeps the work available to enjoy.",
+            "Explore what goes into each type of media and the ways you can help support future creative projects."
+        ],
+        "buttons": [
+            {
+                "label": "Ways to Support",
+                "href": "#ways-to-support",
+                "type": "button"
+            },
+            {
+                "label": "What You're Funding",
+                "href": "#what-youre-funding",
+                "type": "link"
+            }
+        ]
+    },
+    "sections": [
+        {
+            "id": "what-youre-funding",
+            "title": "What You're Funding",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "Every creative project has different requirements. Support can help cover production tools, creative software, storage, publishing, and the time needed to edit, organize, and share finished work."
+                },
+                {
+                    "type": "heading",
+                    "text": "Music & Audio"
+                },
+                {
+                    "type": "image",
+                    "src": "/Media/Assets/Images/Neon Cinematic Media Studio.png",
+                    "align": "right",
+                    "width": 42,
+                    "alt": "Creative media studio artwork",
+                    "caption": "Themadhood Media — creative production across audio and visual formats."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Through [Themadhood's Music](/Music/), I develop original songs, albums, and other audio projects. Production involves developing ideas into songs, refining arrangements, preparing artwork, and publishing releases."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "For a closer look at the music-specific costs and ways to contribute, visit the [Music funding page](/Music/Fund/)."
+                },
+                {
+                    "type": "heading",
+                    "text": "Videos & Motion"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "The [Videos branch](/Videos/) covers motion content, creative videos, and experiments. Financial support can help with editing tools, production resources, and the time involved in assembling and preparing content for release."
+                },
+                {
+                    "type": "heading",
+                    "text": "Photography & Visual Work"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "The [Photos branch](/Photos/) provides a place to organize and share photography, image collections, and visual work. Support helps with the tools, storage, and preparation required to maintain and present those collections."
+                }
+            ]
+        },
+        {
+            "id": "ways-to-support",
+            "title": "Ways to Support",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "These platforms are shared across the Themadhood network. They offer general support rather than a separate branch-exclusive funding account."
+                },
+                {
+                    "type": "platforms",
+                    "items": [
+                        {
+                            "title": "Patreon",
+                            "body": [
+                                "Support my creative work through ongoing memberships and explore the available supporter benefits."
+                            ],
+                            "href": "https://patreon.com/ThemadhoodPequot?utm_medium=unknown&utm_source=join_link&utm_campaign=creatorshare_creator&utm_content=copyLink",
+                            "buttonText": "Visit Patreon"
+                        },
+                        {
+                            "title": "Ko-fi",
+                            "body": [
+                                "Contribute toward creative production, editing tools, publishing, and the wider Themadhood network."
+                            ],
+                            "href": "https://ko-fi.com/themadhood_pequot",
+                            "buttonText": "Support on Ko-fi"
+                        },
+                        {
+                            "title": "Buy Me a Coffee",
+                            "body": [
+                                "Make an individual contribution to help keep creative projects moving."
+                            ],
+                            "href": "https://buymeacoffee.com/themadhood_pequot",
+                            "buttonText": "Buy Me a Coffee"
+                        },
+                        {
+                            "title": "Bandcamp",
+                            "body": [
+                                "Purchase my music directly and help support future music releases."
+                            ],
+                            "href": "https://themadhood-pequot.bandcamp.com/",
+                            "buttonText": "Explore Music on Bandcamp"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "other-ways",
+            "title": "Other Ways to Help",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "Watching, listening, sharing, and recommending creative work are meaningful ways to support it even without making a financial contribution."
+                },
+                {
+                    "type": "buttons",
+                    "items": [
+                        {
+                            "label": "Explore Media Projects",
+                            "href": "/Media/Projects/",
+                            "type": "button"
+                        },
+                        {
+                            "label": "Media Links",
+                            "href": "/Media/Links/",
+                            "type": "link"
+                        },
+                        {
+                            "label": "Music Funding",
+                            "href": "/Music/Fund/",
+                            "type": "link"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

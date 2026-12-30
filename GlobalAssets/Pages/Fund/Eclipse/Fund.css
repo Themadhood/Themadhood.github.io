@@ -1,0 +1,201 @@
+/* Eclipse funding page. Fund.json overrides the selected branch's brand colors. */
+:root {
+    --fund-bg: var(--bg, #000);
+    --fund-hero-bg: var(--fund-bg);
+    --fund-ink: var(--link-color, #f5f5f5);
+    --fund-copy: var(--muted, #b8b8c2);
+    --fund-eyebrow: var(--fund-copy);
+    --fund-link: var(--link-color, #f5f5f5);
+    --fund-card: var(--card, #171720);
+    --fund-accent: var(--accent, #74131c);
+    --fund-button-bg: var(--button-bg, #171720);
+    --fund-button-text: var(--button-text, #fff);
+    --fund-line: var(--border, #2a2a34);
+    --fund-gradient-start: var(--fund-card);
+    --fund-gradient-end: var(--fund-bg);
+    --fund-gradient-angle: 45deg;
+}
+
+.eclipse-fund, .eclipse-fund * { box-sizing: border-box; }
+.eclipse-fund [hidden] { display: none !important; }
+
+body.eclipse-fund {
+    margin: 0;
+    padding-top: var(--header-height, 0px);
+    background: var(--fund-bg);
+    color: var(--fund-ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.eclipse-fund main { min-width: 0; }
+.eclipse-fund #shared-footer .footer { margin-top: 0; }
+.eclipse-fund .fund-shell { width: min(1320px, 88%); margin-inline: auto; }
+.eclipse-fund .fund-editorial { max-width: 1080px; }
+.eclipse-fund .fund-hero {
+    background: var(--fund-hero-bg);
+    border-bottom: 1px solid var(--fund-line);
+    padding: clamp(62px, 9vw, 130px) 0;
+}
+.eclipse-fund .fund-hero-layout { display: grid; align-items: center; }
+.eclipse-fund .fund-hero-with-image {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    gap: clamp(32px, 6vw, 100px);
+}
+.eclipse-fund .fund-hero-copy { min-width: 0; }
+.eclipse-fund .fund-eyebrow {
+    margin: 0 0 22px;
+    font: 600 12px/1.5 ui-monospace, Consolas, monospace;
+    text-transform: uppercase;
+    letter-spacing: .13em;
+    color: var(--fund-eyebrow);
+}
+.eclipse-fund h1, .eclipse-fund h2, .eclipse-fund h3, .eclipse-fund h4 {
+    color: var(--fund-ink);
+    overflow-wrap: anywhere;
+}
+.eclipse-fund .fund-hero h1 {
+    max-width: 16ch;
+    font-size: clamp(46px, 7vw, 96px);
+    line-height: 1.04;
+    letter-spacing: -.06em;
+    margin: 0 0 26px;
+    font-weight: 800;
+}
+.eclipse-fund .fund-lead {
+    max-width: 760px;
+    font-size: clamp(17px, 1.65vw, 22px);
+    line-height: 1.65;
+    color: var(--fund-copy);
+}
+.eclipse-fund .fund-lead p { margin: 0 0 12px; }
+.eclipse-fund .fund-lead p:last-child { margin-bottom: 0; }
+
+.eclipse-fund .fund-section {
+    padding: clamp(52px, 7vw, 94px) 0;
+    border-bottom: 1px solid var(--fund-line);
+    scroll-margin-top: calc(var(--header-height, 80px) + 14px);
+}
+.eclipse-fund .fund-gradient {
+    background: linear-gradient(var(--fund-gradient-angle), var(--fund-gradient-start), var(--fund-gradient-end));
+}
+.eclipse-fund .fund-plain { background: var(--fund-bg); }
+.eclipse-fund .fund-section-title {
+    font-size: clamp(32px, 4.4vw, 52px);
+    line-height: 1.17;
+    letter-spacing: -.045em;
+    margin: 0 0 30px;
+}
+.eclipse-fund .fund-content {
+    display: flow-root;
+    min-width: 0;
+    color: var(--fund-copy);
+    font-size: clamp(16px, 1.45vw, 20px);
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+.eclipse-fund .fund-content > p { margin: 0 0 22px; }
+.eclipse-fund .fund-content > :last-child { margin-bottom: 0; }
+.eclipse-fund .fund-content h3, .eclipse-fund .fund-content h4 {
+    margin: 28px 0 12px;
+    clear: both;
+    line-height: 1.3;
+    letter-spacing: -.025em;
+}
+.eclipse-fund .fund-content h3 { font-size: clamp(21px, 2.2vw, 28px); }
+.eclipse-fund .fund-content h4 { font-size: 20px; }
+.eclipse-fund .fund-content h3:first-child { margin-top: 0; }
+.eclipse-fund .fund-content p a, .eclipse-fund .fund-lead a, .eclipse-fund .fund-list a,
+.eclipse-fund .fund-image figcaption a, .eclipse-fund h2 a, .eclipse-fund h3 a, .eclipse-fund h4 a {
+    color: var(--fund-link);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: .08em;
+    text-underline-offset: .2em;
+}
+.eclipse-fund .fund-content p a:hover, .eclipse-fund .fund-lead a:hover,
+.eclipse-fund .fund-list a:hover { opacity: .8; }
+
+.eclipse-fund .fund-image {
+    margin: 20px auto 26px;
+    width: min(var(--fund-image-width, 75%), 100%);
+    max-width: 100%;
+}
+.eclipse-fund .fund-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--fund-line);
+}
+.eclipse-fund .fund-image-left, .eclipse-fund .fund-image-right {
+    width: min(var(--fund-image-width, 40%), 65%);
+    margin-top: 6px;
+    margin-bottom: 18px;
+}
+.eclipse-fund .fund-image-left { float: left; margin-left: 0; margin-right: 28px; }
+.eclipse-fund .fund-image-right { float: right; margin-left: 28px; margin-right: 0; }
+.eclipse-fund .fund-image-full { clear: both; width: 100%; }
+.eclipse-fund .fund-image-center { clear: both; }
+.eclipse-fund .fund-image-hero { width: 100%; margin: 0; }
+.eclipse-fund .fund-image figcaption { font-size: 14px; line-height: 1.5; margin-top: 10px; color: var(--fund-copy); }
+.eclipse-fund .fund-list { padding-inline-start: 26px; margin: 0 0 24px; }
+.eclipse-fund .fund-list li { margin-bottom: 8px; }
+
+.eclipse-fund .fund-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 28px; clear: both; }
+.eclipse-fund .fund-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 23px;
+    min-height: 50px;
+    background: var(--fund-button-bg);
+    color: var(--fund-button-text);
+    border: 1px solid var(--fund-line);
+    font-size: 16px;
+    line-height: 1.35;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: filter .15s;
+}
+.eclipse-fund .fund-button:hover { filter: brightness(1.2); }
+.eclipse-fund .fund-text-link { color: var(--fund-link); font-size: 16px; text-underline-offset: 4px; }
+.eclipse-fund a:focus-visible { outline: 2px solid var(--fund-link); outline-offset: 4px; }
+
+.eclipse-fund .fund-platforms { clear: both; display: grid; gap: 0; }
+.eclipse-fund .fund-platform {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px 28px;
+    border-bottom: 1px solid var(--fund-line);
+    padding: 26px 0;
+}
+.eclipse-fund .fund-platform:first-child { border-top: 1px solid var(--fund-line); }
+.eclipse-fund .fund-platform-logo { width: 56px; height: 56px; object-fit: contain; flex: none; }
+.eclipse-fund .fund-platform-copy { flex: 1 1 300px; min-width: 0; }
+.eclipse-fund .fund-platform h3 { margin: 0 0 8px; }
+.eclipse-fund .fund-platform p { margin: 0 0 6px; }
+.eclipse-fund .fund-platform p:last-child { margin-bottom: 0; }
+
+.eclipse-fund .fund-goals { clear: both; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; margin: 24px 0; }
+.eclipse-fund .fund-goal { border: 1px solid var(--fund-line); padding: 22px; background: var(--fund-card); min-width: 0; }
+.eclipse-fund .fund-goal h3 { margin-top: 0; }
+.eclipse-fund .fund-goal-amount { font-size: 26px; font-weight: 700; color: var(--fund-ink); }
+.eclipse-fund .fund-goal progress { display: block; width: 100%; accent-color: var(--fund-accent); }
+.eclipse-fund .fund-goal-progress { font-size: 14px; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 760px) {
+    .eclipse-fund .fund-shell { width: calc(100% - 36px); }
+    .eclipse-fund .fund-hero-with-image { grid-template-columns: 1fr; gap: 28px; }
+    .eclipse-fund .fund-image-left, .eclipse-fund .fund-image-right {
+        float: none;
+        width: 100%;
+        margin: 18px 0 24px;
+    }
+    .eclipse-fund .fund-image-center { width: 100%; }
+    .eclipse-fund .fund-platform { gap: 15px; align-items: flex-start; }
+    .eclipse-fund .fund-platform-copy { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    html:has(.eclipse-fund) { scroll-behavior: smooth; }
+}

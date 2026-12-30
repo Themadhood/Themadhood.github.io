@@ -1,0 +1,190 @@
+{
+    "title": "Support Themadhood's Music",
+    "description": "Support original songs, albums, music production, artwork, and publishing by Themadhood Pequot.",
+    "colors": {
+        "bg": "#000000",
+        "heroBg": "#000000",
+        "text": "#f5f5f5",
+        "muted": "#b8b8c2",
+        "eyebrowColor": "#0a2df8",
+        "linkColor": "#0a2df8",
+        "card": "#17171c",
+        "border": "#2a2a34",
+        "accent": "#a709a6",
+        "buttonBg": "#a709a6",
+        "buttonText": "#f5f5f5",
+        "sectionGradientStart": "#a709a6",
+        "sectionGradientEnd": "#000000",
+        "sectionGradientDirection": "LB-RT"
+    },
+    "hero": {
+        "eyebrow": "Support / Themadhood's Music",
+        "headline": "Help Support the Music You Love.",
+        "body": [
+            "I create music from experiences, emotions, stories, and ideas that I want to bring to life. Your support helps cover the resources needed to turn those ideas into songs and make new releases available.",
+            "If you enjoy the music, you can support it by listening, purchasing releases, or contributing toward future production."
+        ],
+        "buttons": [
+            {
+                "label": "Ways to Support",
+                "href": "#ways-to-support",
+                "type": "button"
+            },
+            {
+                "label": "What You're Funding",
+                "href": "#what-youre-funding",
+                "type": "link"
+            }
+        ]
+    },
+    "sections": [
+        {
+            "id": "what-youre-funding",
+            "title": "What You're Funding",
+            "blocks": [
+                {
+                    "type": "heading",
+                    "text": "Creating the Music"
+                },
+                {
+                    "type": "image",
+                    "src": "/Music/Albums/Albums/EZEOEZED-LDEZLO/EZEOEZED LDEZLO Cover.png",
+                    "align": "right",
+                    "width": 32,
+                    "alt": "Cover artwork for EZEOEZED LDEZLO",
+                    "caption": "EZEOEZED LDEZLO — an affirmation-driven album released in 2026."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "A song begins with an idea, a feeling, or a story. Producing a finished release involves developing lyrics and musical arrangements, refining the sound, creating artwork, and preparing everything for distribution."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "You can explore my existing [albums and songs](/Music/Albums/) or read about the [creative process and history](/Music/Story/) behind the music. Supporting this work helps with the production resources needed to continue making new releases."
+                },
+                {
+                    "type": "heading",
+                    "text": "Publishing & Distribution"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Releasing music requires publishing and distribution services, as well as keeping the catalog organized and available. Contributions can help cover the recurring costs that allow songs to reach listeners."
+                },
+                {
+                    "type": "heading",
+                    "text": "Artwork & Release Preparation"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Album covers, release information, and the preparation needed to present each project are another part of bringing music to listeners. Continued support can help make future releases possible."
+                }
+            ]
+        },
+        {
+            "id": "annual-targets",
+            "title": "Estimated Annual Funding Targets",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "My current estimated annual targets are $25 for publishing and $150 for music production, totaling **$175 per year**. These are planned funding targets rather than a live tracking of contributions."
+                },
+                {
+                    "type": "goals",
+                    "items": [
+                        {
+                            "title": "Music Publishing",
+                            "description": "Help cover the annual cost of publishing and distributing releases.",
+                            "target": 25,
+                            "currency": "USD",
+                            "period": "year"
+                        },
+                        {
+                            "title": "Music Production",
+                            "description": "Help cover the resources and tools used in producing new music.",
+                            "target": 150,
+                            "currency": "USD",
+                            "period": "year"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "ways-to-support",
+            "title": "Ways to Support",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "These platforms are shared across the Themadhood network. They offer general support rather than a separate branch-exclusive funding account."
+                },
+                {
+                    "type": "platforms",
+                    "items": [
+                        {
+                            "title": "Bandcamp",
+                            "body": [
+                                "Purchase the songs and albums you enjoy and support my music directly."
+                            ],
+                            "href": "https://themadhood-pequot.bandcamp.com/",
+                            "buttonText": "Explore Music on Bandcamp"
+                        },
+                        {
+                            "title": "Patreon",
+                            "body": [
+                                "Support my creative work through memberships and explore the available supporter benefits."
+                            ],
+                            "href": "https://patreon.com/ThemadhoodPequot?utm_medium=unknown&utm_source=join_link&utm_campaign=creatorshare_creator&utm_content=copyLink",
+                            "buttonText": "Visit Patreon"
+                        },
+                        {
+                            "title": "Ko-fi",
+                            "body": [
+                                "Make an individual contribution toward music production and the wider Themadhood network."
+                            ],
+                            "href": "https://ko-fi.com/themadhood_pequot",
+                            "buttonText": "Support on Ko-fi"
+                        },
+                        {
+                            "title": "Buy Me a Coffee",
+                            "body": [
+                                "Another way to contribute and help make future releases possible."
+                            ],
+                            "href": "https://buymeacoffee.com/themadhood_pequot",
+                            "buttonText": "Buy Me a Coffee"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "other-ways",
+            "title": "Other Ways to Help",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "Listening to the music, sharing a favorite track, and recommending an album to others are all valuable ways to help."
+                },
+                {
+                    "type": "buttons",
+                    "items": [
+                        {
+                            "label": "Browse Albums",
+                            "href": "/Music/Albums/",
+                            "type": "button"
+                        },
+                        {
+                            "label": "Listen & Find Music Links",
+                            "href": "/Music/Links/",
+                            "type": "link"
+                        },
+                        {
+                            "label": "Behind the Music",
+                            "href": "/Music/Story/",
+                            "type": "link"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

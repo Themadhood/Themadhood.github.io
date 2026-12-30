@@ -1,0 +1,161 @@
+{
+    "title": "Support Themadhood Systems",
+    "description": "Support reusable code, system architecture, automation, and data infrastructure across Themadhood Systems.",
+    "colors": {
+        "bg": "#000000",
+        "heroBg": "#000000",
+        "text": "#f5f5f5",
+        "muted": "#b8b8c2",
+        "eyebrowColor": "#4fa3a3",
+        "linkColor": "#4fa3a3",
+        "card": "#17171c",
+        "border": "#2a2a34",
+        "accent": "#242424",
+        "buttonBg": "#242424",
+        "buttonText": "#f5f5f5",
+        "sectionGradientStart": "#242424",
+        "sectionGradientEnd": "#000000",
+        "sectionGradientDirection": "LB-RT"
+    },
+    "hero": {
+        "eyebrow": "Support / Themadhood Systems",
+        "headline": "Help Fund the Foundations Behind the Projects.",
+        "body": [
+            "Themadhood Systems builds the foundations that other projects rely on. Much of this work happens behind the scenes: creating reusable components, consistent data structures, and tools that make future development easier.",
+            "Funding these foundations helps support multiple projects rather than only the applications people see."
+        ],
+        "buttons": [
+            {
+                "label": "Ways to Support",
+                "href": "#ways-to-support",
+                "type": "button"
+            },
+            {
+                "label": "What You're Funding",
+                "href": "#what-youre-funding",
+                "type": "link"
+            }
+        ]
+    },
+    "sections": [
+        {
+            "id": "what-youre-funding",
+            "title": "What You're Funding",
+            "blocks": [
+                {
+                    "type": "heading",
+                    "text": "Reusable Coding Foundations"
+                },
+                {
+                    "type": "image",
+                    "src": "/Systems/Assets/Images/Systems Hero.png",
+                    "align": "right",
+                    "width": 42,
+                    "alt": "Themadhood Systems concept artwork",
+                    "caption": "Shared technical foundations supporting the Themadhood network."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "The [Coding Foundations branch](/Coding-Foundations/) develops reusable modules and engineering patterns. Projects such as the [Login system](/GlobalAssets/HTML/Project.html?branch=coding-foundations&data-json=Login) aim to provide shared account and authentication capabilities across applications, instead of rebuilding the same functionality in each project."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Support helps make time available for integration, testing, documentation, security refinement, and continued development of shared modules."
+                },
+                {
+                    "type": "heading",
+                    "text": "Databases & Data Architecture"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "The [Databases branch](/Databases/) focuses on structured storage, schemas, and data management. Consistent data foundations make it easier for projects to organize information and evolve without starting over."
+                },
+                {
+                    "type": "heading",
+                    "text": "Scripts & Automations"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "The [Scripts](/Scripts/) and [Automations](/Automations/) branches develop repeatable processes and tools such as [DirectorySync](/GlobalAssets/HTML/Project.html?branch=automations&data-json=Directory-Sync). Support can help with the development, testing, and maintenance of the workflows and shared utilities used across projects."
+                },
+                {
+                    "type": "heading",
+                    "text": "Why It Matters"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "A reusable foundation can benefit many applications over time. Funding system-level work helps reduce reinvention and makes it easier to maintain and improve the connected projects."
+                }
+            ]
+        },
+        {
+            "id": "ways-to-support",
+            "title": "Ways to Support",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "These platforms are shared across the Themadhood network. They offer general support rather than a separate branch-exclusive funding account."
+                },
+                {
+                    "type": "platforms",
+                    "items": [
+                        {
+                            "title": "Patreon",
+                            "body": [
+                                "Support long-term development across Themadhood, including the shared foundations behind its applications."
+                            ],
+                            "href": "https://patreon.com/ThemadhoodPequot?utm_medium=unknown&utm_source=join_link&utm_campaign=creatorshare_creator&utm_content=copyLink",
+                            "buttonText": "Visit Patreon"
+                        },
+                        {
+                            "title": "Ko-fi",
+                            "body": [
+                                "Contribute toward system development, testing resources, and maintenance of shared components."
+                            ],
+                            "href": "https://ko-fi.com/themadhood_pequot",
+                            "buttonText": "Support on Ko-fi"
+                        },
+                        {
+                            "title": "Buy Me a Coffee",
+                            "body": [
+                                "Provide individual support for behind-the-scenes work and continued development."
+                            ],
+                            "href": "https://buymeacoffee.com/themadhood_pequot",
+                            "buttonText": "Buy Me a Coffee"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "other-ways",
+            "title": "Other Ways to Help",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "Feedback, issue reports, and suggestions about how systems could be made easier to use or integrate are valuable contributions too."
+                },
+                {
+                    "type": "buttons",
+                    "items": [
+                        {
+                            "label": "Explore Systems Projects",
+                            "href": "/Systems/Projects/",
+                            "type": "button"
+                        },
+                        {
+                            "label": "Systems Links",
+                            "href": "/Systems/Links/",
+                            "type": "link"
+                        },
+                        {
+                            "label": "Codes Funding",
+                            "href": "/Codes/Fund/",
+                            "type": "link"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

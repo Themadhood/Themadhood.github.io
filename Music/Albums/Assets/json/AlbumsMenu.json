@@ -68,6 +68,10 @@
 				{
 					"name": "IEIIZS",
 					"key": "IEIIZS"
+				},
+				{
+					"name": "Romance",
+					"key": "NewAlbumComming"
 				}
 			]
 		},
@@ -85,6 +89,10 @@
 				},
 				{
 					"name": "DND C",
+					"key": "NewAlbumComming"
+				},
+				{
+					"name": "DND D",
 					"key": "NewAlbumComming"
 				}
 			]

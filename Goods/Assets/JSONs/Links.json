@@ -4,6 +4,10 @@
             "title": "",
             "links": [
                 {
+                    "label": "How I Use AI",
+                    "href": "/Goods/AI-Usage/"
+                },
+                {
                     "label": "More From Themadhood",
                     "href": "/GlobalAssets/Pages/Links/Classic/Links.html?branch=pequot"
                 }
@@ -14,7 +18,8 @@
 		{
 			"branch": "pequot",
 			"sections": [
-				"Social Links"
+				"Social Links",
+				"Help Fund the Projects You Love"
 			]
 		}
 		]

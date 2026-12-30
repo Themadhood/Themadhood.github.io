@@ -4,6 +4,10 @@
             "title": "Resources",
             "links": [
                 {
+                    "label": "How I Use AI",
+                    "href": "/Codes/AI-Usage/"
+                },
+                {
                     "label": "GitHub (Project Hub)",
                     "href": "https://github.com/themadhood"
                 },
@@ -52,7 +56,8 @@
 		{
 			"branch": "pequot",
 			"sections": [
-				"Social Links"
+				"Social Links",
+				"Help Fund the Projects You Love"
 			]
 		},
 		{

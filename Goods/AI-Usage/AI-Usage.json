@@ -1,0 +1,28 @@
+{
+    "title": "How I Use AI | Themadhood's Goods",
+    "description": "A brief explanation of the role AI may play in the physical and handcrafted goods division of Themadhood.",
+    "colors": {
+        "bg": "#000000",
+        "heroBg": "#000000",
+        "text": "#f5f5f5",
+        "muted": "#b8b8c2",
+        "eyebrowColor": "#f5f5f5",
+        "linkColor": "#f5f5f5",
+        "border": "#2a2a34",
+        "buttonBg": "#0f0f12",
+        "buttonText": "#f5f5f5",
+        "contentsBg": "#000000",
+        "contentsText": "#f5f5f5",
+        "sectionGradientStart": "#2967a3",
+        "sectionGradientEnd": "#000000",
+        "sectionGradientDirection": "LB-RT"
+    },
+    "hero": {
+        "eyebrow": "My Process / Themadhood's Goods",
+        "headline": "How I Use AI",
+        "body": [
+            "Themadhood's Goods is my physical and handcrafted goods branch. AI may be used as a supporting tool for exploring ideas, developing concepts, planning designs, or writing product descriptions.",
+            "Using AI for those purposes is different from making the physical item itself. The materials, hands-on work, and production involved in a finished piece are separate from any AI-assisted planning or imagery. The extent of AI involvement may vary by project."
+        ]
+    }
+}

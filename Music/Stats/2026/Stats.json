@@ -1,0 +1,138 @@
+{
+    "year": 2026,
+    "title": "2026",
+    "period": "Insights · snapshots captured for 2026",
+    "intro": [
+        "Thank you to everyone who listened to my music this year. Here is a look at where it reached, how it was streamed, and the platforms listeners used."
+    ],
+    "sections": [
+        {
+            "id": "overview",
+            "title": "2026 at a Glance",
+            "theme": "gradient",
+            "blocks": [
+                {
+                    "type": "stats",
+                    "items": [
+                        {
+                            "label": "Reported streams",
+                            "value": "2.57K",
+                            "note": "All Stores, as shown in the snapshot. not all music platforms are recorded"
+                        },
+                        {
+                            "label": "Countries reached",
+                            "value": 111,
+                            "note": "Countries shown in the detailed audience insights."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "platforms",
+            "title": "Streaming Platforms",
+            "theme": "plain",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "Here's how the streams in the platform snapshot were distributed across the reported stores."
+                },
+                {
+                    "type": "breakdown",
+                    "items": [
+                        {
+                            "label": "YouTube Music",
+                            "value": "1.38K",
+                            "percentage": 53.52,
+                            "color": "#ff282b"
+                        },
+                        {
+                            "label": "Spotify",
+                            "value": "1.04K",
+                            "percentage": 40.56,
+                            "color": "#24ed94"
+                        },
+                        {
+                            "label": "Apple Music",
+                            "value": "112",
+                            "percentage": 4.36,
+                            "color": "#ed2479"
+                        },
+                        {
+                            "label": "Amazon Music",
+                            "value": "40",
+                            "percentage": 1.56,
+                            "color": "#22bce6"
+                        },
+                        {
+                            "label": "Deezer",
+                            "value": "0",
+                            "percentage": 0,
+                            "color": "#c65de7"
+                        }
+                    ]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Counts marked K are rounded. not all platforms are recorded"
+                },
+                {
+                    "type": "image",
+                    "src": "Screenshot 2026-12-30 144247.png",
+                    "alt": "Insights stores breakdown showing the reported All Stores total and percentages by platform.",
+                    "title": "2026 streaming platform breakdown",
+                    "label": "View original platform breakdown",
+                    "display": "link",
+                    "caption": ""
+                }
+            ]
+        },
+        {
+            "id": "streaming-history",
+            "title": "Streaming Throughout the Year",
+            "theme": "gradient",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "This graph shows how reported streams changed throughout the year. The graph view reports **2,442 streams**; the separate platform snapshot reports **2.57K**. Those totals are shown as reported rather than combined."
+                },
+                {
+                    "type": "image",
+                    "src": "Screenshot 2026-12-30 144216.png",
+                    "alt": "streaming history graph with daily platform trends and a reported total of 2,442 streams.",
+                    "title": "2026 streaming history",
+                    "align": "full",
+                    "caption": "Streaming data is reported by the stores."
+                }
+            ]
+        },
+        {
+            "id": "around-the-world",
+            "title": "Around the World",
+            "theme": "plain",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "My music reached listeners across **111 countries**. The world map gives a view of that reach, and the detailed country list shows the individual countries and reported plays."
+                },
+                {
+                    "type": "image",
+                    "src": "Screenshot 2026-12-30 144357.png",
+                    "alt": "Amuse Insights world map showing the relative distribution of listeners across countries.",
+                    "title": "2026 listener map",
+                    "align": "full",
+                    "caption": "geographical streaming distribution."
+                },
+                {
+                    "type": "image",
+                    "src": "Insights_111_Countries.png",
+                    "alt": "Detailed Insights list of 111 countries and their reported streaming statistics.",
+                    "title": "2026 country-by-country statistics",
+                    "label": "View all 111 countries",
+                    "display": "link",
+                    "caption": "Detailed country list. Use Actual size in the viewer or Open original to inspect small text."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <link rel="icon" data-site-favicon href="">
+    <link rel="stylesheet" href="/GlobalAssets/HeaderFooter/Classic/HeaderFooter.css">
+    <link rel="stylesheet" href="/Music/Stats/Assets/Stats.css">
+    <title>Themadhood | Stats</title>
+</head>
+<body data-page="stats" class="eclipse-stats">
+    <div id="shared-header"></div>
+
+    <main class="stats-page" data-stats-page hidden>
+        <header class="stats-hero">
+            <div class="stats-shell stats-hero-layout" data-stats-hero>
+                <div class="stats-hero-copy">
+                    <p class="stats-eyebrow" data-stats-eyebrow hidden></p>
+                    <h1 data-stats-title></h1>
+                    <div class="stats-lead" data-stats-intro></div>
+                    <div class="stats-actions" data-stats-hero-actions hidden></div>
+                </div>
+                <div data-stats-hero-image hidden></div>
+            </div>
+        </header>
+
+        <nav class="stats-year-bar" data-stats-year-nav>
+            <div class="stats-shell stats-year-inner">
+                <h2 data-stats-year-heading></h2>
+                <div class="stats-year-controls">
+                    <label for="stats-year" data-stats-year-label></label>
+                    <select id="stats-year" data-stats-year-select></select>
+                </div>
+            </div>
+        </nav>
+        <section class="stats-year-intro" data-stats-year-intro hidden>
+            <div class="stats-shell">
+                <p class="stats-period" data-stats-period hidden></p>
+                <div class="stats-prose" data-stats-year-body></div>
+            </div>
+        </section>
+        <div data-stats-sections></div>
+        <div class="stats-shell stats-empty" data-stats-empty hidden role="status"></div>
+    </main>
+
+    <div id="shared-footer"></div>
+
+    <dialog class="stats-lightbox" data-stats-lightbox aria-labelledby="stats-lightbox-title">
+        <div class="stats-lightbox-header">
+            <h2 id="stats-lightbox-title" data-stats-lightbox-title></h2>
+            <div class="stats-lightbox-actions">
+                <button type="button" class="stats-button" data-stats-zoom aria-pressed="false"></button>
+                <a class="stats-text-link" data-stats-original target="_blank" rel="noopener noreferrer"></a>
+                <button type="button" class="stats-button" data-stats-close></button>
+            </div>
+        </div>
+        <div class="stats-lightbox-viewport" data-stats-lightbox-viewport>
+            <img data-stats-lightbox-image alt="">
+        </div>
+        <p class="stats-lightbox-caption" data-stats-lightbox-caption hidden></p>
+    </dialog>
+
+    <script src="/GlobalAssets/JS/ErrorHandler.js"
+            onerror="location.replace('/GlobalAssets/Pages/Error/Fatal.html')"></script>
+    <script type="module" src="/Music/Stats/Assets/Stats.js"
+            onerror="window.SiteErrors.Fatal('MODULE_LOAD_FAILED')"></script>
+</body>
+</html>
