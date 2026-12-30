@@ -1,0 +1,152 @@
+{
+    "title": "Support Themadhood's Codes",
+    "description": "Support technical development, software tools, shared systems, and ongoing maintenance across Themadhood's Codes.",
+    "hero": {
+        "eyebrow": "Support / Themadhood's Codes",
+        "headline": "Help Fund the Software You Love.",
+        "body": [
+            "Themadhood's Codes is where I build software, automation, and technical systems. Support helps make time and resources available to develop new tools, maintain existing releases, and improve the foundations that they rely on.",
+            "Whether you use a particular program or appreciate the work across the technical branches, there are several ways to help."
+        ],
+        "buttons": [
+            {
+                "label": "Ways to Support",
+                "href": "#ways-to-support",
+                "type": "button"
+            },
+            {
+                "label": "What You're Funding",
+                "href": "#what-youre-funding",
+                "type": "link"
+            }
+        ]
+    },
+    "sections": [
+        {
+            "id": "what-youre-funding",
+            "title": "What You're Funding",
+            "blocks": [
+                {
+                    "type": "heading",
+                    "text": "Development & Maintenance"
+                },
+                {
+                    "type": "image",
+                    "src": "/Development-Tools/Assets/Projects/RepoSync/Main.png",
+                    "align": "right",
+                    "width": 42,
+                    "alt": "RepoSync application interface",
+                    "caption": "RepoSync — a repository management and synchronization tool."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Tools like [RepoSync](/GlobalAssets/HTML/Project.html?branch=development-tools&data-json=Repo-Sync) and [DirectorySync](/GlobalAssets/HTML/Project.html?branch=automations&data-json=Directory-Sync) are designed to reduce repetitive tasks. Support helps cover development and testing tools, documentation, compatibility work, and ongoing maintenance of releases."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Software development does not stop when an application is published. Keeping tools usable as dependencies and operating systems change, responding to problems, and refining features all require ongoing effort."
+                },
+                {
+                    "type": "heading",
+                    "text": "Shared Systems & Infrastructure"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "[Themadhood Systems](/Systems/) develops reusable foundations, databases, and infrastructure that reduce duplicated development across projects. Supporting those foundations helps connected applications become easier to maintain. Learn more on the [Systems funding page](/Systems/Fund/)."
+                },
+                {
+                    "type": "heading",
+                    "text": "Applications & Raspberry Pi Solutions"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "[Applications](/Applications/) brings software to users through practical tools and games, while [PI Solutions](/PI-Solutions/) develops software, configured deployments, and utilities for Raspberry Pi devices. Support can help with development environments, hosting, test equipment, and release preparation."
+                },
+                {
+                    "type": "buttons",
+                    "items": [
+                        {
+                            "label": "Applications Funding",
+                            "href": "/Applications/Fund/",
+                            "type": "link"
+                        },
+                        {
+                            "label": "PI Solutions Funding",
+                            "href": "/PI-Solutions/Fund/",
+                            "type": "link"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "ways-to-support",
+            "title": "Ways to Support",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "These platforms are shared across the Themadhood network. They offer general support rather than a separate branch-exclusive funding account."
+                },
+                {
+                    "type": "platforms",
+                    "items": [
+                        {
+                            "title": "Patreon",
+                            "body": [
+                                "Support continued technical development and explore the memberships and benefits available through Themadhood Pequot."
+                            ],
+                            "href": "https://patreon.com/ThemadhoodPequot?utm_medium=unknown&utm_source=join_link&utm_campaign=creatorshare_creator&utm_content=copyLink",
+                            "buttonText": "Visit Patreon"
+                        },
+                        {
+                            "title": "Ko-fi",
+                            "body": [
+                                "Make an individual contribution toward software development, testing, and maintenance across the network."
+                            ],
+                            "href": "https://ko-fi.com/themadhood_pequot",
+                            "buttonText": "Support on Ko-fi"
+                        },
+                        {
+                            "title": "Buy Me a Coffee",
+                            "body": [
+                                "Provide additional support for the time and tools involved in developing software."
+                            ],
+                            "href": "https://buymeacoffee.com/themadhood_pequot",
+                            "buttonText": "Buy Me a Coffee"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "other-ways",
+            "title": "Other Ways to Help",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "Using the software, sharing it with others, reporting bugs, and providing thoughtful feedback also help me improve the projects."
+                },
+                {
+                    "type": "buttons",
+                    "items": [
+                        {
+                            "label": "Explore Codes Projects",
+                            "href": "/Codes/Projects/",
+                            "type": "button"
+                        },
+                        {
+                            "label": "GitHub Project Hub",
+                            "href": "https://github.com/themadhood",
+                            "type": "link"
+                        },
+                        {
+                            "label": "Codes Links",
+                            "href": "/Codes/Links/",
+                            "type": "link"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

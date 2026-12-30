@@ -1,0 +1,137 @@
+{
+    "title": "Support Themadhood's Applications",
+    "description": "Support practical apps, development tools, games, packaged releases, and long-term software maintenance.",
+    "hero": {
+        "eyebrow": "Support / Themadhood's Applications",
+        "headline": "Help Fund the Applications You Love.",
+        "body": [
+            "Themadhood's Applications brings technical ideas into programs that people can use directly. I build apps, tools, and games that solve practical problems or create new interactive experiences.",
+            "Support helps me develop new features, test applications, prepare releases, and keep projects maintained as they grow."
+        ],
+        "buttons": [
+            {
+                "label": "Ways to Support",
+                "href": "#ways-to-support",
+                "type": "button"
+            },
+            {
+                "label": "What You're Funding",
+                "href": "#what-youre-funding",
+                "type": "link"
+            }
+        ]
+    },
+    "sections": [
+        {
+            "id": "what-youre-funding",
+            "title": "What You're Funding",
+            "blocks": [
+                {
+                    "type": "heading",
+                    "text": "Building Practical Software"
+                },
+                {
+                    "type": "image",
+                    "src": "/Apps/Assets/Projects/Vittlery/Brand Circle.png",
+                    "align": "right",
+                    "width": 30,
+                    "alt": "Vittlery project logo",
+                    "caption": "Vittlery — a meal planning and cooking application currently in development."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "The [Apps branch](/Apps/) includes projects such as [Vittlery](/GlobalAssets/HTML/Project.html?branch=apps&data-json=Vittlery), a meal planning and cooking application connecting recipes, meal planning, and shopping lists. Projects like this involve designing interfaces, linking features to backend systems, and testing the experience in practical use."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Support can help with application development, compatibility testing, service infrastructure where needed, and the resources involved in preparing software for wider use."
+                },
+                {
+                    "type": "heading",
+                    "text": "Development Tools & Games"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Within [Development Tools](/Development-Tools/), projects like [RepoSync](/GlobalAssets/HTML/Project.html?branch=development-tools&data-json=Repo-Sync) help streamline development workflows. The [Games branch](/Games/) focuses on interactive software and longer-term experimental game projects."
+                },
+                {
+                    "type": "heading",
+                    "text": "Packaging, Releases & Maintenance"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "The [Executables branch](/Executables/) organizes packaged releases and standalone programs. Preparing software for different environments, fixing problems, and maintaining updates and documentation are ongoing parts of the development process."
+                }
+            ]
+        },
+        {
+            "id": "ways-to-support",
+            "title": "Ways to Support",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "These platforms are shared across the Themadhood network. They offer general support rather than a separate branch-exclusive funding account."
+                },
+                {
+                    "type": "platforms",
+                    "items": [
+                        {
+                            "title": "Patreon",
+                            "body": [
+                                "Support ongoing application development through Themadhood memberships and explore the available supporter benefits."
+                            ],
+                            "href": "https://patreon.com/ThemadhoodPequot?utm_medium=unknown&utm_source=join_link&utm_campaign=creatorshare_creator&utm_content=copyLink",
+                            "buttonText": "Visit Patreon"
+                        },
+                        {
+                            "title": "Ko-fi",
+                            "body": [
+                                "Make an individual contribution toward building, testing, and maintaining applications across the network."
+                            ],
+                            "href": "https://ko-fi.com/themadhood_pequot",
+                            "buttonText": "Support on Ko-fi"
+                        },
+                        {
+                            "title": "Buy Me a Coffee",
+                            "body": [
+                                "Another way to help with the resources involved in developing and releasing practical software."
+                            ],
+                            "href": "https://buymeacoffee.com/themadhood_pequot",
+                            "buttonText": "Buy Me a Coffee"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "other-ways",
+            "title": "Other Ways to Help",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "Trying available releases, reporting issues, recommending useful applications, and purchasing software where available also help support continued development."
+                },
+                {
+                    "type": "buttons",
+                    "items": [
+                        {
+                            "label": "Explore Application Projects",
+                            "href": "/Applications/Projects/",
+                            "type": "button"
+                        },
+                        {
+                            "label": "Applications Links",
+                            "href": "/Applications/Links/",
+                            "type": "link"
+                        },
+                        {
+                            "label": "Codes Funding",
+                            "href": "/Codes/Fund/",
+                            "type": "link"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
