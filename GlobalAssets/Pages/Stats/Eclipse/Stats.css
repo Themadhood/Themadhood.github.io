@@ -1,0 +1,215 @@
+/* Eclipse Stats page. The branch Stats.json owns the page palette. */
+:root {
+    --stats-bg: var(--bg, #000);
+    --stats-hero-bg: var(--stats-bg);
+    --stats-text: var(--link-color, #f5f5f5);
+    --stats-muted: var(--muted, #b8b8c2);
+    --stats-eyebrow: var(--stats-muted);
+    --stats-link: var(--link-color, #f5f5f5);
+    --stats-focus: var(--stats-link);
+    --stats-border: var(--border, #2a2a34);
+    --stats-card: var(--card, #17171c);
+    --stats-value: var(--stats-text);
+    --stats-label: var(--stats-muted);
+    --stats-note: var(--stats-muted);
+    --stats-button-bg: var(--button-bg, #17171c);
+    --stats-button-text: var(--button-text, #fff);
+    --stats-year-bar-bg: var(--stats-bg);
+    --stats-year-heading: var(--stats-text);
+    --stats-year-bg: var(--stats-card);
+    --stats-year-text: var(--stats-text);
+    --stats-year-label: var(--stats-muted);
+    --stats-gradient-start: var(--card, #17171c);
+    --stats-gradient-end: var(--stats-bg);
+    --stats-gradient-angle: 45deg;
+    --stats-bar-track: var(--stats-card);
+    --stats-bar-fill: var(--accent, #74131c);
+    --stats-bar-label: var(--stats-text);
+    --stats-bar-value: var(--stats-muted);
+    --stats-table-header-bg: var(--stats-card);
+    --stats-table-header-text: var(--stats-text);
+    --stats-table-row-bg: var(--stats-bg);
+    --stats-table-text: var(--stats-muted);
+    --stats-caption: var(--stats-muted);
+    --stats-lightbox-bg: var(--stats-card);
+    --stats-lightbox-text: var(--stats-text);
+    --stats-lightbox-backdrop: rgba(0,0,0,.8);
+    --stats-lightbox-image-bg: var(--stats-bg);
+}
+
+.eclipse-stats, .eclipse-stats * { box-sizing: border-box; }
+.eclipse-stats [hidden] { display: none !important; }
+body.eclipse-stats {
+    margin: 0;
+    padding-top: var(--header-height, 0px);
+    background: var(--stats-bg);
+    color: var(--stats-text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+.eclipse-stats #shared-footer .footer { margin-top: 0; }
+.stats-page { min-width: 0; }
+.stats-page .stats-shell { width: min(1320px, 88%); margin-inline: auto; }
+.stats-page h1, .stats-page h2, .stats-page h3, .stats-page h4 {
+    color: var(--stats-text);
+    overflow-wrap: anywhere;
+}
+.stats-page .stats-hero {
+    padding: clamp(56px, 8vw, 112px) 0;
+    background: var(--stats-hero-bg);
+    border-bottom: 1px solid var(--stats-border);
+}
+.stats-page .stats-hero-layout { display: grid; align-items: center; }
+.stats-page .stats-hero-with-image { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(28px, 5vw, 80px); }
+.stats-page .stats-hero-copy { min-width: 0; }
+.stats-page .stats-eyebrow {
+    color: var(--stats-eyebrow);
+    font: 600 12px/1.5 ui-monospace, Consolas, monospace;
+    text-transform: uppercase;
+    letter-spacing: .13em;
+    margin: 0 0 20px;
+}
+.stats-page .stats-hero h1 {
+    max-width: 18ch;
+    margin: 0 0 20px;
+    font-size: clamp(44px, 6.6vw, 90px);
+    line-height: 1.04;
+    letter-spacing: -.055em;
+    font-weight: 800;
+}
+.stats-page .stats-lead, .stats-page .stats-prose {
+    font-size: clamp(16px, 1.45vw, 20px);
+    line-height: 1.7;
+    color: var(--stats-muted);
+    overflow-wrap: anywhere;
+}
+.stats-page .stats-lead { max-width: 850px; }
+.stats-page .stats-lead p, .stats-page .stats-prose p { margin: 0 0 16px; }
+.stats-page .stats-lead > :last-child, .stats-page .stats-prose > :last-child { margin-bottom: 0; }
+.stats-page .stats-prose { display: flow-root; }
+.stats-page .stats-prose h3, .stats-page .stats-prose h4 { clear: both; margin: 28px 0 12px; }
+.stats-page .stats-prose h3:first-child, .stats-page .stats-prose h4:first-child { margin-top: 0; }
+.stats-page .stats-year-bar {
+    background: var(--stats-year-bar-bg);
+    border-bottom: 1px solid var(--stats-border);
+    padding: 20px 0;
+}
+.stats-page .stats-year-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; }
+.stats-page .stats-year-inner h2 { margin: 0; font-size: clamp(24px, 3vw, 40px); color: var(--stats-year-heading); }
+.stats-page .stats-year-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.stats-page .stats-year-controls label { color: var(--stats-year-label); font-size: 15px; font-weight: 600; }
+.stats-page .stats-year-controls select {
+    min-width: 122px;
+    max-width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    color: var(--stats-year-text);
+    background: var(--stats-year-bg);
+    border: 1px solid var(--stats-border);
+    border-radius: 4px;
+}
+.stats-page .stats-year-intro { background: var(--stats-bg); padding: 26px 0; border-bottom: 1px solid var(--stats-border); }
+.stats-page .stats-period { color: var(--stats-note); font: 600 13px/1.5 ui-monospace, Consolas, monospace; margin: 0 0 10px; }
+.stats-page .stats-section {
+    border-bottom: 1px solid var(--stats-border);
+    padding: clamp(40px, 6vw, 76px) 0;
+    scroll-margin-top: calc(var(--header-height, 80px) + 14px);
+}
+.stats-page .stats-gradient { background: linear-gradient(var(--stats-gradient-angle), var(--stats-gradient-start), var(--stats-gradient-end)); }
+.stats-page .stats-plain { background: var(--stats-bg); }
+.stats-page .stats-section-title { margin: 0 0 22px; font-size: clamp(28px, 4vw, 46px); line-height: 1.16; letter-spacing: -.035em; }
+.stats-page .stats-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+    gap: 16px;
+    margin: 20px 0;
+    clear: both;
+}
+.stats-page .stats-kpi {
+    background: var(--stats-card);
+    border: 1px solid var(--stats-border);
+    padding: clamp(20px, 3vw, 32px);
+    min-width: 0;
+}
+.stats-page .stats-kpi-label { display: block; color: var(--stats-label); font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.stats-page .stats-kpi-value { display: block; font-size: clamp(34px, 5vw, 62px); font-weight: 750; line-height: 1.1; letter-spacing: -.045em; color: var(--stats-value); overflow-wrap: anywhere; }
+.stats-page .stats-kpi-note { display: block; color: var(--stats-note); font-size: 13px; line-height: 1.5; margin-top: 10px; }
+.stats-page .stats-breakdown { display: grid; gap: 18px; margin: 20px 0; clear: both; }
+.stats-page .stats-bar-row { min-width: 0; }
+.stats-page .stats-bar-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+.stats-page .stats-bar-name { color: var(--stats-bar-label); font-weight: 600; }
+.stats-page .stats-bar-value { color: var(--stats-bar-value); font-size: 14px; font-variant-numeric: tabular-nums; }
+.stats-page .stats-bar-track { background: var(--stats-bar-track); height: 12px; border: 1px solid var(--stats-border); border-radius: 3px; overflow: hidden; }
+.stats-page .stats-bar-fill { height: 100%; background: var(--stats-bar-item-color, var(--stats-bar-fill)); }
+.stats-page .stats-table-wrap { overflow-x: auto; margin: 20px 0; clear: both; border: 1px solid var(--stats-border); }
+.stats-page .stats-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; color: var(--stats-table-text); }
+.stats-page .stats-table th, .stats-page .stats-table td { padding: 11px 15px; text-align: left; border-bottom: 1px solid var(--stats-border); vertical-align: top; overflow-wrap: anywhere; }
+.stats-page .stats-table th { background: var(--stats-table-header-bg); color: var(--stats-table-header-text); font-weight: 700; }
+.stats-page .stats-table td { background: var(--stats-table-row-bg); }
+.stats-page .stats-table tbody tr:last-child td { border-bottom: 0; }
+.stats-page .stats-list { padding-inline-start: 25px; margin: 0 0 20px; }
+.stats-page .stats-list li { margin-bottom: 8px; }
+.stats-page .stats-figure {
+    width: min(var(--stats-image-width, 85%), 100%);
+    max-width: 100%;
+    margin: 22px auto 26px;
+}
+.stats-page .stats-figure-left, .stats-page .stats-figure-right { width: min(var(--stats-image-width, 42%), 65%); margin-top: 6px; margin-bottom: 18px; }
+.stats-page .stats-figure-left { float: left; margin-left: 0; margin-right: 26px; }
+.stats-page .stats-figure-right { float: right; margin-left: 26px; margin-right: 0; }
+.stats-page .stats-figure-center { clear: both; }
+.stats-page .stats-figure-full { width: 100%; clear: both; }
+.stats-page .stats-figure-hero { width: 100%; margin: 0; }
+.stats-page .stats-figure-open { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: transparent; cursor: zoom-in; text-align: left; }
+.stats-page .stats-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--stats-border); }
+.stats-page .stats-figure figcaption { color: var(--stats-caption); font-size: 14px; line-height: 1.55; margin-top: 10px; }
+.stats-page .stats-image-link { margin: 12px 0; }
+.stats-page .stats-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; clear: both; margin: 20px 0; }
+.stats-page .stats-gallery .stats-figure { width: 100%; margin: 0; }
+.stats-page .stats-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 20px; clear: both; }
+.eclipse-stats .stats-button {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 11px 18px; min-height: 42px; font: 650 15px/1.35 system-ui, sans-serif;
+    border: 1px solid var(--stats-border); color: var(--stats-button-text); background: var(--stats-button-bg);
+    text-decoration: none; text-align: center; cursor: pointer; border-radius: 4px;
+}
+.eclipse-stats .stats-button:hover { filter: brightness(1.17); }
+.stats-page .stats-text-link, .stats-page .stats-prose a:not(.stats-button), .stats-page .stats-lead a, .stats-page .stats-section-title a, .eclipse-stats .stats-lightbox .stats-text-link, .eclipse-stats .stats-lightbox-caption a {
+    color: var(--stats-link); text-decoration: underline; text-underline-offset: .2em;
+}
+.stats-page a:focus-visible, .stats-page button:focus-visible, .stats-page select:focus-visible, .stats-page .stats-table-wrap:focus-visible, .stats-lightbox a:focus-visible, .stats-lightbox button:focus-visible {
+    outline: 2px solid var(--stats-focus); outline-offset: 3px;
+}
+.stats-page .stats-empty { padding: 36px 0; color: var(--stats-muted); }
+.eclipse-stats .stats-lightbox {
+    width: min(1220px, calc(100% - 28px));
+    max-width: none;
+    max-height: calc(100dvh - 28px);
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid var(--stats-border);
+    background: var(--stats-lightbox-bg);
+    color: var(--stats-lightbox-text);
+}
+.eclipse-stats .stats-lightbox[open] { display: flex; flex-direction: column; }
+.eclipse-stats .stats-lightbox::backdrop { background: var(--stats-lightbox-backdrop); }
+.eclipse-stats .stats-lightbox-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 15px 18px; border-bottom: 1px solid var(--stats-border); }
+.eclipse-stats .stats-lightbox-header h2 { font-size: 17px; line-height: 1.35; margin: 0; flex: 1 1 180px; color: var(--stats-lightbox-text); }
+.eclipse-stats .stats-lightbox-actions { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.eclipse-stats .stats-lightbox-viewport { min-height: 0; overflow: auto; background: var(--stats-lightbox-image-bg); }
+.eclipse-stats .stats-lightbox-viewport img { display: block; max-width: 100%; width: auto; height: auto; margin: 0 auto; }
+.eclipse-stats .stats-lightbox-viewport.stats-actual-size img { max-width: none; margin: 0; }
+.eclipse-stats .stats-lightbox-caption { color: var(--stats-lightbox-text); margin: 0; padding: 12px 18px; font-size: 14px; line-height: 1.5; border-top: 1px solid var(--stats-border); }
+@media (max-width: 760px) {
+    .stats-page .stats-shell { width: calc(100% - 36px); }
+    .stats-page .stats-hero-with-image { grid-template-columns: 1fr; gap: 24px; }
+    .stats-page .stats-figure-left, .stats-page .stats-figure-right, .stats-page .stats-figure-center {
+        float: none; width: 100%; margin: 18px 0 22px;
+    }
+    .stats-page .stats-year-inner { align-items: flex-start; }
+    .stats-page .stats-kpis { gap: 12px; }
+    .stats-page .stats-bar-top { gap: 4px 10px; }
+    .stats-page .stats-table th, .stats-page .stats-table td { padding: 9px 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    html:has(.eclipse-stats) { scroll-behavior: smooth; }
+}

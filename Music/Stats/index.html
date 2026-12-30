@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Redirecting...</title>
+    <script>
+        const target = new URL("/GlobalAssets/Pages/Stats/Eclipse/Stats.html", window.location.origin);
+        target.searchParams.set("branch", "music");
+        const year = new URLSearchParams(window.location.search).get("year");
+        if (/^\d{4}$/.test(year || "")) target.searchParams.set("year", year);
+        target.hash = window.location.hash;
+        window.location.replace(target.href);
+    </script>
+    <noscript>
+        <meta http-equiv="refresh" content="0; url=/GlobalAssets/Pages/Stats/Eclipse/Stats.html?branch=music">
+    </noscript>
+</head>
+<body>
+    <a href="/GlobalAssets/Pages/Stats/Eclipse/Stats.html?branch=music">Continue to statistics</a>
+</body>
+</html>

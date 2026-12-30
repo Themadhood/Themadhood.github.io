@@ -44,6 +44,10 @@
                 "href": "/Music/Albums/"
             },
             {
+                "label": "Stats",
+                "href": "/Music/Stats"
+            },
+            {
                 "label": "Story",
                 "href": "/Music/Story"
             },
