@@ -1,0 +1,165 @@
+{
+    "title": "How I Use AI | Themadhood's Codes",
+    "description": "An explanation of how I use artificial intelligence in the development of software and how I distinguish AI-assisted work from products that use AI.",
+    "colors": {
+        "bg": "#000000",
+        "heroBg": "#000000",
+        "text": "#f5f5f5",
+        "muted": "#b8b8c2",
+        "eyebrowColor": "#b8b8c2",
+        "linkColor": "#f5f5f5",
+        "border": "#2a2a34",
+        "buttonBg": "#242424",
+        "buttonText": "#f5f5f5",
+        "contentsBg": "#000000",
+        "contentsText": "#f5f5f5",
+        "sectionGradientStart": "#242424",
+        "sectionGradientEnd": "#000000",
+        "sectionGradientDirection": "LB-RT"
+    },
+    "hero": {
+        "eyebrow": "My Process / Themadhood's Codes",
+        "headline": "How I Use AI",
+        "body": [
+            "Artificial intelligence has become one of the tools I use when developing software, systems, and utilities. I use it to help move projects from ideas to working implementations, but the way I use it varies from one project to another.",
+            "Rather than treating every use of AI as the same, I want to explain where it fits into my development process, which decisions remain mine, and the difference between using AI to develop software and developing software that uses AI."
+        ]
+    },
+    "contents": {
+        "title": "On this page"
+    },
+    "sections": [
+        {
+            "id": "my-approach",
+            "title": "My Approach to AI",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "I use AI as a development tool and a way to work through ideas. I decide what a project is intended to accomplish, how I want it to work, and what requirements it needs to meet. AI can provide suggestions, challenge an approach, or help turn those decisions into code."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "The amount of AI involvement varies. In some cases I write the code myself and use AI to help troubleshoot a problem. In others, I provide the requirements, structure, and conventions and ask AI to generate part of an implementation that I can work with and refine. The distinction is not always a simple one between code written by me and code written by AI."
+                }
+            ]
+        },
+        {
+            "id": "planning-and-architecture",
+            "title": "Planning & Architecture",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "Before writing code, I often work through different ways to approach a problem. AI can help explore possible designs, compare approaches, identify missing pieces, and discuss the connections between modules."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "I use this process to help plan reusable foundations, databases, application interfaces, and the systems that connect them. Suggestions are not automatically adopted; the architecture needs to make sense for the project and fit the other components it depends on."
+                }
+            ]
+        },
+        {
+            "id": "code-development",
+            "title": "Code Development",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "AI can assist with writing functions and classes, building interfaces, creating repetitive code, or implementing parts of a module from a design I provide. I can also ask it to work with an existing project rather than start from scratch."
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "Generating an initial implementation from a set of requirements.",
+                        "Creating repetitive functions, data structures, or interface components.",
+                        "Adapting existing modules to work with another system.",
+                        "Helping explore unfamiliar libraries or alternative implementations."
+                    ]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "This allows me to focus more of my time on the overall project, its behavior, and how its different parts fit together."
+                }
+            ]
+        },
+        {
+            "id": "refactoring",
+            "title": "Refactoring & Maintenance",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "As projects grow, I revisit their structure and try to keep shared code reusable. AI can help find repetitive patterns, reorganize files, apply my coding conventions, simplify implementations, or identify places where related projects could share functionality."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Refactoring is not simply a matter of replacing code. Existing functionality, dependencies, naming conventions, and compatibility all need to be considered when making a change."
+                }
+            ]
+        },
+        {
+            "id": "debugging-and-testing",
+            "title": "Debugging & Testing",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "When something does not behave as expected, I can use AI to help interpret errors, investigate code, suggest possible causes, and work through fixes. I also use it to help create tests and think through edge cases that might otherwise be missed."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "An AI response is not proof that a problem has been solved. The code still has to be run, examined, and tested in the environment where it is intended to work."
+                }
+            ]
+        },
+        {
+            "id": "documentation",
+            "title": "Documentation",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "AI can help turn technical notes and project requirements into documentation, examples, user instructions, and descriptions. It is also useful for organizing information that already exists into a more readable format."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Documentation needs to reflect what the software actually does. Generated explanations can be incorrect or out of date, so they should be checked against the implementation."
+                }
+            ]
+        },
+        {
+            "id": "ai-in-products",
+            "title": "AI in Development vs. AI in Products",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "Using AI to help develop an application does not necessarily mean that the finished application contains an AI model or requires an AI service."
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "**AI-assisted development:** AI helps with the process of designing, writing, or maintaining the software.",
+                        "**AI-enabled products:** AI is part of the application itself and contributes to its functionality, such as processing information or generating responses."
+                    ]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "These are separate uses of AI. Whether a product actually uses AI while running depends on the design of that particular product, not simply on how its code was created."
+                }
+            ]
+        },
+        {
+            "id": "limitations-and-responsibility",
+            "title": "Limitations & Responsibility",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "AI can misunderstand requirements, suggest functions that do not exist, produce incorrect code, or overlook compatibility, security, and performance issues. It is a useful tool, but it is not an automatic guarantee of quality."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "I remain responsible for deciding what the project is meant to do, what changes make sense, and what I choose to release. The level of AI assistance and review may vary between projects, from early experiments to more mature releases."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "You can explore the software I work on through my [projects](/Codes/Projects) and [GitHub repositories](https://github.com/themadhood)."
+                }
+            ]
+        }
+    ]
+}

@@ -4,6 +4,10 @@
             "title": "Resources",
             "links": [
                 {
+                    "label": "How I Use AI",
+                    "href": "/Codes/AI/"
+                },
+                {
                     "label": "GitHub (Project Hub)",
                     "href": "https://github.com/themadhood"
                 },

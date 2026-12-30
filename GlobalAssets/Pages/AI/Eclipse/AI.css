@@ -1,0 +1,200 @@
+/* Eclipse AI usage page. AI.json overrides the selected branch's brand colors. */
+:root {
+    --ai-bg: var(--bg, #000);
+    --ai-hero-bg: var(--ai-bg);
+    --ai-ink: var(--link-color, #f5f5f5);
+    --ai-copy: var(--muted, #b8b8c2);
+    --ai-eyebrow: var(--ai-copy);
+    --ai-link: var(--link-color, #f5f5f5);
+    --ai-contents-bg: var(--bg, #000);
+    --ai-contents-text: var(--ai-ink);
+    --ai-button-bg: var(--button-bg, #171720);
+    --ai-button-text: var(--button-text, #fff);
+    --ai-line: var(--border, #2a2a34);
+    --ai-gradient-start: var(--card, #171720);
+    --ai-gradient-end: var(--ai-bg);
+    --ai-gradient-angle: 45deg;
+}
+
+.eclipse-ai, .eclipse-ai * { box-sizing: border-box; }
+.eclipse-ai [hidden] { display: none !important; }
+
+body.eclipse-ai {
+    margin: 0;
+    padding-top: var(--header-height, 0px);
+    background: var(--ai-bg);
+    color: var(--ai-ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.eclipse-ai main { min-width: 0; }
+.eclipse-ai #shared-footer .footer { margin-top: 0; }
+.eclipse-ai .ai-shell { width: min(1320px, 88%); margin-inline: auto; }
+.eclipse-ai .ai-editorial { max-width: 1080px; }
+.eclipse-ai .ai-hero {
+    background: var(--ai-hero-bg);
+    border-bottom: 1px solid var(--ai-line);
+    padding: clamp(62px, 9vw, 130px) 0;
+}
+.eclipse-ai .ai-hero-layout { display: grid; align-items: center; }
+.eclipse-ai .ai-hero-with-image {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    gap: clamp(32px, 6vw, 100px);
+}
+.eclipse-ai .ai-hero-copy { min-width: 0; }
+.eclipse-ai .ai-eyebrow {
+    margin: 0 0 22px;
+    font: 600 12px/1.5 ui-monospace, Consolas, monospace;
+    text-transform: uppercase;
+    letter-spacing: .13em;
+    color: var(--ai-eyebrow);
+}
+.eclipse-ai h1, .eclipse-ai h2, .eclipse-ai h3, .eclipse-ai h4 {
+    color: var(--ai-ink);
+    overflow-wrap: anywhere;
+}
+.eclipse-ai .ai-hero h1 {
+    max-width: 16ch;
+    font-size: clamp(46px, 7vw, 96px);
+    line-height: 1.04;
+    letter-spacing: -.06em;
+    margin: 0 0 26px;
+    font-weight: 800;
+}
+.eclipse-ai .ai-lead {
+    max-width: 760px;
+    font-size: clamp(17px, 1.65vw, 22px);
+    line-height: 1.65;
+    color: var(--ai-copy);
+}
+.eclipse-ai .ai-lead p { margin: 0 0 12px; }
+.eclipse-ai .ai-lead p:last-child { margin-bottom: 0; }
+
+.eclipse-ai .ai-section {
+    padding: clamp(52px, 7vw, 94px) 0;
+    border-bottom: 1px solid var(--ai-line);
+    scroll-margin-top: calc(var(--header-height, 80px) + 14px);
+}
+.eclipse-ai .ai-gradient {
+    background: linear-gradient(var(--ai-gradient-angle), var(--ai-gradient-start), var(--ai-gradient-end));
+}
+.eclipse-ai .ai-plain { background: var(--ai-bg); }
+.eclipse-ai .ai-section-title {
+    font-size: clamp(32px, 4.4vw, 52px);
+    line-height: 1.17;
+    letter-spacing: -.045em;
+    margin: 0 0 30px;
+}
+.eclipse-ai .ai-content {
+    display: flow-root;
+    min-width: 0;
+    color: var(--ai-copy);
+    font-size: clamp(16px, 1.45vw, 20px);
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+.eclipse-ai .ai-content > p { margin: 0 0 22px; }
+.eclipse-ai .ai-content > :last-child { margin-bottom: 0; }
+.eclipse-ai .ai-content h3, .eclipse-ai .ai-content h4 {
+    margin: 28px 0 12px;
+    clear: both;
+    line-height: 1.3;
+    letter-spacing: -.025em;
+}
+.eclipse-ai .ai-content h3 { font-size: clamp(21px, 2.2vw, 28px); }
+.eclipse-ai .ai-content h4 { font-size: 20px; }
+.eclipse-ai .ai-content h3:first-child { margin-top: 0; }
+.eclipse-ai .ai-content p a, .eclipse-ai .ai-lead a, .eclipse-ai .ai-list a,
+.eclipse-ai .ai-image figcaption a, .eclipse-ai h2 a, .eclipse-ai h3 a, .eclipse-ai h4 a {
+    color: var(--ai-link);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: .08em;
+    text-underline-offset: .2em;
+}
+.eclipse-ai .ai-content p a:hover, .eclipse-ai .ai-lead a:hover,
+.eclipse-ai .ai-list a:hover { opacity: .8; }
+
+.eclipse-ai .ai-image {
+    margin: 20px auto 26px;
+    width: min(var(--ai-image-width, 75%), 100%);
+    max-width: 100%;
+}
+.eclipse-ai .ai-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--ai-line);
+}
+.eclipse-ai .ai-image-left, .eclipse-ai .ai-image-right {
+    width: min(var(--ai-image-width, 40%), 65%);
+    margin-top: 6px;
+    margin-bottom: 18px;
+}
+.eclipse-ai .ai-image-left { float: left; margin-left: 0; margin-right: 28px; }
+.eclipse-ai .ai-image-right { float: right; margin-left: 28px; margin-right: 0; }
+.eclipse-ai .ai-image-full { clear: both; width: 100%; }
+.eclipse-ai .ai-image-center { clear: both; }
+.eclipse-ai .ai-image-hero { width: 100%; margin: 0; }
+.eclipse-ai .ai-image figcaption { font-size: 14px; line-height: 1.5; margin-top: 10px; color: var(--ai-copy); }
+.eclipse-ai .ai-list { padding-inline-start: 26px; margin: 0 0 24px; }
+.eclipse-ai .ai-list li { margin-bottom: 8px; }
+
+.eclipse-ai .ai-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 28px; clear: both; }
+.eclipse-ai .ai-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 23px;
+    min-height: 50px;
+    background: var(--ai-button-bg);
+    color: var(--ai-button-text);
+    border: 1px solid var(--ai-line);
+    font-size: 16px;
+    line-height: 1.35;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: filter .15s;
+}
+.eclipse-ai .ai-button:hover { filter: brightness(1.2); }
+.eclipse-ai .ai-text-link { color: var(--ai-link); font-size: 16px; text-underline-offset: 4px; }
+.eclipse-ai a:focus-visible { outline: 2px solid var(--ai-link); outline-offset: 4px; }
+
+.eclipse-ai .ai-contents {
+    background: var(--ai-contents-bg);
+    border-bottom: 1px solid var(--ai-line);
+    padding: 24px 0;
+}
+.eclipse-ai .ai-contents-title {
+    margin: 0 0 12px;
+    color: var(--ai-contents-text);
+    font-weight: 700;
+}
+.eclipse-ai .ai-contents-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.eclipse-ai .ai-contents-links a {
+    color: var(--ai-link);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+    .eclipse-ai .ai-shell { width: calc(100% - 36px); }
+    .eclipse-ai .ai-hero-with-image { grid-template-columns: 1fr; gap: 28px; }
+    .eclipse-ai .ai-image-left, .eclipse-ai .ai-image-right {
+        float: none;
+        width: 100%;
+        margin: 18px 0 24px;
+    }
+    .eclipse-ai .ai-image-center { width: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    html:has(.eclipse-ai) { scroll-behavior: smooth; }
+}

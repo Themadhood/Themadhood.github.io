@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <link rel="icon" data-site-favicon href="">
+    <link rel="stylesheet" href="/GlobalAssets/HeaderFooter/Classic/HeaderFooter.css">
+    <link rel="stylesheet" href="/GlobalAssets/Pages/AI/Eclipse/AI.css">
+    <title>Themadhood</title>
+</head>
+<body data-page="ai" class="eclipse-ai">
+    <div id="shared-header"></div>
+
+    <main data-ai-page hidden>
+        <header class="ai-hero">
+            <div class="ai-shell ai-hero-layout" data-ai-hero>
+                <div class="ai-hero-copy">
+                    <p class="ai-eyebrow" data-ai-eyebrow hidden></p>
+                    <h1 data-ai-title></h1>
+                    <div class="ai-lead" data-ai-intro></div>
+                    <div class="ai-actions" data-ai-actions hidden></div>
+                </div>
+                <div class="ai-hero-visual" data-ai-hero-image hidden></div>
+            </div>
+        </header>
+        <nav class="ai-contents" data-ai-contents hidden aria-label="On this page">
+            <div class="ai-shell ai-editorial">
+                <p class="ai-contents-title" data-ai-contents-title></p>
+                <ul class="ai-contents-links" data-ai-contents-links></ul>
+            </div>
+        </nav>
+        <div data-ai-sections></div>
+    </main>
+
+    <div id="shared-footer"></div>
+
+    <script src="/GlobalAssets/JS/ErrorHandler.js"
+            onerror="location.replace('/GlobalAssets/Pages/Error/Fatal.html')"></script>
+    <script type="module" src="/GlobalAssets/Pages/AI/Eclipse/AI.js"
+            onerror="window.SiteErrors.Fatal('MODULE_LOAD_FAILED')"></script>
+</body>
+</html>
