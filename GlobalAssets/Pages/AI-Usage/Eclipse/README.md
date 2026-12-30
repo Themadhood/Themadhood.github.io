@@ -1,12 +1,12 @@
 # Eclipse AI Usage Page
 
-The shared AI template is selected by each branch's `AI/index.html` redirect.
+The shared AI template is selected by each branch's `AI-Usage/index.html` redirect.
 The branch query parameter selects the existing Settings.json and the branch's
-`/<Branch>/AI/AI.json`. `index_.html` points back to the local AI redirect.
+`/<Branch>/AI-Usage/AI-Usage.json`. `index_.html` points back to the local AI-Usage redirect.
 Codes and Goods are the first examples. Goods may use this Eclipse template
 without changing the Classic template used on its other pages.
 
-## AI.json
+## AI-Usage.json
 
 - `title`: browser tab title.
 - `description`: page metadata description.
@@ -23,7 +23,7 @@ navigation. Empty sections and empty button groups are omitted.
 
 Rich text supports `[linked words](/Codes/Projects)`, `**bold**`, and
 `*italic*`. HTML is not interpreted. Root-relative URLs work throughout the
-site. Relative links and images resolve from the branch's AI folder.
+site. Relative links and images resolve from the branch's AI-Usage folder.
 Fragment links such as `#my-approach` scroll to their section.
 
 ## Colors

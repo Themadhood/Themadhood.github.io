@@ -1,6 +1,6 @@
 /**
- * AI / Eclipse
- * Each branch owns its AI/AI.json. Shared settings and layout
+ * AI-Usage / Eclipse
+ * Each branch owns its AI-Usage/AI-Usage.json. Shared settings and layout
  * still come from the existing HeaderFooter and OpenJsons modules.
  */
 import { loadHeaderFooter, HF_main } from "/GlobalAssets/HeaderFooter/Classic/HeaderFooter.js";
@@ -16,7 +16,7 @@ function Element(tag, className = "", text = "") {
     return node;
 }
 
-// Relative assets and links resolve from the branch's AI directory,
+// Relative assets and links resolve from the branch's AI-Usage directory,
 // not the shared template. Fragment links stay on the current page.
 function SafeURL(value, base, allowFragment = true) {
     const raw = Text(value);
@@ -75,10 +75,10 @@ function ImageFigure(image, base, hero = false) {
     if (!src) return null;
 
     const align = ["left", "right", "center", "full"].includes(image.align) ? image.align : "center";
-    const figure = Element("figure", hero ? "ai-image ai-image-hero" : "ai-image ai-image-" + align);
+    const figure = Element("figure", hero ? "ai-usage-image ai-usage-image-hero" : "ai-usage-image ai-usage-image-" + align);
     const width = Number(image.width);
     if (Number.isFinite(width) && width > 0) {
-        figure.style.setProperty("--ai-image-width", Math.max(20, Math.min(100, width)) + "%");
+        figure.style.setProperty("--ai-usage-image-width", Math.max(20, Math.min(100, width)) + "%");
     }
 
     const picture = Element("img");
@@ -100,7 +100,7 @@ function ImageFigure(image, base, hero = false) {
 
 function RenderActions(host, buttons, base) {
     for (const button of ArrayOf(buttons)) {
-        const style = button?.type === "link" ? "ai-text-link" : "ai-button";
+        const style = button?.type === "link" ? "ai-usage-text-link" : "ai-usage-button";
         const link = Link(button?.label, button?.href, base, style);
         if (link) host.append(link);
     }
@@ -108,25 +108,25 @@ function RenderActions(host, buttons, base) {
 }
 
 function RenderHero(hero, base) {
-    const eyebrow = document.querySelector("[data-ai-eyebrow]");
+    const eyebrow = document.querySelector("[data-ai-usage-eyebrow]");
     eyebrow.textContent = Text(hero.eyebrow);
     eyebrow.hidden = !eyebrow.textContent;
-    document.querySelector("[data-ai-title]").textContent = Text(hero.headline);
-    const intro = document.querySelector("[data-ai-intro]");
+    document.querySelector("[data-ai-usage-title]").textContent = Text(hero.headline);
+    const intro = document.querySelector("[data-ai-usage-intro]");
     for (const line of ArrayOf(hero.body)) {
         if (Text(line)) intro.append(Paragraph(line, base));
     }
-    RenderActions(document.querySelector("[data-ai-actions]"), hero.buttons, base);
+    RenderActions(document.querySelector("[data-ai-usage-actions]"), hero.buttons, base);
 
-    const host = document.querySelector("[data-ai-hero-image]");
+    const host = document.querySelector("[data-ai-usage-hero-image]");
     const figure = ImageFigure(hero.image, base, true);
     if (figure) {
         host.append(figure);
         host.hidden = false;
-        document.querySelector("[data-ai-hero]").classList.add("ai-hero-with-image");
+        document.querySelector("[data-ai-usage-hero]").classList.add("ai-usage-hero-with-image");
         figure.querySelector("img").addEventListener("error", () => {
             host.hidden = true;
-            document.querySelector("[data-ai-hero]").classList.remove("ai-hero-with-image");
+            document.querySelector("[data-ai-usage-hero]").classList.remove("ai-usage-hero-with-image");
         });
     }
 }
@@ -145,7 +145,7 @@ function RenderBlock(block, base) {
         case "image":
             return ImageFigure(block, base);
         case "list": {
-            const list = Element(block.ordered ? "ol" : "ul", "ai-list");
+            const list = Element(block.ordered ? "ol" : "ul", "ai-usage-list");
             for (const item of ArrayOf(block.items)) {
                 if (!Text(item)) continue;
                 const li = Element("li");
@@ -155,7 +155,7 @@ function RenderBlock(block, base) {
             return list.childElementCount ? list : null;
         }
         case "buttons": {
-            const actions = Element("div", "ai-actions");
+            const actions = Element("div", "ai-usage-actions");
             RenderActions(actions, block.items, base);
             return actions.childElementCount ? actions : null;
         }
@@ -165,29 +165,29 @@ function RenderBlock(block, base) {
 }
 
 function RenderSections(sections, base) {
-    const host = document.querySelector("[data-ai-sections]");
+    const host = document.querySelector("[data-ai-usage-sections]");
     const usedIDs = new Set();
     const anchors = [];
     let visible = 0;
     for (const data of ArrayOf(sections)) {
         if (!data || data.enabled === false) continue;
-        const content = Element("div", "ai-content");
+        const content = Element("div", "ai-usage-content");
         for (const block of ArrayOf(data.blocks)) {
             const node = RenderBlock(block, base);
             if (node) content.append(node);
         }
         if (!content.childElementCount) continue;
 
-        const section = Element("section", "ai-section " + (visible % 2 === 0 ? "ai-gradient" : "ai-plain"));
+        const section = Element("section", "ai-usage-section " + (visible % 2 === 0 ? "ai-usage-gradient" : "ai-usage-plain"));
         const id = Text(data.id);
         if (/^[a-zA-Z][\w-]*$/.test(id) && !usedIDs.has(id)) {
             section.id = id;
             usedIDs.add(id);
             if (Text(data.title)) anchors.push({ id, title: data.title });
         }
-        const shell = Element("div", "ai-shell ai-editorial");
+        const shell = Element("div", "ai-usage-shell ai-usage-editorial");
         if (Text(data.title)) {
-            const title = Element("h2", "ai-section-title");
+            const title = Element("h2", "ai-usage-section-title");
             RenderInline(title, data.title, base);
             shell.append(title);
         }
@@ -200,12 +200,12 @@ function RenderSections(sections, base) {
 }
 
 function RenderContents(contents, anchors, base) {
-    const host = document.querySelector("[data-ai-contents]");
+    const host = document.querySelector("[data-ai-usage-contents]");
     if (!contents || contents.enabled === false || !anchors.length) return;
     const title = Text(contents.title) || "On this page";
     host.setAttribute("aria-label", title);
-    document.querySelector("[data-ai-contents-title]").textContent = title;
-    const list = document.querySelector("[data-ai-contents-links]");
+    document.querySelector("[data-ai-usage-contents-title]").textContent = title;
+    const list = document.querySelector("[data-ai-usage-contents-links]");
     for (const anchor of anchors) {
         const item = Element("li");
         const link = Link(anchor.title, "#" + anchor.id, base);
@@ -224,20 +224,20 @@ function ApplyTheme(settings, data) {
     const root = document.documentElement;
     const angles = { "LB-RT": "45deg", "LT-RB": "135deg", "LR": "90deg", "TB": "180deg" };
     const variables = {
-        "--ai-bg": colors.bg || "#000",
-        "--ai-hero-bg": page.heroBg || colors.bg || "#000",
-        "--ai-ink": page.text || branch.linkColor || "#f5f5f5",
-        "--ai-copy": colors.muted || "#b8b8c2",
-        "--ai-eyebrow": colors.eyebrowColor || colors.muted || "#b8b8c2",
-        "--ai-link": colors.linkColor || "#f5f5f5",
-        "--ai-line": colors.border || "#2a2a34",
-        "--ai-contents-bg": page.contentsBg || colors.bg || "#000",
-        "--ai-contents-text": page.contentsText || page.text || branch.linkColor || "#f5f5f5",
-        "--ai-button-bg": colors.buttonBg || "#171720",
-        "--ai-button-text": colors.buttonText || "#fff",
-        "--ai-gradient-start": colors.sectionGradientStart || colors.card || "#171720",
-        "--ai-gradient-end": colors.sectionGradientEnd || colors.bg || "#000",
-        "--ai-gradient-angle": angles[Text(colors.sectionGradientDirection).toUpperCase()] || "45deg"
+        "--ai-usage-bg": colors.bg || "#000",
+        "--ai-usage-hero-bg": page.heroBg || colors.bg || "#000",
+        "--ai-usage-ink": page.text || branch.linkColor || "#f5f5f5",
+        "--ai-usage-copy": colors.muted || "#b8b8c2",
+        "--ai-usage-eyebrow": colors.eyebrowColor || colors.muted || "#b8b8c2",
+        "--ai-usage-link": colors.linkColor || "#f5f5f5",
+        "--ai-usage-line": colors.border || "#2a2a34",
+        "--ai-usage-contents-bg": page.contentsBg || colors.bg || "#000",
+        "--ai-usage-contents-text": page.contentsText || page.text || branch.linkColor || "#f5f5f5",
+        "--ai-usage-button-bg": colors.buttonBg || "#171720",
+        "--ai-usage-button-text": colors.buttonText || "#fff",
+        "--ai-usage-gradient-start": colors.sectionGradientStart || colors.card || "#171720",
+        "--ai-usage-gradient-end": colors.sectionGradientEnd || colors.bg || "#000",
+        "--ai-usage-gradient-angle": angles[Text(colors.sectionGradientDirection).toUpperCase()] || "45deg"
     };
     for (const [name, value] of Object.entries(variables)) {
         root.style.setProperty(name, value);
@@ -247,10 +247,10 @@ function ApplyTheme(settings, data) {
 async function Main() {
     await loadHeaderFooter();
     const { branch, settings } = await HF_main();
-    const folder = "/" + await resolveBranchFolder(branch) + "/AI/";
-    const data = await loadPath(folder, "AI");
+    const folder = "/" + await resolveBranchFolder(branch) + "/AI-Usage/";
+    const data = await loadPath(folder, "AI-Usage");
     const base = new URL(folder, location.origin);
-    if (!Text(data?.hero?.headline)) throw new Error("AI.json requires hero.headline");
+    if (!Text(data?.hero?.headline)) throw new Error("AI-Usage.json requires hero.headline");
     ApplyTheme(settings, data);
 
     document.title = Text(data.title) || data.hero.headline;
@@ -260,7 +260,7 @@ async function Main() {
     RenderHero(data.hero, base);
     const anchors = RenderSections(data.sections, base);
     RenderContents(data.contents, anchors, base);
-    document.querySelector("[data-ai-page]").hidden = false;
+    document.querySelector("[data-ai-usage-page]").hidden = false;
 
     if (location.hash && /^#[a-zA-Z][\w-]*$/.test(location.hash)) {
         document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "start" });
