@@ -118,7 +118,7 @@
                 },
                 {
                     "type": "paragraph",
-                    "text": "Documentation needs to reflect what the software actually does. Generated explanations can be incorrect or out of date, so they should be checked against the implementation."
+                    "text": "Documentation needs to reflect what the software actually does. Generated explanations can be incorrect or out of date, so they are checked against the implementation."
                 }
             ]
         },

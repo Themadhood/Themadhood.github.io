@@ -64,11 +64,15 @@
             },
             {
                 "label": "My Story",
-                "href": "/GlobalAssets/Pages/Timeline/Eclipse/Timeline.html?branch=pequot&data-json=MyStory&title=From%20the%20beginning."
+                "href": "/Pequot/My-Story"
             },
             {
                 "label": "Card",
                 "href": "/Pequot/BizCard"
+            },
+            {
+                "label": "Help Fund",
+                "href": "/Pequot/Fund"
             },
             {
                 "label": "Links",
