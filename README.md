@@ -52,13 +52,14 @@ Main Repository
 │      └─ other (other directory assets used such as imiges, code, and others)  
 └─ page.html
 </pre>
+  
 
 
+#### To test locally
+run in your terminal C:\Python\python.exe -m http.server 8000  
+then open http://localhost:8000
 
-C:\Python\python.exe -m http.server 8000  
-http://localhost:8000
-
-
+  
 
 Official public source repository for Themadhood.github.io.
 
