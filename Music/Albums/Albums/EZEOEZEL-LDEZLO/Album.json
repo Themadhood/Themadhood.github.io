@@ -1,0 +1,30 @@
+{
+    "title": "EZEOEZEL LDEZLO",
+    "href": "",
+    "about": "A 2027 Law of Attraction album about financial abundance, independence, love, communication, and confidence.",
+    "body": [
+        "Twelve affirmation-based songs covering opportunities, money, passive income, independent living, homeownership, courage, romance, presence, dating, alignment, communication, and confidence."
+    ],
+    "cover": "",
+    "imageMax": 320,
+    "details": {
+        "Type": "Album",
+        "Release": "2027",
+        "Tracks": 12,
+        "Format": ""
+    },
+    "songs": [
+        "opportunities-find-me.json",
+        "all-mine-to-keep.json",
+        "wealth-around-the-clock.json",
+        "my-life-my-place.json",
+        "the-deed-bears-my-name.json",
+        "i-know-my-own-mind.json",
+        "the-love-i-want.json",
+        "my-presence-is-magnetic.json",
+        "i-know-the-next-move.json",
+        "everything-falls-into-place.json",
+        "and-the-conversation-flows.json",
+        "i-wear-my-confidence.json"
+    ]
+}
